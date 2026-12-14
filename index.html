@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMX Back Office Fija | Centro de Formación</title>
-<link rel="icon" type="image/svg+xml" href="marca.svg">
+<title>Centro de Formación | HITSS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
@@ -7178,60 +7177,65 @@ return `<span class="hb ok" title="Compensa horas que le faltaron en semanas ant
 }
 return _0x27bf < 0 ? `<span class="hb falta">${_0x2508(_0x27bc.total)} · faltan ${_0x2508(-_0x27bf)}</span>` : `<span class="hb exc">${_0x2508(_0x27bc.total)} · excede ${_0x2508(_0x27bf)}</span>`;
 }
-const _0x27c2 = _0x27c3 => {
-if (!_0x27c3)
-return false;
-const _0x27c4 = _0x26d8(_0x27c3) || 8;
-if ([1, 2, 3, 4, 5, 6, 7].every(_0x27c5 => _0x27c5 >= _0x27c4 || _0x27c3['d' + _0x27c5]))
-return true;
-return !!_0x27c3.semana && _0x2533(_0x27c3.semana, 6) < _0x2531() && [1, 2, 3, 4, 5, 6, 7].some(_0x27c6 => _0x27c3['d' + _0x27c6]);
-};
-function _0x27c7(_0x27c8, _0x27c9, _0x27ca) {
-let _0x27cb = 0;
-S.ah.hor.forEach(_0x27cc => { if (_0x27cc.user_id === _0x27c8 && (!_0x27ca || _0x27cc.semana <= _0x27ca) && _0x27c2(_0x27cc)) {
-const _0x27cd = _0x26fb(_0x27cc, _0x266d(_0x27c8, _0x27cc.semana));
-_0x27cb += _0x27cd.total - _0x27cd.meta;
-} });
-return Math.round(_0x27cb * 100) / 100;
+const _0x27c2 = _0x27c3 => { if (!_0x27c3)
+return false; const _0x27c4 = _0x26d8(_0x27c3) || 8; return [1, 2, 3, 4, 5, 6, 7].every(_0x27c5 => _0x27c5 >= _0x27c4 || _0x27c3['d' + _0x27c5]); };
+const _0x27c6 = (_0x27c7, _0x27c8) => _0x27c2(_0x27c7) && _0x27c7.semana >= _0x2697(_0x1b7f(_0x27c8) || {});
+function _0x27c9(_0x27ca, _0x27cb) {
+return [...S.ah.hor.values()].filter(_0x27cc => _0x27cc.user_id === _0x27ca && (!_0x27cb || _0x27cc.semana <= _0x27cb) && _0x27c6(_0x27cc, _0x27ca))
+.sort((_0x27cd, _0x27ce) => _0x27cd.semana.localeCompare(_0x27ce.semana))
+.map(_0x27cf => { const _0x27d0 = _0x26fb(_0x27cf, _0x266d(_0x27ca, _0x27cf.semana)); return { semana: _0x27cf.semana, dif: Math.round((_0x27d0.total - _0x27d0.meta) * 100) / 100 }; })
+.filter(_0x27d1 => Math.abs(_0x27d1.dif) > 0.01);
 }
-function _0x27ce(_0x27cf, _0x27d0, _0x27d1) {
-let _0x27d2 = _0x27c7(_0x27cf, _0x27d0, _0x27d1);
-const _0x27d3 = [...S.ah.hor.values()].filter(_0x27d4 => _0x27d4.user_id === _0x27cf && _0x27d4.semana > _0x27d1 && _0x27c2(_0x27d4)).sort((_0x27d5, _0x27d6) => _0x27d5.semana.localeCompare(_0x27d6.semana));
-for (const _0x27d7 of _0x27d3) {
-const _0x27d8 = _0x26fb(_0x27d7, _0x266d(_0x27cf, _0x27d7.semana));
-_0x27d2 += _0x27d8.total - _0x27d8.meta;
-if (_0x27d2 > -0.01)
-return _0x27d7.semana;
+const _0x27d2 = (_0x27d3, _0x27d4) => {
+const _0x27d5 = _0x27c9(_0x27d3, _0x27d4);
+return _0x27d5.length ? 'De dónde sale: ' + _0x27d5.map(_0x27d6 => `semana del ${+_0x27d6.semana.slice(8)} ${_0x2544[+_0x27d6.semana.slice(5, 7) - 1]}: ${_0x27d6.dif > 0 ? '+' : '−'}${_0x2508(Math.abs(_0x27d6.dif))}`).join(' · ') : 'Todas sus semanas completas cumplen la meta';
+};
+function _0x27d7(_0x27d8, _0x27d9, _0x27da) {
+let _0x27db = 0;
+S.ah.hor.forEach(_0x27dc => { if (_0x27dc.user_id === _0x27d8 && (!_0x27da || _0x27dc.semana <= _0x27da) && _0x27c6(_0x27dc, _0x27d8)) {
+const _0x27dd = _0x26fb(_0x27dc, _0x266d(_0x27d8, _0x27dc.semana));
+_0x27db += _0x27dd.total - _0x27dd.meta;
+} });
+return Math.round(_0x27db * 100) / 100;
+}
+function _0x27de(_0x27df, _0x27e0, _0x27e1) {
+let _0x27e2 = _0x27d7(_0x27df, _0x27e0, _0x27e1);
+const _0x27e3 = [...S.ah.hor.values()].filter(_0x27e4 => _0x27e4.user_id === _0x27df && _0x27e4.semana > _0x27e1 && _0x27c6(_0x27e4, _0x27df)).sort((_0x27e5, _0x27e6) => _0x27e5.semana.localeCompare(_0x27e6.semana));
+for (const _0x27e7 of _0x27e3) {
+const _0x27e8 = _0x26fb(_0x27e7, _0x266d(_0x27df, _0x27e7.semana));
+_0x27e2 += _0x27e8.total - _0x27e8.meta;
+if (_0x27e2 > -0.01)
+return _0x27e7.semana;
 }
 return null;
 }
-function _0x27d9(_0x27da, _0x27db, _0x27dc) {
-let _0x27dd = 0, _0x27de = 0, _0x27df = 0;
-const _0x27e0 = new Map();
-_0x2688(_0x27db).forEach(_0x27e1 => {
-const _0x27e2 = _0x2096(_0x27e1), _0x27e3 = S.ah.hor.get(_0x2694(_0x27da, _0x27e2)), _0x27e4 = (_0x2313(_0x27e1) + 6) % 7 + 1;
-if (!_0x27e3 || !_0x27e3['d' + _0x27e4])
+function _0x27e9(_0x27ea, _0x27eb, _0x27ec) {
+let _0x27ed = 0, _0x27ee = 0, _0x27ef = 0;
+const _0x27f0 = new Map();
+_0x2688(_0x27eb).forEach(_0x27f1 => {
+const _0x27f2 = _0x2096(_0x27f1), _0x27f3 = S.ah.hor.get(_0x2694(_0x27ea, _0x27f2)), _0x27f4 = (_0x2313(_0x27f1) + 6) % 7 + 1;
+if (!_0x27f3 || !_0x27f3['d' + _0x27f4])
 return;
-if (!_0x27e0.has(_0x27e2))
-_0x27e0.set(_0x27e2, _0x26db(_0x27e3, _0x266d(_0x27da, _0x27e2)));
-const _0x27e5 = _0x27e0.get(_0x27e2);
-_0x27df++;
-_0x27dd += _0x27e5.porDia[_0x27e4 - 1];
-_0x27de += _0x27e5.metaDia[_0x27e4 - 1];
+if (!_0x27f0.has(_0x27f2))
+_0x27f0.set(_0x27f2, _0x26db(_0x27f3, _0x266d(_0x27ea, _0x27f2)));
+const _0x27f5 = _0x27f0.get(_0x27f2);
+_0x27ef++;
+_0x27ed += _0x27f5.porDia[_0x27f4 - 1];
+_0x27ee += _0x27f5.metaDia[_0x27f4 - 1];
 });
-return { h: Math.round(_0x27dd * 100) / 100, meta: Math.round(_0x27de * 100) / 100, dias: _0x27df };
+return { h: Math.round(_0x27ed * 100) / 100, meta: Math.round(_0x27ee * 100) / 100, dias: _0x27ef };
 }
-const _0x27e6 = _0x27e7 => (_0x27e7 > 0 ? '+' : _0x27e7 < 0 ? '−' : '') + _0x2508(Math.abs(_0x27e7));
-const _0x2508 = _0x27e8 => { const _0x27e9 = Math.round(_0x27e8 * 60); return `${Math.floor(_0x27e9 / 60)} h${_0x27e9 % 60 ? ' ' + String(_0x27e9 % 60).padStart(2, '0') + ' min' : ''}`; };
-function _0x27ea(_0x27eb) { const _0x27ec = _0x2533(_0x27eb, 6), _0x27ed = _0x27ee => `${+_0x27ee.slice(8)} de ${_0x267d[+_0x27ee.slice(5, 7) - 1]}`; return `del lunes ${_0x27ed(_0x27eb)} al domingo ${_0x27ed(_0x27ec)}${_0x27ec.slice(0, 4) !== _0x2531().slice(0, 4) ? ' de ' + _0x27ec.slice(0, 4) : ''}`; }
-function _0x27ef(_0x27f0, _0x27f1) {
-if (!_0x27f0)
+const _0x27f6 = _0x27f7 => (_0x27f7 > 0 ? '+' : _0x27f7 < 0 ? '−' : '') + _0x2508(Math.abs(_0x27f7));
+const _0x2508 = _0x27f8 => { const _0x27f9 = Math.round(_0x27f8 * 60); return `${Math.floor(_0x27f9 / 60)} h${_0x27f9 % 60 ? ' ' + String(_0x27f9 % 60).padStart(2, '0') + ' min' : ''}`; };
+function _0x27fa(_0x27fb) { const _0x27fc = _0x2533(_0x27fb, 6), _0x27fd = _0x27fe => `${+_0x27fe.slice(8)} de ${_0x267d[+_0x27fe.slice(5, 7) - 1]}`; return `del lunes ${_0x27fd(_0x27fb)} al domingo ${_0x27fd(_0x27fc)}${_0x27fc.slice(0, 4) !== _0x2531().slice(0, 4) ? ' de ' + _0x27fc.slice(0, 4) : ''}`; }
+function _0x27ff(_0x2800, _0x2801) {
+if (!_0x2800)
 return '<span class="tv">—</span>';
-const _0x27f2 = _0x267a[_0x27f0], _0x27f3 = _0x2312(_0x27f0), _0x27f4 = S.ah.feriados.has(_0x27f1);
-if (_0x27f2)
-return `<span class="tu e-${_0x27f2}">${_0x1a3a(_0x27f0)}</span>`;
-const _0x27f5 = _0x24f9(_0x27f0), _0x27f6 = _0x24fb(_0x27f0), _0x27f7 = _0x26c7(_0x27f0);
-return `<span class="tu">${_0x1a3a(_0x27f7.replace(/ SB$/, ''))}</span>${/ SB$/.test(_0x27f7) ? '<small class="sb" title="Este día no toma break: no se descuenta el refrigerio">sin break</small>' : ''}${_0x27f5 ? `<small class="cumple" title="Día de cumpleaños: puede salir antes y sus horas se cuentan completas">🎂 cumpleaños${_0x27f6 ? ' · sale ' + _0x1a3a(_0x2507(_0x27f6)) : ''}</small>` : ''}${_0x27f4 && _0x27f3 != null ? '<small class="gana" title="Trabaja en feriado: genera un compensado">★ feriado</small>' : ''}`;
+const _0x2802 = _0x267a[_0x2800], _0x2803 = _0x2312(_0x2800), _0x2804 = S.ah.feriados.has(_0x2801);
+if (_0x2802)
+return `<span class="tu e-${_0x2802}">${_0x1a3a(_0x2800)}</span>`;
+const _0x2805 = _0x24f9(_0x2800), _0x2806 = _0x24fb(_0x2800), _0x2807 = _0x26c7(_0x2800);
+return `<span class="tu">${_0x1a3a(_0x2807.replace(/ SB$/, ''))}</span>${/ SB$/.test(_0x2807) ? '<small class="sb" title="Este día no toma break: no se descuenta el refrigerio">sin break</small>' : ''}${_0x2805 ? `<small class="cumple" title="Día de cumpleaños: puede salir antes y sus horas se cuentan completas">🎂 cumpleaños${_0x2806 ? ' · sale ' + _0x1a3a(_0x2507(_0x2806)) : ''}</small>` : ''}${_0x2804 && _0x2803 != null ? '<small class="gana" title="Trabaja en feriado: genera un compensado">★ feriado</small>' : ''}`;
 }
 function _0x1cc9() {
 if (!S.ah.ok) {
@@ -7240,430 +7244,430 @@ if (!S.ah.error)
 _0x26a8();
 return;
 }
-const _0x27f8 = _0x1a1b(), _0x27f9 = _0x2668(), _0x27fa = _0x1a16(), _0x27fb = S.ah.semana, _0x27fc = Array.from({ length: 7 }, (_0x27fd, _0x27fe) => _0x2533(_0x27fb, _0x27fe)), _0x27ff = _0x2531();
-const _0x2800 = _0x269b().filter(_0x2801 => _0x2697(_0x2801) <= _0x27fb);
-const _0x2802 = _0x27fc.map(_0x2803 => {
-const _0x2804 = S.ah.feriados.get(_0x2803);
-return `<th class="hd ${_0x2804 ? 'fer' : ''} ${_0x2803 === _0x27ff ? 'hoy' : ''}" title="${_0x2804 ? _0x1a3a(_0x2804.nombre) : ''}">${_0x2548[_0x2313(_0x2803)]} ${_0x2803.slice(8)}${_0x2804 ? `<i>FERIADO</i>` : ''}</th>`;
+const _0x2808 = _0x1a1b(), _0x2809 = _0x2668(), _0x280a = _0x1a16(), _0x280b = S.ah.semana, _0x280c = Array.from({ length: 7 }, (_0x280d, _0x280e) => _0x2533(_0x280b, _0x280e)), _0x280f = _0x2531();
+const _0x2810 = _0x269b().filter(_0x2811 => _0x2697(_0x2811) <= _0x280b);
+const _0x2812 = _0x280c.map(_0x2813 => {
+const _0x2814 = S.ah.feriados.get(_0x2813);
+return `<th class="hd ${_0x2814 ? 'fer' : ''} ${_0x2813 === _0x280f ? 'hoy' : ''}" title="${_0x2814 ? _0x1a3a(_0x2814.nombre) : ''}">${_0x2548[_0x2313(_0x2813)]} ${_0x2813.slice(8)}${_0x2814 ? `<i>FERIADO</i>` : ''}</th>`;
 }).join('');
-const _0x2805 = _0x2800.map(_0x2806 => {
-const _0x2807 = _0x266c(_0x2806.id), _0x2808 = S.ah.hor.get(_0x2694(_0x2806.id, _0x27fb)) || {}, _0x2809 = _0x266d(_0x2806, _0x27fb);
-const _0x280a = _0x26fb(_0x2808, _0x2809), _0x280b = [1, 2, 3, 4, 5, 6, 7].some(_0x280c => _0x2808['d' + _0x280c]);
-const _0x280d = _0x27fa ? null : { arr: _0x26b5(_0x2806.id, _0x2533(_0x27fb, -1)).saldo, cie: _0x26b5(_0x2806.id, _0x2533(_0x27fb, 6)).saldo };
-const _0x280e = _0x280f => _0x280f < 0 ? `<b class="adel" title="Se le adelantó ${-_0x280f} compensado(s): los devuelve trabajando un feriado">${_0x280f}</b><small class="adel-t">adelantado</small>` : _0x280f > 0 ? `<b class="debe">${_0x280f}</b>` : '<b>0</b>';
-const _0x2810 = _0x27c7(_0x2806.id, _0x2809, _0x27fb), _0x2811 = _0x2810 < -0.01 ? _0x27ce(_0x2806.id, _0x2809, _0x27fb) : null, _0x2812 = _0x27d9(_0x2806.id, _0x27fb.slice(0, 7), _0x2809);
-const _0x2813 = _0x27c7(_0x2806.id, _0x2809, _0x2533(_0x27fb, -7)), _0x2814 = _0x2813 < -0.01 && _0x2810 > _0x2813 + 0.01;
-const _0x2815 = Math.abs(_0x2810) < 0.01 ? (_0x2814 ? `<span class="hb ok" title="Debía ${_0x2508(-_0x2813)} y las compensó esta semana">✔ Saldado</span><small class="rec-ok">compensó ${_0x2508(-_0x2813)} de semanas anteriores</small>` : '<span class="hb ok">✔ Al día</span>') :
-_0x2810 < -0.01 && _0x2814 ? `<span class="hb falta">Debe ${_0x2508(-_0x2810)}</span><small class="rec-ok">compensó ${_0x2508(_0x2810 - _0x2813)} esta semana</small>` : _0x2810 < 0 ? `<span class="hb falta">Debe ${_0x2508(-_0x2810)}</span>` : `<span class="hb exc">A favor ${_0x2508(_0x2810)}</span>`;
-const _0x2816 = _0x2811 ? `<small class="rec-ok">✔ Recupera en la semana del ${_0x1a3a(+_0x2811.slice(8) + ' ' + _0x2544[+_0x2811.slice(5, 7) - 1])}</small>` : (_0x2810 < -0.01 ? '<small class="rec-no">Sin recuperación programada</small>' : '');
-const _0x2817 = _0x2808.acuerdo ? `<small class="acu" title="${_0x1a3a(_0x2808.acuerdo)}">📝 ${_0x1a3a(_0x2808.acuerdo)}</small>` : '';
-return `<tr><th class="ap"><b>${_0x1a3a(_0x2806.nombre || _0x2806.codigo)}</b><small>${_0x1a3a([(_0x2807.cargo || _0x1a0a[_0x2806.rol] || '').toUpperCase(), (_0x2807.area_trabajo || (_0x2806.rol === 'asesor' ? _0x2048[_0x2806.area] || '' : '')).toUpperCase()].filter(Boolean).join(' · '))}</small>
-        <div class="hcont">${_0x280b ? _0x27bb(_0x280a, _0x280a.meta, -Math.min(0, _0x2813)) : '<span class="hb vacio">Sin horario</span>'}<small>${_0x280a.cese ? `cese desde el ${_0x2548[_0x2313(_0x2533(_0x27fb, _0x280a.cese - 1))].toLowerCase()} ${_0x2533(_0x27fb, _0x280a.cese - 1).slice(8)}` : `meta ${_0x2809} h`}</small></div>
-        ${_0x2812.dias ? `<small class="hmes" title="Horas programadas en el mes / horas que corresponden (la meta semanal repartida entre sus días laborables)">Mes: ${_0x2508(_0x2812.h)} de ${_0x2508(_0x2812.meta)}</small>` : ''}</th>
-      ${_0x27fc.map((_0x2818, _0x2819) => `<td class="ht ${S.ah.feriados.has(_0x2818) ? 'fer' : ''} ${_0x27f9 ? 'edit' : ''}" ${_0x27f9 ? `data-act="hor-celda" data-id="${_0x2806.id}" data-i="${_0x2819 + 1}"` : ''}>${_0x27ef(_0x2808['d' + (_0x2819 + 1)], _0x2818)}</td>`).join('')}
-      <td class="ht ${_0x27f9 ? 'edit' : ''}" ${_0x27f9 ? `data-act="hor-break" data-id="${_0x2806.id}"` : ''}>${_0x2808.refrigerio ? _0x1a3a(String(_0x2808.refrigerio).slice(0, 5)) : '—'}</td>
-      <td class="ht saldo ${_0x27f9 ? 'edit' : ''}" ${_0x27f9 ? `data-act="hor-acuerdo" data-id="${_0x2806.id}" title="Clic para anotar un acuerdo de recuperación"` : ''}>${_0x2815}${_0x2816}${_0x2817}</td>
-      ${_0x27fa ? '' : `<td class="num">${_0x280e(_0x280d.arr)}</td><td class="num">${_0x280e(_0x280d.cie)}</td>`}</tr>`;
+const _0x2815 = _0x2810.map(_0x2816 => {
+const _0x2817 = _0x266c(_0x2816.id), _0x2818 = S.ah.hor.get(_0x2694(_0x2816.id, _0x280b)) || {}, _0x2819 = _0x266d(_0x2816, _0x280b);
+const _0x281a = _0x26fb(_0x2818, _0x2819), _0x281b = [1, 2, 3, 4, 5, 6, 7].some(_0x281c => _0x2818['d' + _0x281c]);
+const _0x281d = _0x280a ? null : { arr: _0x26b5(_0x2816.id, _0x2533(_0x280b, -1)).saldo, cie: _0x26b5(_0x2816.id, _0x2533(_0x280b, 6)).saldo };
+const _0x281e = _0x281f => _0x281f < 0 ? `<b class="adel" title="Se le adelantó ${-_0x281f} compensado(s): los devuelve trabajando un feriado">${_0x281f}</b><small class="adel-t">adelantado</small>` : _0x281f > 0 ? `<b class="debe">${_0x281f}</b>` : '<b>0</b>';
+const _0x2820 = _0x27d7(_0x2816.id, _0x2819, _0x280b), _0x2821 = _0x2820 < -0.01 ? _0x27de(_0x2816.id, _0x2819, _0x280b) : null, _0x2822 = _0x27e9(_0x2816.id, _0x280b.slice(0, 7), _0x2819);
+const _0x2823 = _0x27d7(_0x2816.id, _0x2819, _0x2533(_0x280b, -7)), _0x2824 = _0x2823 < -0.01 && _0x2820 > _0x2823 + 0.01;
+const _0x2825 = Math.abs(_0x2820) < 0.01 ? (_0x2824 ? `<span class="hb ok" title="Debía ${_0x2508(-_0x2823)} y las compensó esta semana">✔ Saldado</span><small class="rec-ok">compensó ${_0x2508(-_0x2823)} de semanas anteriores</small>` : '<span class="hb ok">✔ Al día</span>') :
+_0x2820 < -0.01 && _0x2824 ? `<span class="hb falta">Debe ${_0x2508(-_0x2820)}</span><small class="rec-ok">compensó ${_0x2508(_0x2820 - _0x2823)} esta semana</small>` : _0x2820 < 0 ? `<span class="hb falta">Debe ${_0x2508(-_0x2820)}</span>` : `<span class="hb exc">A favor ${_0x2508(_0x2820)}</span>`;
+const _0x2826 = _0x2821 ? `<small class="rec-ok">✔ Recupera en la semana del ${_0x1a3a(+_0x2821.slice(8) + ' ' + _0x2544[+_0x2821.slice(5, 7) - 1])}</small>` : (_0x2820 < -0.01 ? '<small class="rec-no">Sin recuperación programada</small>' : '');
+const _0x2827 = _0x2818.acuerdo ? `<small class="acu" title="${_0x1a3a(_0x2818.acuerdo)}">📝 ${_0x1a3a(_0x2818.acuerdo)}</small>` : '';
+return `<tr><th class="ap"><b>${_0x1a3a(_0x2816.nombre || _0x2816.codigo)}</b><small>${_0x1a3a([(_0x2817.cargo || _0x1a0a[_0x2816.rol] || '').toUpperCase(), (_0x2817.area_trabajo || (_0x2816.rol === 'asesor' ? _0x2048[_0x2816.area] || '' : '')).toUpperCase()].filter(Boolean).join(' · '))}</small>
+        <div class="hcont">${_0x281b ? _0x27bb(_0x281a, _0x281a.meta, -Math.min(0, _0x2823)) : '<span class="hb vacio">Sin horario</span>'}<small>${_0x281a.cese ? `cese desde el ${_0x2548[_0x2313(_0x2533(_0x280b, _0x281a.cese - 1))].toLowerCase()} ${_0x2533(_0x280b, _0x281a.cese - 1).slice(8)}` : `meta ${_0x2819} h`}</small></div>
+        ${_0x2822.dias ? `<small class="hmes" title="Horas programadas en el mes / horas que corresponden (la meta semanal repartida entre sus días laborables)">Mes: ${_0x2508(_0x2822.h)} de ${_0x2508(_0x2822.meta)}</small>` : ''}</th>
+      ${_0x280c.map((_0x2828, _0x2829) => `<td class="ht ${S.ah.feriados.has(_0x2828) ? 'fer' : ''} ${_0x2809 ? 'edit' : ''}" ${_0x2809 ? `data-act="hor-celda" data-id="${_0x2816.id}" data-i="${_0x2829 + 1}"` : ''}>${_0x27ff(_0x2818['d' + (_0x2829 + 1)], _0x2828)}</td>`).join('')}
+      <td class="ht ${_0x2809 ? 'edit' : ''}" ${_0x2809 ? `data-act="hor-break" data-id="${_0x2816.id}"` : ''}>${_0x2818.refrigerio ? _0x1a3a(String(_0x2818.refrigerio).slice(0, 5)) : '—'}</td>
+      <td class="ht saldo ${_0x2809 ? 'edit' : ''}" ${_0x2809 ? `data-act="hor-acuerdo" data-id="${_0x2816.id}"` : ''} title="${_0x1a3a(_0x27d2(_0x2816.id, _0x280b))}${_0x2809 ? ' · Clic para anotar un acuerdo de recuperación' : ''}">${_0x2825}${_0x2826}${_0x2827}</td>
+      ${_0x280a ? '' : `<td class="num">${_0x281e(_0x281d.arr)}</td><td class="num">${_0x281e(_0x281d.cie)}</td>`}</tr>`;
 }).join('');
-const _0x281a = !_0x27f8 && S.ah.hor.get(_0x2694(S.uid, _0x27fb));
-const _0x281b = _0x27f8 ? _0x2800.flatMap(_0x281c => _0x27fc.map(_0x281d => ({ p: _0x281c, d: _0x281d, h: _0x26c2(_0x281c.id, _0x281d), m: S.ah.asis.get(_0x2691(_0x281c.id, _0x281d)) })).filter(_0x281e => _0x281e.h && _0x281e.m && _0x281e.m !== _0x281e.h)) : [];
-_0x1a38('#main').innerHTML = `<div class="head"><div><h1>Horario</h1><p class="sub">${_0x27f8 ? 'Arma el horario semanal de cada formador. Haz clic en un día para editarlo. El contador de horas descuenta el refrigerio.' : _0x27fa ? 'Arma el horario semanal de tus asesores. Haz clic en un día para editarlo. Si alguno no se conecta a su hora de entrada, el portal te avisará.' : 'Tu horario de la semana. Si necesitas un cambio, coordínalo con tu jefatura.'}</p></div></div>
+const _0x282a = !_0x2808 && S.ah.hor.get(_0x2694(S.uid, _0x280b));
+const _0x282b = _0x2808 ? _0x2810.flatMap(_0x282c => _0x280c.map(_0x282d => ({ p: _0x282c, d: _0x282d, h: _0x26c2(_0x282c.id, _0x282d), m: S.ah.asis.get(_0x2691(_0x282c.id, _0x282d)) })).filter(_0x282e => _0x282e.h && _0x282e.m && _0x282e.m !== _0x282e.h)) : [];
+_0x1a38('#main').innerHTML = `<div class="head"><div><h1>Horario</h1><p class="sub">${_0x2808 ? 'Arma el horario semanal de cada formador. Haz clic en un día para editarlo. El contador de horas descuenta el refrigerio.' : _0x280a ? 'Arma el horario semanal de tus asesores. Haz clic en un día para editarlo. Si alguno no se conecta a su hora de entrada, el portal te avisará.' : 'Tu horario de la semana. Si necesitas un cambio, coordínalo con tu jefatura.'}</p></div></div>
     <div class="ah-bar">
-      <button class="btn ghost sm" data-act="hor-sem" data-id="-7" aria-label="Semana anterior">◀</button><b class="sem-tx">Semana ${_0x1a3a(_0x27ea(_0x27fb))}</b><button class="btn ghost sm" data-act="hor-sem" data-id="7" aria-label="Semana siguiente">▶</button>
+      <button class="btn ghost sm" data-act="hor-sem" data-id="-7" aria-label="Semana anterior">◀</button><b class="sem-tx">Semana ${_0x1a3a(_0x27fa(_0x280b))}</b><button class="btn ghost sm" data-act="hor-sem" data-id="7" aria-label="Semana siguiente">▶</button>
       <button class="btn ghost sm" data-act="hor-sem" data-id="0">Esta semana</button>
-      ${_0x27f9 ? `<button class="btn ghost sm" data-act="hor-copiar">⧉ Copiar semana anterior</button><button class="btn danger sm" data-act="hor-borrar-sem">🗑 Borrar horario de la semana</button>` : ''}
-      ${_0x27f8 ? `<button class="btn ghost sm" data-act="fichas">🗂 Fichas del personal</button>
-        ${_0x2731('hormes', _0x27fb.slice(0, 7))}<button class="btn add sm" data-act="hor-xls">Descargar Excel del mes</button>` : ''}
+      ${_0x2809 ? `<button class="btn ghost sm" data-act="hor-copiar">⧉ Copiar semana anterior</button><button class="btn danger sm" data-act="hor-borrar-sem">🗑 Borrar horario de la semana</button>` : ''}
+      ${_0x2808 ? `<button class="btn ghost sm" data-act="fichas">🗂 Fichas del personal</button>
+        ${_0x2731('hormes', _0x280b.slice(0, 7))}<button class="btn add sm" data-act="hor-xls">Descargar Excel del mes</button>` : ''}
     </div>
-    ${_0x281b.length ? `<div class="aviso comp-aviso"><span>⚠️ <b>El horario y la asistencia no coinciden:</b> ${_0x281b.map(_0x281f => `${_0x1a3a(_0x281f.p.nombre || _0x281f.p.codigo)} · ${_0x2548[_0x2313(_0x281f.d)]} ${_0x281f.d.slice(8)}: horario <b>${_0x1a3a(_0x26c3(_0x281f.p.id, _0x281f.d))}</b>, asistencia marcada <b>${_0x1a3a(_0x281f.m)}</b>`).join(' · ')}. Mientras tanto se usa lo marcado en Asistencia (por eso un compensado puede no descontarse).</span> <button class="btn sm" data-act="hor-choques">Usar el horario</button></div>` : ''}
-    ${_0x281a ? `<div class="mi-hor">${_0x27fc.map((_0x2820, _0x2821) => { const _0x2822 = _0x281a['d' + (_0x2821 + 1)]; return `<div class="mh ${_0x2820 === _0x27ff ? 'hoy' : ''} ${S.ah.feriados.has(_0x2820) ? 'fer' : ''}"><small>${_0x2548[_0x2313(_0x2820)]} ${_0x2820.slice(8)}</small><b>${_0x1a3a(_0x2822 ? _0x2549(_0x2822) : '—')}</b>${_0x2312(_0x2822) != null ? `<span>${_0x2508(_0x2312(_0x2822))}</span>` : ''}</div>`; }).join('')}</div>` : (!_0x27f8 ? '<div class="empty"><b>Aún no tienes horario para esta semana</b>Tu jefatura lo publicará pronto.</div>' : '')}
-    ${_0x27f9 || _0x281a ? `<div class="scroll ah-hor"><table class="tb hor"><thead><tr><th class="ap">Colaborador · horas de la semana</th>${_0x2802}<th>Break</th><th title="Horas acumuladas: lo que debe o tiene a favor sumando todas las semanas completas hasta esta">Saldo de horas</th>${_0x27fa ? '' : '<th class="num" title="Compensados pendientes al empezar la semana (negativo = adelantado)">Arrastra comp.</th><th class="num" title="Compensados pendientes al terminar la semana (negativo = adelantado)">Cierre semana</th>'}</tr></thead>
-      <tbody>${_0x2805}</tbody></table></div>
-    <p class="meta" style="margin-top:8px">Horas: se descuentan ${_0x267b} min de refrigerio en turnos de más de ${_0x267c} h. Feriado, compensado, vacaciones y descanso médico valen las horas que la persona trabaja ese día (el mismo día de semanas anteriores o, si no hay, lo que falta para completar la meta), sin pasarla. <b>CESE:</b> desde ese día la persona ya no cuenta; esa semana no debe ni le sobran horas. <b>Saldo de horas:</b> suma lo que falta o sobra en cada semana completa; si alguien debe horas (por ejemplo, 2 h menos esta semana) y la semana siguiente se le programan 2 h de más, las <b>compensa</b> y su saldo queda <b>saldado</b>. ${_0x27fa ? '' : '<b>Compensados:</b> trabajar un feriado suma 1 (al pasar el día) y un COMPENSADO resta 1; un número negativo es un compensado adelantado que se paga con el siguiente feriado trabajado.'}</p>` : ''}`;
+    ${_0x282b.length ? `<div class="aviso comp-aviso"><span>⚠️ <b>El horario y la asistencia no coinciden:</b> ${_0x282b.map(_0x282f => `${_0x1a3a(_0x282f.p.nombre || _0x282f.p.codigo)} · ${_0x2548[_0x2313(_0x282f.d)]} ${_0x282f.d.slice(8)}: horario <b>${_0x1a3a(_0x26c3(_0x282f.p.id, _0x282f.d))}</b>, asistencia marcada <b>${_0x1a3a(_0x282f.m)}</b>`).join(' · ')}. Mientras tanto se usa lo marcado en Asistencia (por eso un compensado puede no descontarse).</span> <button class="btn sm" data-act="hor-choques">Usar el horario</button></div>` : ''}
+    ${_0x282a ? `<div class="mi-hor">${_0x280c.map((_0x2830, _0x2831) => { const _0x2832 = _0x282a['d' + (_0x2831 + 1)]; return `<div class="mh ${_0x2830 === _0x280f ? 'hoy' : ''} ${S.ah.feriados.has(_0x2830) ? 'fer' : ''}"><small>${_0x2548[_0x2313(_0x2830)]} ${_0x2830.slice(8)}</small><b>${_0x1a3a(_0x2832 ? _0x2549(_0x2832) : '—')}</b>${_0x2312(_0x2832) != null ? `<span>${_0x2508(_0x2312(_0x2832))}</span>` : ''}</div>`; }).join('')}</div>` : (!_0x2808 ? '<div class="empty"><b>Aún no tienes horario para esta semana</b>Tu jefatura lo publicará pronto.</div>' : '')}
+    ${_0x2809 || _0x282a ? `<div class="scroll ah-hor"><table class="tb hor"><thead><tr><th class="ap">Colaborador · horas de la semana</th>${_0x2812}<th>Break</th><th title="Horas acumuladas: lo que debe o tiene a favor sumando todas las semanas completas hasta esta">Saldo de horas</th>${_0x280a ? '' : '<th class="num" title="Compensados pendientes al empezar la semana (negativo = adelantado)">Arrastra comp.</th><th class="num" title="Compensados pendientes al terminar la semana (negativo = adelantado)">Cierre semana</th>'}</tr></thead>
+      <tbody>${_0x2815}</tbody></table></div>
+    <p class="meta" style="margin-top:8px">Horas: se descuentan ${_0x267b} min de refrigerio en turnos de más de ${_0x267c} h. Feriado, compensado, vacaciones y descanso médico valen las horas que la persona trabaja ese día (el mismo día de semanas anteriores o, si no hay, lo que falta para completar la meta), sin pasarla. <b>CESE:</b> desde ese día la persona ya no cuenta; esa semana no debe ni le sobran horas. <b>Saldo de horas:</b> suma lo que falta o sobra en cada semana completa (los 7 días puestos) desde que la persona está en su rol; pasa el mouse sobre el saldo para ver de qué semanas sale; si alguien debe horas (por ejemplo, 2 h menos esta semana) y la semana siguiente se le programan 2 h de más, las <b>compensa</b> y su saldo queda <b>saldado</b>. ${_0x280a ? '' : '<b>Compensados:</b> trabajar un feriado suma 1 (al pasar el día) y un COMPENSADO resta 1; un número negativo es un compensado adelantado que se paga con el siguiente feriado trabajado.'}</p>` : ''}`;
 }
-async function _0x2823(_0x2824, _0x2825) {
-const _0x2826 = S.ah.semana, _0x2827 = S.ah.hor.get(_0x2694(_0x2824, _0x2826)) || { user_id: _0x2824, semana: _0x2826 };
-const _0x2828 = { ..._0x2827, ..._0x2825, user_id: _0x2824, semana: _0x2826, actualizado: new Date().toISOString() };
-S.ah.hor.set(_0x2694(_0x2824, _0x2826), _0x2828);
+async function _0x2833(_0x2834, _0x2835) {
+const _0x2836 = S.ah.semana, _0x2837 = S.ah.hor.get(_0x2694(_0x2834, _0x2836)) || { user_id: _0x2834, semana: _0x2836 };
+const _0x2838 = { ..._0x2837, ..._0x2835, user_id: _0x2834, semana: _0x2836, actualizado: new Date().toISOString() };
+S.ah.hor.set(_0x2694(_0x2834, _0x2836), _0x2838);
 if (_0x1a1b())
-Object.keys(_0x2825).forEach(_0x2829 => {
-const _0x282a = /^d([1-7])$/.exec(_0x2829);
-if (!_0x282a)
+Object.keys(_0x2835).forEach(_0x2839 => {
+const _0x283a = /^d([1-7])$/.exec(_0x2839);
+if (!_0x283a)
 return;
-const _0x282b = _0x2533(_0x2826, _0x282a[1] - 1), _0x282c = _0x267a[_0x2825[_0x2829]], _0x282d = S.ah.asis.get(_0x2691(_0x2824, _0x282b));
-if (_0x282c && _0x282d && _0x282d !== _0x282c)
-_0x272b(_0x2824, _0x282b, '');
+const _0x283b = _0x2533(_0x2836, _0x283a[1] - 1), _0x283c = _0x267a[_0x2835[_0x2839]], _0x283d = S.ah.asis.get(_0x2691(_0x2834, _0x283b));
+if (_0x283c && _0x283d && _0x283d !== _0x283c)
+_0x272b(_0x2834, _0x283b, '');
 });
 _0x1a7b();
-const { error: _0x282e } = await _0x1a07.from('horario').upsert({ user_id: _0x2824, semana: _0x2826, d1: _0x2828.d1 || null, d2: _0x2828.d2 || null, d3: _0x2828.d3 || null, d4: _0x2828.d4 || null, d5: _0x2828.d5 || null, d6: _0x2828.d6 || null, d7: _0x2828.d7 || null, refrigerio: _0x2828.refrigerio || null, acuerdo: _0x2828.acuerdo || null, actualizado: _0x2828.actualizado }, { onConflict: 'user_id,semana' });
-if (_0x282e) {
-alert('No se pudo guardar el horario: ' + _0x1a52(_0x282e));
+const { error: _0x283e } = await _0x1a07.from('horario').upsert({ user_id: _0x2834, semana: _0x2836, d1: _0x2838.d1 || null, d2: _0x2838.d2 || null, d3: _0x2838.d3 || null, d4: _0x2838.d4 || null, d5: _0x2838.d5 || null, d6: _0x2838.d6 || null, d7: _0x2838.d7 || null, refrigerio: _0x2838.refrigerio || null, acuerdo: _0x2838.acuerdo || null, actualizado: _0x2838.actualizado }, { onConflict: 'user_id,semana' });
+if (_0x283e) {
+alert('No se pudo guardar el horario: ' + _0x1a52(_0x283e));
 S.ah.ok = false;
 _0x26a8();
 }
 }
-function _0x282f(_0x2830, _0x2831) {
-const _0x2832 = S.ah.semana, _0x2833 = _0x269b().find(_0x2834 => _0x2834.id === _0x2830), _0x2835 = _0x2533(_0x2832, _0x2831 - 1), _0x2836 = S.ah.hor.get(_0x2694(_0x2830, _0x2832)) || {}, _0x2837 = _0x2836['d' + _0x2831] || '';
-const _0x2838 = /^(\d{2}:\d{2}) - (\d{2}:\d{2})( SB)?( CU(?: (\d{2}:\d{2}))?)?$/.exec(_0x2837), _0x2839 = S.ah.feriados.get(_0x2835);
-const _0x283a = _0x269b().filter(_0x283b => _0x283b.id !== _0x2830 && _0x2697(_0x283b) <= _0x2832);
-const _0x283c = [1, 2, 3, 4, 5, 6, 7].filter(_0x283d => _0x283d !== _0x2831).map(_0x283e => {
-const _0x283f = _0x2533(_0x2832, _0x283e - 1);
-return `<label><input type="checkbox" name="cd" value="${_0x283e}"> ${_0x2548[_0x2313(_0x283f)].slice(0, 3)} ${+_0x283f.slice(8)}</label>`;
+function _0x283f(_0x2840, _0x2841) {
+const _0x2842 = S.ah.semana, _0x2843 = _0x269b().find(_0x2844 => _0x2844.id === _0x2840), _0x2845 = _0x2533(_0x2842, _0x2841 - 1), _0x2846 = S.ah.hor.get(_0x2694(_0x2840, _0x2842)) || {}, _0x2847 = _0x2846['d' + _0x2841] || '';
+const _0x2848 = /^(\d{2}:\d{2}) - (\d{2}:\d{2})( SB)?( CU(?: (\d{2}:\d{2}))?)?$/.exec(_0x2847), _0x2849 = S.ah.feriados.get(_0x2845);
+const _0x284a = _0x269b().filter(_0x284b => _0x284b.id !== _0x2840 && _0x2697(_0x284b) <= _0x2842);
+const _0x284c = [1, 2, 3, 4, 5, 6, 7].filter(_0x284d => _0x284d !== _0x2841).map(_0x284e => {
+const _0x284f = _0x2533(_0x2842, _0x284e - 1);
+return `<label><input type="checkbox" name="cd" value="${_0x284e}"> ${_0x2548[_0x2313(_0x284f)].slice(0, 3)} ${+_0x284f.slice(8)}</label>`;
 }).join('');
-_0x1ad7.innerHTML = `<form class="dlg" id="turno-f"><h3>${_0x1a3a(_0x2833 ? (_0x2833.nombre || _0x2833.codigo) : '')}</h3><p class="meta">${_0x1a3a(_0x1a2e(_0x2835))}${_0x2839 ? ' · <b>Feriado: ' + _0x1a3a(_0x2839.nombre) + '</b> (si trabaja, genera un compensado)' : ''}</p>
-    <div class="grid3"><label>Entrada<input type="time" name="ini" value="${_0x2838 ? _0x2838[1] : ''}"></label><label>Salida<input type="time" name="fin" value="${_0x2838 ? _0x2838[2] : ''}"></label></div>
-    <label class="chk"><input type="checkbox" name="sb" ${_0x2838 && _0x2838[3] ? 'checked' : ''}><span>Este día <b>no toma break</b> (no se le descuenta el refrigerio; por ejemplo, 8:00 a 16:00 cuenta 8 horas)</span></label>
-    <div class="cu-row"><label class="chk" style="margin:0"><input type="checkbox" name="cu" ${_0x2838 && _0x2838[4] ? 'checked' : ''}><span>🎂 <b>Día de cumpleaños</b>: puede salir antes y se le cuentan las horas completas del turno</span></label>
-      <label style="display:flex;align-items:center;gap:6px;margin:0">Sale a las <input type="time" name="cusal" value="${_0x2838 && _0x2838[5] ? _0x2838[5] : ''}" aria-label="Hora de salida por cumpleaños"></label><small class="meta">(opcional)</small></div>
+_0x1ad7.innerHTML = `<form class="dlg" id="turno-f"><h3>${_0x1a3a(_0x2843 ? (_0x2843.nombre || _0x2843.codigo) : '')}</h3><p class="meta">${_0x1a3a(_0x1a2e(_0x2845))}${_0x2849 ? ' · <b>Feriado: ' + _0x1a3a(_0x2849.nombre) + '</b> (si trabaja, genera un compensado)' : ''}</p>
+    <div class="grid3"><label>Entrada<input type="time" name="ini" value="${_0x2848 ? _0x2848[1] : ''}"></label><label>Salida<input type="time" name="fin" value="${_0x2848 ? _0x2848[2] : ''}"></label></div>
+    <label class="chk"><input type="checkbox" name="sb" ${_0x2848 && _0x2848[3] ? 'checked' : ''}><span>Este día <b>no toma break</b> (no se le descuenta el refrigerio; por ejemplo, 8:00 a 16:00 cuenta 8 horas)</span></label>
+    <div class="cu-row"><label class="chk" style="margin:0"><input type="checkbox" name="cu" ${_0x2848 && _0x2848[4] ? 'checked' : ''}><span>🎂 <b>Día de cumpleaños</b>: puede salir antes y se le cuentan las horas completas del turno</span></label>
+      <label style="display:flex;align-items:center;gap:6px;margin:0">Sale a las <input type="time" name="cusal" value="${_0x2848 && _0x2848[5] ? _0x2848[5] : ''}" aria-label="Hora de salida por cumpleaños"></label><small class="meta">(opcional)</small></div>
     <fieldset class="copia-t"><legend>⧉ Copiar este turno también a…</legend>
-      <div class="dias-sw">${_0x283c}<button type="button" class="btn ghost sm" data-cp-lab>Todos los laborables</button></div>
-      ${_0x283a.length ? `<details><summary class="meta" style="cursor:pointer"><b>Otras personas</b> (los mismos días) · ${_0x283a.length} disponibles</summary>
-        <div class="pers-sw" style="margin-top:8px">${_0x283a.map(_0x2840 => `<label><input type="checkbox" name="cp" value="${_0x2840.id}"> ${_0x1a3a(_0x2840.nombre || _0x2840.codigo)}</label>`).join('')}</div>
+      <div class="dias-sw">${_0x284c}<button type="button" class="btn ghost sm" data-cp-lab>Todos los laborables</button></div>
+      ${_0x284a.length ? `<details><summary class="meta" style="cursor:pointer"><b>Otras personas</b> (los mismos días) · ${_0x284a.length} disponibles</summary>
+        <div class="pers-sw" style="margin-top:8px">${_0x284a.map(_0x2850 => `<label><input type="checkbox" name="cp" value="${_0x2850.id}"> ${_0x1a3a(_0x2850.nombre || _0x2850.codigo)}</label>`).join('')}</div>
         <button type="button" class="btn ghost sm" data-cp-todos style="margin-top:6px">Marcar a todos</button></details>` : ''}
       <small class="meta">Marca los días o las personas <b>antes</b> de guardar o de elegir DESCANSO, FERIADO, etc. El cumpleaños no se copia.</small></fieldset>
-    <div class="tipo-sw esp">${_0x2679.map(_0x2841 => `<button type="button" class="${_0x2837 === _0x2841 ? 'on' : ''}" data-esp="${_0x2841}">${_0x2841}</button>`).join('')}<button type="button" data-esp="">Vaciar</button></div>
+    <div class="tipo-sw esp">${_0x2679.map(_0x2851 => `<button type="button" class="${_0x2847 === _0x2851 ? 'on' : ''}" data-esp="${_0x2851}">${_0x2851}</button>`).join('')}<button type="button" data-esp="">Vaciar</button></div>
     <p class="err" id="ferr" hidden></p>
     <div class="row"><button class="btn ghost" type="button" data-close>Cancelar</button><button class="btn" type="submit">Guardar</button></div></form>`;
-const _0x2842 = _0x1a38('#turno-f');
-_0x2842.querySelector('[data-cp-lab]').onclick = () => _0x2842.querySelectorAll('[name=cd]').forEach(_0x2843 => { const _0x2844 = _0x2836['d' + _0x2843.value]; _0x2843.checked = !_0x2844 || _0x2312(_0x2844) != null; });
-const _0x2845 = _0x2842.querySelector('[data-cp-todos]');
-if (_0x2845)
-_0x2845.onclick = () => _0x2842.querySelectorAll('[name=cp]').forEach(_0x2846 => { _0x2846.checked = true; });
-const _0x2847 = async (_0x2848, _0x2849) => {
-const _0x284a = [..._0x2842.querySelectorAll('[name=cd]:checked')].map(_0x284b => Number(_0x284b.value)), _0x284c = [_0x2830, ...[..._0x2842.querySelectorAll('[name=cp]:checked')].map(_0x284d => _0x284d.value)];
-const _0x284e = _0x26c7(_0x2848);
+const _0x2852 = _0x1a38('#turno-f');
+_0x2852.querySelector('[data-cp-lab]').onclick = () => _0x2852.querySelectorAll('[name=cd]').forEach(_0x2853 => { const _0x2854 = _0x2846['d' + _0x2853.value]; _0x2853.checked = !_0x2854 || _0x2312(_0x2854) != null; });
+const _0x2855 = _0x2852.querySelector('[data-cp-todos]');
+if (_0x2855)
+_0x2855.onclick = () => _0x2852.querySelectorAll('[name=cp]').forEach(_0x2856 => { _0x2856.checked = true; });
+const _0x2857 = async (_0x2858, _0x2859) => {
+const _0x285a = [..._0x2852.querySelectorAll('[name=cd]:checked')].map(_0x285b => Number(_0x285b.value)), _0x285c = [_0x2840, ...[..._0x2852.querySelectorAll('[name=cp]:checked')].map(_0x285d => _0x285d.value)];
+const _0x285e = _0x26c7(_0x2858);
 _0x1ad7.close();
-for (const _0x284f of _0x284c) {
-const _0x2850 = S.ah.hor.get(_0x2694(_0x284f, _0x2832)) || {}, _0x2851 = {};
-if (_0x284f === _0x2830)
-_0x2851['d' + _0x2831] = _0x2849;
+for (const _0x285f of _0x285c) {
+const _0x2860 = S.ah.hor.get(_0x2694(_0x285f, _0x2842)) || {}, _0x2861 = {};
+if (_0x285f === _0x2840)
+_0x2861['d' + _0x2841] = _0x2859;
 else
-_0x2851['d' + _0x2831] = _0x284e;
-_0x284a.forEach(_0x2852 => { _0x2851['d' + _0x2852] = _0x284e; });
-if (_0x284f !== _0x2830 && !_0x2850.refrigerio && _0x2836.refrigerio)
-_0x2851.refrigerio = _0x2836.refrigerio;
-await _0x2823(_0x284f, _0x2851);
+_0x2861['d' + _0x2841] = _0x285e;
+_0x285a.forEach(_0x2862 => { _0x2861['d' + _0x2862] = _0x285e; });
+if (_0x285f !== _0x2840 && !_0x2860.refrigerio && _0x2846.refrigerio)
+_0x2861.refrigerio = _0x2846.refrigerio;
+await _0x2833(_0x285f, _0x2861);
 }
 };
-_0x2842.querySelectorAll('[data-esp]').forEach(_0x2853 => _0x2853.onclick = () => _0x2847(_0x2853.dataset.esp, _0x2853.dataset.esp));
-_0x2842.onsubmit = _0x2854 => {
-_0x2854.preventDefault();
-const _0x2855 = _0x2842.ini.value, _0x2856 = _0x2842.fin.value, _0x2857 = _0x1a38('#ferr');
-if (!_0x2855 || !_0x2856) {
-_0x2857.textContent = 'Pon la hora de entrada y de salida, o elige una opción como DESCANSO.';
-_0x2857.hidden = false;
+_0x2852.querySelectorAll('[data-esp]').forEach(_0x2863 => _0x2863.onclick = () => _0x2857(_0x2863.dataset.esp, _0x2863.dataset.esp));
+_0x2852.onsubmit = _0x2864 => {
+_0x2864.preventDefault();
+const _0x2865 = _0x2852.ini.value, _0x2866 = _0x2852.fin.value, _0x2867 = _0x1a38('#ferr');
+if (!_0x2865 || !_0x2866) {
+_0x2867.textContent = 'Pon la hora de entrada y de salida, o elige una opción como DESCANSO.';
+_0x2867.hidden = false;
 return;
 }
-const _0x2858 = _0x2842.cusal.value;
-if (_0x2842.cu.checked && _0x2858 && (_0x2858 <= _0x2855 || _0x2858 > _0x2856) && _0x2856 > _0x2855) {
-_0x2857.textContent = 'La hora de salida por cumpleaños debe estar entre la entrada y la salida del turno.';
-_0x2857.hidden = false;
+const _0x2868 = _0x2852.cusal.value;
+if (_0x2852.cu.checked && _0x2868 && (_0x2868 <= _0x2865 || _0x2868 > _0x2866) && _0x2866 > _0x2865) {
+_0x2867.textContent = 'La hora de salida por cumpleaños debe estar entre la entrada y la salida del turno.';
+_0x2867.hidden = false;
 return;
 }
-const _0x2859 = `${_0x2855} - ${_0x2856}${_0x2842.sb.checked ? ' SB' : ''}`;
-_0x2847(_0x2859, _0x2859 + (_0x2842.cu.checked ? ' CU' + (_0x2858 ? ' ' + _0x2858 : '') : ''));
+const _0x2869 = `${_0x2865} - ${_0x2866}${_0x2852.sb.checked ? ' SB' : ''}`;
+_0x2857(_0x2869, _0x2869 + (_0x2852.cu.checked ? ' CU' + (_0x2868 ? ' ' + _0x2868 : '') : ''));
 };
 if (!_0x1ad7.open)
 _0x1ad7.showModal();
 }
-async function _0x285a() {
-const _0x285b = S.ah.semana, _0x285c = _0x269b().filter(_0x285d => S.ah.hor.has(_0x2694(_0x285d.id, _0x285b)));
-if (!_0x285c.length)
+async function _0x286a() {
+const _0x286b = S.ah.semana, _0x286c = _0x269b().filter(_0x286d => S.ah.hor.has(_0x2694(_0x286d.id, _0x286b)));
+if (!_0x286c.length)
 return alert('Esta semana no tiene horarios para borrar.');
-const _0x285e = prompt(`Se borrará el horario de la semana ${_0x27ea(_0x285b)} de ${_0x285c.length} persona(s): turnos, break y acuerdos de esa semana. Las demás semanas no cambian.\n\nEscribe BORRAR para confirmar:`);
-if (_0x285e == null)
+const _0x286e = prompt(`Se borrará el horario de la semana ${_0x27fa(_0x286b)} de ${_0x286c.length} persona(s): turnos, break y acuerdos de esa semana. Las demás semanas no cambian.\n\nEscribe BORRAR para confirmar:`);
+if (_0x286e == null)
 return;
-if (_0x285e.trim().toUpperCase() !== 'BORRAR')
+if (_0x286e.trim().toUpperCase() !== 'BORRAR')
 return alert('No se borró nada (no escribiste BORRAR).');
-const _0x285f = _0x285c.map(_0x2860 => _0x2860.id);
-const { error: _0x2861 } = await _0x1a07.from('horario').delete().eq('semana', _0x285b).in('user_id', _0x285f);
-if (_0x2861) {
-alert('No se pudo borrar el horario: ' + _0x1a52(_0x2861));
+const _0x286f = _0x286c.map(_0x2870 => _0x2870.id);
+const { error: _0x2871 } = await _0x1a07.from('horario').delete().eq('semana', _0x286b).in('user_id', _0x286f);
+if (_0x2871) {
+alert('No se pudo borrar el horario: ' + _0x1a52(_0x2871));
 return;
 }
-_0x285f.forEach(_0x2862 => S.ah.hor.delete(_0x2694(_0x2862, _0x285b)));
+_0x286f.forEach(_0x2872 => S.ah.hor.delete(_0x2694(_0x2872, _0x286b)));
 _0x1a7b();
 }
-async function _0x2863() {
-const _0x2864 = _0x2533(S.ah.semana, -7), _0x2865 = _0x269b().filter(_0x2866 => S.ah.hor.has(_0x2694(_0x2866.id, _0x2864)) && _0x2697(_0x2866) <= S.ah.semana);
-if (!_0x2865.length)
+async function _0x2873() {
+const _0x2874 = _0x2533(S.ah.semana, -7), _0x2875 = _0x269b().filter(_0x2876 => S.ah.hor.has(_0x2694(_0x2876.id, _0x2874)) && _0x2697(_0x2876) <= S.ah.semana);
+if (!_0x2875.length)
 return alert('La semana anterior no tiene horarios para copiar.');
-const _0x2867 = _0x2865.filter(_0x2868 => S.ah.hor.has(_0x2694(_0x2868.id, S.ah.semana))).length;
-if (!confirm(`Se copiará el horario de la semana anterior a ${_0x2865.length} persona(s)${_0x2867 ? `; ${_0x2867} ya tienen horario esta semana y se reemplazará` : ''}. Los días feriados de esta semana quedarán como FERIADO (cámbialos si alguien trabaja). ¿Continuar?`))
+const _0x2877 = _0x2875.filter(_0x2878 => S.ah.hor.has(_0x2694(_0x2878.id, S.ah.semana))).length;
+if (!confirm(`Se copiará el horario de la semana anterior a ${_0x2875.length} persona(s)${_0x2877 ? `; ${_0x2877} ya tienen horario esta semana y se reemplazará` : ''}. Los días feriados de esta semana quedarán como FERIADO (cámbialos si alguien trabaja). ¿Continuar?`))
 return;
-for (const _0x2869 of _0x2865) {
-const _0x286a = S.ah.hor.get(_0x2694(_0x2869.id, _0x2864)), _0x286b = { refrigerio: _0x286a.refrigerio };
-for (let _0x286c = 1; _0x286c <= 7; _0x286c++) {
-const _0x286d = _0x2533(S.ah.semana, _0x286c - 1);
-_0x286b['d' + _0x286c] = S.ah.feriados.has(_0x286d) && _0x2312(_0x286a['d' + _0x286c]) != null ? 'FERIADO' : _0x26c7(_0x286a['d' + _0x286c] || '');
+for (const _0x2879 of _0x2875) {
+const _0x287a = S.ah.hor.get(_0x2694(_0x2879.id, _0x2874)), _0x287b = { refrigerio: _0x287a.refrigerio };
+for (let _0x287c = 1; _0x287c <= 7; _0x287c++) {
+const _0x287d = _0x2533(S.ah.semana, _0x287c - 1);
+_0x287b['d' + _0x287c] = S.ah.feriados.has(_0x287d) && _0x2312(_0x287a['d' + _0x287c]) != null ? 'FERIADO' : _0x26c7(_0x287a['d' + _0x287c] || '');
 }
-await _0x2823(_0x2869.id, _0x286b);
+await _0x2833(_0x2879.id, _0x287b);
 }
 }
-function _0x286e(_0x286f) {
+function _0x287e(_0x287f) {
 if (typeof XLSX === 'undefined')
 return alert('No se pudo cargar la librería de Excel. Recarga la página.');
-const _0x2870 = _0x2688(_0x286f), _0x2871 = [...new Set(_0x2870.map(_0x2096))], _0x2872 = _0x269b(), _0x2873 = [], _0x2874 = [];
-_0x2873.push([]);
-_0x2873.push(['', '', '', '', '', 'HORARIO CAPACITACION']);
-_0x2874.push({ s: { r: 1, c: 5 }, e: { r: 1, c: 11 } });
-_0x2871.forEach(_0x2875 => {
-_0x2873.push([]);
-const _0x2876 = _0x2873.length;
-_0x2873.push(['', '', '', '', '', 'DIA']);
-_0x2874.push({ s: { r: _0x2876, c: 5 }, e: { r: _0x2876, c: 11 } });
-_0x2873.push(['', '', 'CARGO', 'AREA', 'COLABORADORES', ...Array.from({ length: 7 }, (_0x2877, _0x2878) => { const _0x2879 = _0x2533(_0x2875, _0x2878); return `${_0x2548[_0x2313(_0x2879)]} ${_0x2879.slice(8)}`; }), 'BREAK', '', 'Arrastra compensados', 'Cierre de semana', 'Horas semana']);
-_0x2872.forEach(_0x287a => {
-const _0x287b = _0x266c(_0x287a.id), _0x287c = S.ah.hor.get(_0x2694(_0x287a.id, _0x2875)) || {}, _0x287d = _0x26fb(_0x287c, _0x266d(_0x287a, _0x2875));
-const _0x287e = _0x287c.refrigerio ? String(_0x287c.refrigerio).slice(0, 5).split(':') : null;
-_0x2873.push(['', '', (_0x287b.cargo || _0x1a0a[_0x287a.rol] || '').toUpperCase(), (_0x287b.area_trabajo || '').toUpperCase(), _0x287a.nombre || _0x287a.codigo,
-...Array.from({ length: 7 }, (_0x287f, _0x2880) => { const _0x2881 = _0x287c['d' + (_0x2880 + 1)] || ''; return _0x24f9(_0x2881) ? _0x26c7(_0x2881) + ' (CUMPLEAÑOS' + (_0x24fb(_0x2881) ? ' sale ' + _0x24fb(_0x2881) : '') + ')' : _0x2881; }),
-_0x287e ? { t: 'n', v: (+_0x287e[0] * 60 + +_0x287e[1]) / 1440, z: 'hh:mm' } : '', '',
-_0x26b5(_0x287a.id, _0x2533(_0x2875, -1)).saldo, _0x26b5(_0x287a.id, _0x2533(_0x2875, 6)).saldo, _0x287c.d1 !== undefined ? Math.round(_0x287d.total * 100) / 100 : '']);
+const _0x2880 = _0x2688(_0x287f), _0x2881 = [...new Set(_0x2880.map(_0x2096))], _0x2882 = _0x269b(), _0x2883 = [], _0x2884 = [];
+_0x2883.push([]);
+_0x2883.push(['', '', '', '', '', 'HORARIO CAPACITACION']);
+_0x2884.push({ s: { r: 1, c: 5 }, e: { r: 1, c: 11 } });
+_0x2881.forEach(_0x2885 => {
+_0x2883.push([]);
+const _0x2886 = _0x2883.length;
+_0x2883.push(['', '', '', '', '', 'DIA']);
+_0x2884.push({ s: { r: _0x2886, c: 5 }, e: { r: _0x2886, c: 11 } });
+_0x2883.push(['', '', 'CARGO', 'AREA', 'COLABORADORES', ...Array.from({ length: 7 }, (_0x2887, _0x2888) => { const _0x2889 = _0x2533(_0x2885, _0x2888); return `${_0x2548[_0x2313(_0x2889)]} ${_0x2889.slice(8)}`; }), 'BREAK', '', 'Arrastra compensados', 'Cierre de semana', 'Horas semana']);
+_0x2882.forEach(_0x288a => {
+const _0x288b = _0x266c(_0x288a.id), _0x288c = S.ah.hor.get(_0x2694(_0x288a.id, _0x2885)) || {}, _0x288d = _0x26fb(_0x288c, _0x266d(_0x288a, _0x2885));
+const _0x288e = _0x288c.refrigerio ? String(_0x288c.refrigerio).slice(0, 5).split(':') : null;
+_0x2883.push(['', '', (_0x288b.cargo || _0x1a0a[_0x288a.rol] || '').toUpperCase(), (_0x288b.area_trabajo || '').toUpperCase(), _0x288a.nombre || _0x288a.codigo,
+...Array.from({ length: 7 }, (_0x288f, _0x2890) => { const _0x2891 = _0x288c['d' + (_0x2890 + 1)] || ''; return _0x24f9(_0x2891) ? _0x26c7(_0x2891) + ' (CUMPLEAÑOS' + (_0x24fb(_0x2891) ? ' sale ' + _0x24fb(_0x2891) : '') + ')' : _0x2891; }),
+_0x288e ? { t: 'n', v: (+_0x288e[0] * 60 + +_0x288e[1]) / 1440, z: 'hh:mm' } : '', '',
+_0x26b5(_0x288a.id, _0x2533(_0x2885, -1)).saldo, _0x26b5(_0x288a.id, _0x2533(_0x2885, 6)).saldo, _0x288c.d1 !== undefined ? Math.round(_0x288d.total * 100) / 100 : '']);
 });
 });
-const _0x2882 = XLSX.utils.aoa_to_sheet(_0x2873);
-_0x2882['!merges'] = _0x2874;
-_0x2882['!cols'] = [{ wch: 2 }, { wch: 2 }, { wch: 20 }, { wch: 16 }, { wch: 34 }, ...Array(7).fill({ wch: 15 }), { wch: 8 }, { wch: 2 }, { wch: 12 }, { wch: 12 }, { wch: 12 }];
-const _0x2883 = XLSX.utils.book_new();
-XLSX.utils.book_append_sheet(_0x2883, _0x2882, _0x2128(_0x286f).toUpperCase().slice(0, 31));
-XLSX.writeFile(_0x2883, `Horario_Formacion_${_0x2128(_0x286f).replace(' ', '_')}.xlsx`);
+const _0x2892 = XLSX.utils.aoa_to_sheet(_0x2883);
+_0x2892['!merges'] = _0x2884;
+_0x2892['!cols'] = [{ wch: 2 }, { wch: 2 }, { wch: 20 }, { wch: 16 }, { wch: 34 }, ...Array(7).fill({ wch: 15 }), { wch: 8 }, { wch: 2 }, { wch: 12 }, { wch: 12 }, { wch: 12 }];
+const _0x2893 = XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(_0x2893, _0x2892, _0x2128(_0x287f).toUpperCase().slice(0, 31));
+XLSX.writeFile(_0x2893, `Horario_Formacion_${_0x2128(_0x287f).replace(' ', '_')}.xlsx`);
 }
 const _0x1aee = () => _0x1a1b() || _0x1a16() || _0x1a3e();
-const _0x2884 = () => _0x1a1b() || _0x1a16();
+const _0x2894 = () => _0x1a1b() || _0x1a16();
 const _0x265d = { ok: false, cargando: false, error: '', cfg: new Map(), plan: [], anio: Number(_0x2531().slice(0, 4)) };
-async function _0x2885() {
+async function _0x2895() {
 if (_0x265d.cargando)
 return;
 _0x265d.cargando = true;
 _0x265d.error = '';
 try {
-const [_0x2886, _0x2887, _0x2888] = await Promise.all([_0x1a07.from('vacaciones_persona').select('*'), _0x1a07.from('vacaciones_plan').select('*').order('desde'),
+const [_0x2896, _0x2897, _0x2898] = await Promise.all([_0x1a07.from('vacaciones_persona').select('*'), _0x1a07.from('vacaciones_plan').select('*').order('desde'),
 S.ah.fichas && S.ah.fichas.length ? Promise.resolve({ data: S.ah.fichas }) : _0x26a4()]);
-const _0x2889 = [_0x2886, _0x2887].find(_0x288a => _0x288a.error);
-if (_0x2889)
-throw /vacaciones_|does not exist|schema cache/i.test(_0x2889.error.message || '') ? new Error('Falta ejecutar el SQL 41 en Supabase.') : _0x2889.error;
-if (_0x2888 && !_0x2888.error && _0x2888.data)
-S.ah.fichas = _0x2888.data;
-_0x265d.cfg = new Map((_0x2886.data || []).map(_0x288b => [_0x288b.user_id, _0x288b]));
-_0x265d.plan = _0x2887.data || [];
+const _0x2899 = [_0x2896, _0x2897].find(_0x289a => _0x289a.error);
+if (_0x2899)
+throw /vacaciones_|does not exist|schema cache/i.test(_0x2899.error.message || '') ? new Error('Falta ejecutar el SQL 41 en Supabase.') : _0x2899.error;
+if (_0x2898 && !_0x2898.error && _0x2898.data)
+S.ah.fichas = _0x2898.data;
+_0x265d.cfg = new Map((_0x2896.data || []).map(_0x289b => [_0x289b.user_id, _0x289b]));
+_0x265d.plan = _0x2897.data || [];
 _0x265d.ok = true;
 }
-catch (_0x288c) {
-_0x265d.error = _0x1a52(_0x288c);
+catch (_0x289c) {
+_0x265d.error = _0x1a52(_0x289c);
 }
 _0x265d.cargando = false;
 if (S.vista === 'vacaciones')
 _0x1a7b();
 }
-function _0x288d(_0x288e) {
-const _0x288f = _0x265d.cfg.get(_0x288e) || {}, _0x2890 = _0x266c(_0x288e);
-const _0x2891 = _0x288f.inicio || _0x2890.fecha_ingreso || '';
-return { inicio: _0x2891, dias: Number(_0x288f.dias_anio) || 30, corte: _0x288f.corte || _0x2891, saldo: Number(_0x288f.saldo_corte) || 0, guardada: _0x265d.cfg.has(_0x288e) };
+function _0x289d(_0x289e) {
+const _0x289f = _0x265d.cfg.get(_0x289e) || {}, _0x28a0 = _0x266c(_0x289e);
+const _0x28a1 = _0x289f.inicio || _0x28a0.fecha_ingreso || '';
+return { inicio: _0x28a1, dias: Number(_0x289f.dias_anio) || 30, corte: _0x289f.corte || _0x28a1, saldo: Number(_0x289f.saldo_corte) || 0, guardada: _0x265d.cfg.has(_0x289e) };
 }
-function _0x2892(_0x2893, _0x2894) {
-if (!_0x2893 || !_0x2894 || _0x2894 < _0x2893)
+function _0x28a2(_0x28a3, _0x28a4) {
+if (!_0x28a3 || !_0x28a4 || _0x28a4 < _0x28a3)
 return 0;
-const [_0x2895, _0x2896, _0x2897] = _0x2893.split('-').map(Number), [_0x2898, _0x2899, _0x289a] = _0x2894.split('-').map(Number);
-let _0x289b = (_0x2898 - _0x2895) * 12 + (_0x2899 - _0x2896);
-if (_0x289a < _0x2897)
-_0x289b--;
-return Math.max(0, _0x289b);
+const [_0x28a5, _0x28a6, _0x28a7] = _0x28a3.split('-').map(Number), [_0x28a8, _0x28a9, _0x28aa] = _0x28a4.split('-').map(Number);
+let _0x28ab = (_0x28a8 - _0x28a5) * 12 + (_0x28a9 - _0x28a6);
+if (_0x28aa < _0x28a7)
+_0x28ab--;
+return Math.max(0, _0x28ab);
 }
-function _0x289c(_0x289d, _0x289e) {
-const _0x289f = _0x288d(_0x289d);
-if (!_0x289f.corte)
+function _0x28ac(_0x28ad, _0x28ae) {
+const _0x28af = _0x289d(_0x28ad);
+if (!_0x28af.corte)
 return 0;
-if (_0x289e < _0x289f.corte)
-return _0x289f.saldo;
-return _0x289f.saldo + _0x2892(_0x289f.corte, _0x289e) * _0x289f.dias / 12;
+if (_0x28ae < _0x28af.corte)
+return _0x28af.saldo;
+return _0x28af.saldo + _0x28a2(_0x28af.corte, _0x28ae) * _0x28af.dias / 12;
 }
-const _0x28a0 = (_0x28a1, _0x28a2) => _0x28a1 > _0x28a2 ? 0 : Math.round((new Date(_0x28a2 + 'T12:00:00Z') - new Date(_0x28a1 + 'T12:00:00Z')) / 864e5) + 1;
-function _0x28a3(_0x28a4, _0x28a5, _0x28a6) {
-const _0x28a7 = _0x288d(_0x28a4), _0x28a8 = _0x28a7.corte && _0x28a7.corte > _0x28a5 ? _0x28a7.corte : _0x28a5;
-return _0x265d.plan.filter(_0x28a9 => _0x28a9.user_id === _0x28a4).reduce((_0x28aa, _0x28ab) => _0x28aa + _0x28a0(_0x28ab.desde > _0x28a8 ? _0x28ab.desde : _0x28a8, _0x28ab.hasta < _0x28a6 ? _0x28ab.hasta : _0x28a6), 0);
+const _0x28b0 = (_0x28b1, _0x28b2) => _0x28b1 > _0x28b2 ? 0 : Math.round((new Date(_0x28b2 + 'T12:00:00Z') - new Date(_0x28b1 + 'T12:00:00Z')) / 864e5) + 1;
+function _0x28b3(_0x28b4, _0x28b5, _0x28b6) {
+const _0x28b7 = _0x289d(_0x28b4), _0x28b8 = _0x28b7.corte && _0x28b7.corte > _0x28b5 ? _0x28b7.corte : _0x28b5;
+return _0x265d.plan.filter(_0x28b9 => _0x28b9.user_id === _0x28b4).reduce((_0x28ba, _0x28bb) => _0x28ba + _0x28b0(_0x28bb.desde > _0x28b8 ? _0x28bb.desde : _0x28b8, _0x28bb.hasta < _0x28b6 ? _0x28bb.hasta : _0x28b6), 0);
 }
-const _0x28ac = (_0x28ad, _0x28ae) => _0x267f(_0x28ad, _0x28ae, new Date(Date.UTC(_0x28ad, _0x28ae, 0)).getUTCDate());
-const _0x28af = _0x28b0 => Math.round(_0x28b0 * 10) / 10;
-const _0x28b1 = _0x28b2 => { const _0x28b3 = _0x28af(_0x28b2); return (Number.isInteger(_0x28b3) ? String(_0x28b3) : _0x28b3.toFixed(1)).replace('.', ','); };
-function _0x28b4(_0x28b5, _0x28b6) {
-const _0x28b7 = _0x2531(), _0x28b8 = _0x28b6 + '-01-01', _0x28b9 = _0x28b6 + '-12-31', _0x28ba = _0x288d(_0x28b5);
-const _0x28bb = _0x289c(_0x28b5, _0x28b7), _0x28bc = _0x28a3(_0x28b5, '1900-01-01', _0x28b7);
-const _0x28bd = _0x28a3(_0x28b5, _0x28b8, _0x28b9), _0x28be = _0x28a3(_0x28b5, _0x28b8, _0x28b7 < _0x28b9 ? _0x28b7 : _0x28b9);
-const _0x28bf = _0x28a3(_0x28b5, _0x2533(_0x28b7, 1), '2999-12-31');
-const _0x28c0 = _0x265d.plan.filter(_0x28c1 => _0x28c1.user_id === _0x28b5 && _0x28c1.hasta >= _0x28b7).sort((_0x28c2, _0x28c3) => _0x28c2.desde.localeCompare(_0x28c3.desde))[0] || null;
-return { c: _0x28ba, ganHoy: _0x28bb, gozHoy: _0x28bc, saldoHoy: _0x28bb - _0x28bc, futuro: _0x28bf, saldoFin: _0x289c(_0x28b5, _0x28b9) - _0x28a3(_0x28b5, '1900-01-01', _0x28b9), planAnio: _0x28bd, gozAnio: _0x28be, prox: _0x28c0 };
-}
+const _0x28bc = (_0x28bd, _0x28be) => _0x267f(_0x28bd, _0x28be, new Date(Date.UTC(_0x28bd, _0x28be, 0)).getUTCDate());
+const _0x28bf = _0x28c0 => Math.round(_0x28c0 * 10) / 10;
+const _0x28c1 = _0x28c2 => { const _0x28c3 = _0x28bf(_0x28c2); return (Number.isInteger(_0x28c3) ? String(_0x28c3) : _0x28c3.toFixed(1)).replace('.', ','); };
 function _0x28c4(_0x28c5, _0x28c6) {
-const _0x28c7 = _0x2531();
-return Array.from({ length: 12 }, (_0x28c8, _0x28c9) => {
-const _0x28ca = _0x28c9 + 1, _0x28cb = _0x267f(_0x28c6, _0x28ca, 1), _0x28cc = _0x28ac(_0x28c6, _0x28ca), _0x28cd = _0x28ca === 1 ? (_0x28c6 - 1) + '-12-31' : _0x28ac(_0x28c6, _0x28ca - 1);
-let _0x28ce = 0, _0x28cf = 0, _0x28d0 = 0, _0x28d1 = 0, _0x28d2 = 0;
-_0x28c5.forEach(_0x28d3 => {
-const _0x28d4 = _0x289c(_0x28d3, _0x28cc);
-_0x28ce += _0x28d4 - _0x289c(_0x28d3, _0x28cd);
-_0x28cf += _0x28d4;
-_0x28d0 += _0x28a3(_0x28d3, _0x28cb, _0x28cc < _0x28c7 ? _0x28cc : _0x28c7);
-_0x28d1 += _0x28a3(_0x28d3, _0x28cb > _0x28c7 ? _0x28cb : _0x2533(_0x28c7, 1), _0x28cc);
-_0x28d2 += _0x28d4 - _0x28a3(_0x28d3, '1900-01-01', _0x28cc);
+const _0x28c7 = _0x2531(), _0x28c8 = _0x28c6 + '-01-01', _0x28c9 = _0x28c6 + '-12-31', _0x28ca = _0x289d(_0x28c5);
+const _0x28cb = _0x28ac(_0x28c5, _0x28c7), _0x28cc = _0x28b3(_0x28c5, '1900-01-01', _0x28c7);
+const _0x28cd = _0x28b3(_0x28c5, _0x28c8, _0x28c9), _0x28ce = _0x28b3(_0x28c5, _0x28c8, _0x28c7 < _0x28c9 ? _0x28c7 : _0x28c9);
+const _0x28cf = _0x28b3(_0x28c5, _0x2533(_0x28c7, 1), '2999-12-31');
+const _0x28d0 = _0x265d.plan.filter(_0x28d1 => _0x28d1.user_id === _0x28c5 && _0x28d1.hasta >= _0x28c7).sort((_0x28d2, _0x28d3) => _0x28d2.desde.localeCompare(_0x28d3.desde))[0] || null;
+return { c: _0x28ca, ganHoy: _0x28cb, gozHoy: _0x28cc, saldoHoy: _0x28cb - _0x28cc, futuro: _0x28cf, saldoFin: _0x28ac(_0x28c5, _0x28c9) - _0x28b3(_0x28c5, '1900-01-01', _0x28c9), planAnio: _0x28cd, gozAnio: _0x28ce, prox: _0x28d0 };
+}
+function _0x28d4(_0x28d5, _0x28d6) {
+const _0x28d7 = _0x2531();
+return Array.from({ length: 12 }, (_0x28d8, _0x28d9) => {
+const _0x28da = _0x28d9 + 1, _0x28db = _0x267f(_0x28d6, _0x28da, 1), _0x28dc = _0x28bc(_0x28d6, _0x28da), _0x28dd = _0x28da === 1 ? (_0x28d6 - 1) + '-12-31' : _0x28bc(_0x28d6, _0x28da - 1);
+let _0x28de = 0, _0x28df = 0, _0x28e0 = 0, _0x28e1 = 0, _0x28e2 = 0;
+_0x28d5.forEach(_0x28e3 => {
+const _0x28e4 = _0x28ac(_0x28e3, _0x28dc);
+_0x28de += _0x28e4 - _0x28ac(_0x28e3, _0x28dd);
+_0x28df += _0x28e4;
+_0x28e0 += _0x28b3(_0x28e3, _0x28db, _0x28dc < _0x28d7 ? _0x28dc : _0x28d7);
+_0x28e1 += _0x28b3(_0x28e3, _0x28db > _0x28d7 ? _0x28db : _0x2533(_0x28d7, 1), _0x28dc);
+_0x28e2 += _0x28e4 - _0x28b3(_0x28e3, '1900-01-01', _0x28dc);
 });
-return { m: _0x28ca, gana: _0x28ce, acum: _0x28cf, goz: _0x28d0, plan: _0x28d1, saldo: _0x28d2, pasado: _0x28cc <= _0x28c7 };
+return { m: _0x28da, gana: _0x28de, acum: _0x28df, goz: _0x28e0, plan: _0x28e1, saldo: _0x28e2, pasado: _0x28dc <= _0x28d7 };
 });
 }
-function _0x28d5(_0x28d6) {
+function _0x28e5(_0x28e6) {
 return `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="tb vac-tb"><thead><tr><th>Mes</th><th class="num">Gana</th><th class="num">Ganado acumulado</th><th class="num">Gozados</th><th class="num">Planificados</th><th class="num" title="Lo ganado menos lo gozado y lo planificado hasta el fin de ese mes">Saldo al cierre</th></tr></thead><tbody>
-    ${_0x28d6.map(_0x28d7 => `<tr ${_0x28d7.m === Number(_0x2531().slice(5, 7)) && _0x265d.anio === Number(_0x2531().slice(0, 4)) ? 'class="hoy"' : ''}><td>${_0x1a3a(_0x267d[_0x28d7.m - 1].replace(/^./, _0x28d8 => _0x28d8.toUpperCase()))}</td><td class="num">+${_0x28b1(_0x28d7.gana)}</td><td class="num">${_0x28b1(_0x28d7.acum)}</td>
-      <td class="num">${_0x28d7.goz ? _0x28b1(_0x28d7.goz) : '—'}</td><td class="num">${_0x28d7.plan ? _0x28b1(_0x28d7.plan) : '—'}</td><td class="num"><b class="${_0x28d7.saldo < -0.01 ? 'vac-neg' : ''}">${_0x28b1(_0x28d7.saldo)}</b></td></tr>`).join('')}</tbody></table></div></div>`;
+    ${_0x28e6.map(_0x28e7 => `<tr ${_0x28e7.m === Number(_0x2531().slice(5, 7)) && _0x265d.anio === Number(_0x2531().slice(0, 4)) ? 'class="hoy"' : ''}><td>${_0x1a3a(_0x267d[_0x28e7.m - 1].replace(/^./, _0x28e8 => _0x28e8.toUpperCase()))}</td><td class="num">+${_0x28c1(_0x28e7.gana)}</td><td class="num">${_0x28c1(_0x28e7.acum)}</td>
+      <td class="num">${_0x28e7.goz ? _0x28c1(_0x28e7.goz) : '—'}</td><td class="num">${_0x28e7.plan ? _0x28c1(_0x28e7.plan) : '—'}</td><td class="num"><b class="${_0x28e7.saldo < -0.01 ? 'vac-neg' : ''}">${_0x28c1(_0x28e7.saldo)}</b></td></tr>`).join('')}</tbody></table></div></div>`;
 }
 function _0x1cca() {
-const _0x28d9 = `<div class="head"><div><h1>Vacaciones</h1><p class="sub">${_0x2884() ? 'Días ganados mes a mes, lo gozado y lo planificado. Planifica los periodos y mira cómo avanza el plan del año.' : 'Tus días de vacaciones: lo ganado, lo gozado y lo planificado.'}</p></div></div>`;
+const _0x28e9 = `<div class="head"><div><h1>Vacaciones</h1><p class="sub">${_0x2894() ? 'Días ganados mes a mes, lo gozado y lo planificado. Planifica los periodos y mira cómo avanza el plan del año.' : 'Tus días de vacaciones: lo ganado, lo gozado y lo planificado.'}</p></div></div>`;
 if (!_0x265d.ok) {
-_0x1a38('#main').innerHTML = _0x28d9 + (_0x265d.error ? `<div class="aviso"><span>⚠️ ${_0x1a3a(_0x265d.error)}</span></div>` : '<div class="empty"><b>Cargando…</b></div>');
+_0x1a38('#main').innerHTML = _0x28e9 + (_0x265d.error ? `<div class="aviso"><span>⚠️ ${_0x1a3a(_0x265d.error)}</span></div>` : '<div class="empty"><b>Cargando…</b></div>');
 if (!_0x265d.error)
-_0x2885();
+_0x2895();
 return;
 }
-const _0x28da = _0x2884(), _0x28db = _0x265d.anio, _0x28dc = _0x2531(), _0x28dd = _0x269b().filter(_0x28de => _0x28de.rol !== 'prueba');
-const _0x28df = _0x28dd.map(_0x28e0 => ({ p: _0x28e0, r: _0x28b4(_0x28e0.id, _0x28db) })), _0x28e1 = _0x28df.filter(_0x28e2 => _0x28e2.r.c.corte);
-const _0x28e3 = _0x28e4 => _0x28e1.reduce((_0x28e5, _0x28e6) => _0x28e5 + _0x28e6.r[_0x28e4], 0);
-const _0x28e7 = _0x28e3('planAnio'), _0x28e8 = _0x28e3('gozAnio'), _0x28e9 = _0x28e7 ? Math.round(_0x28e8 * 100 / _0x28e7) : 0;
-const _0x28ea = _0x28e1.filter(_0x28eb => _0x28eb.r.saldoHoy >= 15 && !_0x28eb.r.futuro);
-const _0x28ec = _0x28df.map(({ p: _0x28ed, r: _0x28ee }) => {
-const _0x28ef = !_0x28ee.c.corte, _0x28f0 = _0x28ee.planAnio ? Math.round(_0x28ee.gozAnio * 100 / _0x28ee.planAnio) : 0;
-return `<tr><th class="ap"><b>${_0x1a3a(_0x28ed.nombre || _0x28ed.codigo)}</b><small>${_0x1a3a(_0x1a0a[_0x28ed.rol] || '')}${_0x28ee.c.inicio ? ' · ingreso ' + _0x1a3a(_0x1a2e(_0x28ee.c.inicio)) : ''}</small></th>
-      ${_0x28ef ? `<td colspan="6" class="meta">Falta la fecha de inicio del cómputo${_0x28da ? ' → «Configurar»' : ''}.</td>` : `
-      <td class="num">${_0x28b1(_0x28ee.ganHoy)}</td><td class="num">${_0x28b1(_0x28ee.gozHoy)}</td><td class="num"><b class="${_0x28ee.saldoHoy < -0.01 ? 'vac-neg' : 'vac-pos'}">${_0x28b1(_0x28ee.saldoHoy)}</b></td>
-      <td class="num">${_0x28ee.futuro ? _0x28b1(_0x28ee.futuro) : '—'}</td><td class="num"><b class="${_0x28ee.saldoFin < -0.01 ? 'vac-neg' : ''}">${_0x28b1(_0x28ee.saldoFin)}</b></td>
-      <td>${_0x28ee.prox ? `${_0x1a3a(+_0x28ee.prox.desde.slice(8) + ' ' + _0x2544[+_0x28ee.prox.desde.slice(5, 7) - 1])} – ${_0x1a3a(+_0x28ee.prox.hasta.slice(8) + ' ' + _0x2544[+_0x28ee.prox.hasta.slice(5, 7) - 1])}${_0x28ee.prox.desde <= _0x28dc ? ' <small class="meta">(en curso)</small>' : ''}` : '<span class="meta">—</span>'}</td>`}
-      <td>${_0x28ee.planAnio ? `<div class="vac-bar" title="${_0x28f0}% del plan ${_0x28db} ya gozado"><i style="width:${Math.min(100, _0x28f0)}%"></i></div><small class="meta">${_0x28b1(_0x28ee.gozAnio)} de ${_0x28b1(_0x28ee.planAnio)} (${_0x28f0}%)</small>` : '<span class="meta">Sin plan</span>'}</td>
-      <td style="white-space:nowrap"><button class="btn ghost sm" data-act="vac-ver" data-id="${_0x28ed.id}">Ver mes a mes</button>
-        ${_0x28da ? `<button class="btn add sm" data-act="vac-plan" data-id="${_0x28ed.id}">+ Planificar</button> <button class="btn ghost sm" data-act="vac-cfg" data-id="${_0x28ed.id}">Configurar</button>` : ''}</td></tr>`;
+const _0x28ea = _0x2894(), _0x28eb = _0x265d.anio, _0x28ec = _0x2531(), _0x28ed = _0x269b().filter(_0x28ee => _0x28ee.rol !== 'prueba');
+const _0x28ef = _0x28ed.map(_0x28f0 => ({ p: _0x28f0, r: _0x28c4(_0x28f0.id, _0x28eb) })), _0x28f1 = _0x28ef.filter(_0x28f2 => _0x28f2.r.c.corte);
+const _0x28f3 = _0x28f4 => _0x28f1.reduce((_0x28f5, _0x28f6) => _0x28f5 + _0x28f6.r[_0x28f4], 0);
+const _0x28f7 = _0x28f3('planAnio'), _0x28f8 = _0x28f3('gozAnio'), _0x28f9 = _0x28f7 ? Math.round(_0x28f8 * 100 / _0x28f7) : 0;
+const _0x28fa = _0x28f1.filter(_0x28fb => _0x28fb.r.saldoHoy >= 15 && !_0x28fb.r.futuro);
+const _0x28fc = _0x28ef.map(({ p: _0x28fd, r: _0x28fe }) => {
+const _0x28ff = !_0x28fe.c.corte, _0x2900 = _0x28fe.planAnio ? Math.round(_0x28fe.gozAnio * 100 / _0x28fe.planAnio) : 0;
+return `<tr><th class="ap"><b>${_0x1a3a(_0x28fd.nombre || _0x28fd.codigo)}</b><small>${_0x1a3a(_0x1a0a[_0x28fd.rol] || '')}${_0x28fe.c.inicio ? ' · ingreso ' + _0x1a3a(_0x1a2e(_0x28fe.c.inicio)) : ''}</small></th>
+      ${_0x28ff ? `<td colspan="6" class="meta">Falta la fecha de inicio del cómputo${_0x28ea ? ' → «Configurar»' : ''}.</td>` : `
+      <td class="num">${_0x28c1(_0x28fe.ganHoy)}</td><td class="num">${_0x28c1(_0x28fe.gozHoy)}</td><td class="num"><b class="${_0x28fe.saldoHoy < -0.01 ? 'vac-neg' : 'vac-pos'}">${_0x28c1(_0x28fe.saldoHoy)}</b></td>
+      <td class="num">${_0x28fe.futuro ? _0x28c1(_0x28fe.futuro) : '—'}</td><td class="num"><b class="${_0x28fe.saldoFin < -0.01 ? 'vac-neg' : ''}">${_0x28c1(_0x28fe.saldoFin)}</b></td>
+      <td>${_0x28fe.prox ? `${_0x1a3a(+_0x28fe.prox.desde.slice(8) + ' ' + _0x2544[+_0x28fe.prox.desde.slice(5, 7) - 1])} – ${_0x1a3a(+_0x28fe.prox.hasta.slice(8) + ' ' + _0x2544[+_0x28fe.prox.hasta.slice(5, 7) - 1])}${_0x28fe.prox.desde <= _0x28ec ? ' <small class="meta">(en curso)</small>' : ''}` : '<span class="meta">—</span>'}</td>`}
+      <td>${_0x28fe.planAnio ? `<div class="vac-bar" title="${_0x2900}% del plan ${_0x28eb} ya gozado"><i style="width:${Math.min(100, _0x2900)}%"></i></div><small class="meta">${_0x28c1(_0x28fe.gozAnio)} de ${_0x28c1(_0x28fe.planAnio)} (${_0x2900}%)</small>` : '<span class="meta">Sin plan</span>'}</td>
+      <td style="white-space:nowrap"><button class="btn ghost sm" data-act="vac-ver" data-id="${_0x28fd.id}">Ver mes a mes</button>
+        ${_0x28ea ? `<button class="btn add sm" data-act="vac-plan" data-id="${_0x28fd.id}">+ Planificar</button> <button class="btn ghost sm" data-act="vac-cfg" data-id="${_0x28fd.id}">Configurar</button>` : ''}</td></tr>`;
 }).join('');
-_0x1a38('#main').innerHTML = _0x28d9 + `<div class="ah-bar">
-      <button class="btn ghost sm" data-act="vac-anio" data-id="-1" aria-label="Año anterior">◀</button><b class="sem-tx">Año ${_0x28db}</b><button class="btn ghost sm" data-act="vac-anio" data-id="1" aria-label="Año siguiente">▶</button>
+_0x1a38('#main').innerHTML = _0x28e9 + `<div class="ah-bar">
+      <button class="btn ghost sm" data-act="vac-anio" data-id="-1" aria-label="Año anterior">◀</button><b class="sem-tx">Año ${_0x28eb}</b><button class="btn ghost sm" data-act="vac-anio" data-id="1" aria-label="Año siguiente">▶</button>
       <button class="btn ghost sm" data-act="vac-recargar">↻ Actualizar</button></div>
-    ${_0x28da ? `<div class="kpis">
-      <div class="kpi"><span>Saldo del equipo hoy</span><b>${_0x28b1(_0x28e3('saldoHoy'))}</b><small>días disponibles (${_0x28e1.length} personas)</small></div>
-      <div class="kpi"><span>Plan ${_0x28db}</span><b>${_0x28b1(_0x28e7)}</b><small>días planificados en el año</small></div>
-      <div class="kpi"><span>Avance del plan</span><b>${_0x28e9}%</b><small>${_0x28b1(_0x28e8)} días ya gozados</small></div>
-      <div class="kpi"><span>Saldo a fin de año</span><b>${_0x28b1(_0x28e3('saldoFin'))}</b><small>si se cumple lo planificado</small></div></div>
-      ${_0x28ea.length ? `<div class="aviso comp-aviso"><span>💡 <b>Acumulando vacaciones sin plan:</b> ${_0x28ea.map(_0x28f1 => `${_0x1a3a(_0x28f1.p.nombre || _0x28f1.p.codigo)} (${_0x28b1(_0x28f1.r.saldoHoy)} días)`).join(' · ')}</span></div>` : ''}` : ''}
-    <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="tb hor vac-tb"><thead><tr><th class="ap">Colaborador</th><th class="num" title="Saldo al corte + lo ganado mes a mes hasta hoy">Ganados a hoy</th><th class="num">Gozados</th><th class="num">Saldo hoy</th><th class="num">Planificados (futuro)</th><th class="num" title="Saldo al 31 de diciembre si se cumple lo planificado">Saldo fin de año</th><th>Próximas</th><th>Avance del plan ${_0x28db}</th><th></th></tr></thead>
-      <tbody>${_0x28ec || `<tr><td colspan="9">No hay personas para mostrar.</td></tr>`}</tbody></table></div></div>
-    ${_0x28e1.length ? `<h2 style="margin:22px 0 10px">${_0x28da ? 'Mes a mes del equipo' : 'Tu mes a mes'} · ${_0x28db}</h2>${_0x28d5(_0x28c4(_0x28e1.map(_0x28f2 => _0x28f2.p.id), _0x28db))}` : ''}
+    ${_0x28ea ? `<div class="kpis">
+      <div class="kpi"><span>Saldo del equipo hoy</span><b>${_0x28c1(_0x28f3('saldoHoy'))}</b><small>días disponibles (${_0x28f1.length} personas)</small></div>
+      <div class="kpi"><span>Plan ${_0x28eb}</span><b>${_0x28c1(_0x28f7)}</b><small>días planificados en el año</small></div>
+      <div class="kpi"><span>Avance del plan</span><b>${_0x28f9}%</b><small>${_0x28c1(_0x28f8)} días ya gozados</small></div>
+      <div class="kpi"><span>Saldo a fin de año</span><b>${_0x28c1(_0x28f3('saldoFin'))}</b><small>si se cumple lo planificado</small></div></div>
+      ${_0x28fa.length ? `<div class="aviso comp-aviso"><span>💡 <b>Acumulando vacaciones sin plan:</b> ${_0x28fa.map(_0x2901 => `${_0x1a3a(_0x2901.p.nombre || _0x2901.p.codigo)} (${_0x28c1(_0x2901.r.saldoHoy)} días)`).join(' · ')}</span></div>` : ''}` : ''}
+    <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="tb hor vac-tb"><thead><tr><th class="ap">Colaborador</th><th class="num" title="Saldo al corte + lo ganado mes a mes hasta hoy">Ganados a hoy</th><th class="num">Gozados</th><th class="num">Saldo hoy</th><th class="num">Planificados (futuro)</th><th class="num" title="Saldo al 31 de diciembre si se cumple lo planificado">Saldo fin de año</th><th>Próximas</th><th>Avance del plan ${_0x28eb}</th><th></th></tr></thead>
+      <tbody>${_0x28fc || `<tr><td colspan="9">No hay personas para mostrar.</td></tr>`}</tbody></table></div></div>
+    ${_0x28f1.length ? `<h2 style="margin:22px 0 10px">${_0x28ea ? 'Mes a mes del equipo' : 'Tu mes a mes'} · ${_0x28eb}</h2>${_0x28e5(_0x28d4(_0x28f1.map(_0x2902 => _0x2902.p.id), _0x28eb))}` : ''}
     <p class="meta" style="margin-top:10px">Se ganan <b>2,5 días por cada mes cumplido</b> desde la fecha de inicio (30 días al año; se puede cambiar por persona en «Configurar»). <b>Saldo al corte</b> = los días que la persona tenía pendientes en esa fecha. Los periodos que ya pasaron cuentan como <b>gozados</b>; los que vienen, como <b>planificados</b>. Se cuentan días calendario.</p>`;
 }
-function _0x28f3(_0x28f4) {
-const _0x28f5 = _0x1b7f(_0x28f4) || _0x269b().find(_0x28f6 => _0x28f6.id === _0x28f4) || {}, _0x28f7 = _0x28b4(_0x28f4, _0x265d.anio), _0x28f8 = _0x2884(), _0x28f9 = _0x2531();
-const _0x28fa = _0x265d.plan.filter(_0x28fb => _0x28fb.user_id === _0x28f4).sort((_0x28fc, _0x28fd) => _0x28fd.desde.localeCompare(_0x28fc.desde));
-_0x1ad7.innerHTML = `<div class="dlg ancho"><h3>🏖️ ${_0x1a3a(_0x28f5.nombre || _0x28f5.codigo || '')} · ${_0x265d.anio}</h3>
-    ${_0x28f7.c.corte ? `<p class="meta">Inicio del cómputo: <b>${_0x1a3a(_0x1a2e(_0x28f7.c.corte))}</b>${_0x28f7.c.saldo ? ` con <b>${_0x28b1(_0x28f7.c.saldo)}</b> días pendientes` : ''} · ${_0x28b1(_0x28f7.c.dias)} días al año (${_0x28b1(_0x28f7.c.dias / 12)} por mes) · <b>saldo hoy ${_0x28b1(_0x28f7.saldoHoy)}</b> · fin de año ${_0x28b1(_0x28f7.saldoFin)}</p>${_0x28d5(_0x28c4([_0x28f4], _0x265d.anio))}` : '<p class="note">Falta configurar la fecha de inicio del cómputo.</p>'}
+function _0x2903(_0x2904) {
+const _0x2905 = _0x1b7f(_0x2904) || _0x269b().find(_0x2906 => _0x2906.id === _0x2904) || {}, _0x2907 = _0x28c4(_0x2904, _0x265d.anio), _0x2908 = _0x2894(), _0x2909 = _0x2531();
+const _0x290a = _0x265d.plan.filter(_0x290b => _0x290b.user_id === _0x2904).sort((_0x290c, _0x290d) => _0x290d.desde.localeCompare(_0x290c.desde));
+_0x1ad7.innerHTML = `<div class="dlg ancho"><h3>🏖️ ${_0x1a3a(_0x2905.nombre || _0x2905.codigo || '')} · ${_0x265d.anio}</h3>
+    ${_0x2907.c.corte ? `<p class="meta">Inicio del cómputo: <b>${_0x1a3a(_0x1a2e(_0x2907.c.corte))}</b>${_0x2907.c.saldo ? ` con <b>${_0x28c1(_0x2907.c.saldo)}</b> días pendientes` : ''} · ${_0x28c1(_0x2907.c.dias)} días al año (${_0x28c1(_0x2907.c.dias / 12)} por mes) · <b>saldo hoy ${_0x28c1(_0x2907.saldoHoy)}</b> · fin de año ${_0x28c1(_0x2907.saldoFin)}</p>${_0x28e5(_0x28d4([_0x2904], _0x265d.anio))}` : '<p class="note">Falta configurar la fecha de inicio del cómputo.</p>'}
     <h4 style="margin-top:14px">Periodos</h4>
-    <div class="vac-per">${_0x28fa.map(_0x28fe => `<div class="urow"><div><b>${_0x1a3a(_0x1a2e(_0x28fe.desde))} → ${_0x1a3a(_0x1a2e(_0x28fe.hasta))}</b><span>${_0x28a0(_0x28fe.desde, _0x28fe.hasta)} días · ${_0x28fe.hasta < _0x28f9 ? 'Gozado' : _0x28fe.desde <= _0x28f9 ? 'En curso' : _0x28fe.estado === 'aprobado' ? 'Aprobado' : 'Planificado'}${_0x28fe.nota ? ' · ' + _0x1a3a(_0x28fe.nota) : ''}</span></div>
-      ${_0x28f8 ? `<span style="white-space:nowrap"><button class="btn ghost sm" data-act="vac-plan-edit" data-id="${_0x28fe.id}">Editar</button> <button class="btn danger sm" data-act="vac-plan-del" data-id="${_0x28fe.id}">Quitar</button></span>` : ''}</div>`).join('') || '<p class="meta">Sin periodos registrados.</p>'}</div>
-    <div class="row">${_0x28f8 ? `<button class="btn add" data-act="vac-plan" data-id="${_0x28f4}">+ Planificar</button>` : ''}<button class="btn ghost" data-close>Cerrar</button></div></div>`;
+    <div class="vac-per">${_0x290a.map(_0x290e => `<div class="urow"><div><b>${_0x1a3a(_0x1a2e(_0x290e.desde))} → ${_0x1a3a(_0x1a2e(_0x290e.hasta))}</b><span>${_0x28b0(_0x290e.desde, _0x290e.hasta)} días · ${_0x290e.hasta < _0x2909 ? 'Gozado' : _0x290e.desde <= _0x2909 ? 'En curso' : _0x290e.estado === 'aprobado' ? 'Aprobado' : 'Planificado'}${_0x290e.nota ? ' · ' + _0x1a3a(_0x290e.nota) : ''}</span></div>
+      ${_0x2908 ? `<span style="white-space:nowrap"><button class="btn ghost sm" data-act="vac-plan-edit" data-id="${_0x290e.id}">Editar</button> <button class="btn danger sm" data-act="vac-plan-del" data-id="${_0x290e.id}">Quitar</button></span>` : ''}</div>`).join('') || '<p class="meta">Sin periodos registrados.</p>'}</div>
+    <div class="row">${_0x2908 ? `<button class="btn add" data-act="vac-plan" data-id="${_0x2904}">+ Planificar</button>` : ''}<button class="btn ghost" data-close>Cerrar</button></div></div>`;
 if (!_0x1ad7.open)
 _0x1ad7.showModal();
 }
-function _0x28ff(_0x2900, _0x2901) {
-const _0x2902 = _0x2901 ? _0x265d.plan.find(_0x2903 => String(_0x2903.id) === String(_0x2901)) : null;
-_0x2900 = _0x2902 ? _0x2902.user_id : _0x2900;
-const _0x2904 = _0x1b7f(_0x2900) || {}, _0x2905 = _0x28b4(_0x2900, _0x265d.anio);
-_0x1ccf(`${_0x2902 ? 'Editar' : 'Planificar'} vacaciones · ${_0x2904.nombre || _0x2904.codigo || ''}`, [
-{ t: 'nota', l: `Saldo hoy: ${_0x28b1(_0x2905.saldoHoy)} días · ya planificados a futuro: ${_0x28b1(_0x2905.futuro)} días.` },
+function _0x290f(_0x2910, _0x2911) {
+const _0x2912 = _0x2911 ? _0x265d.plan.find(_0x2913 => String(_0x2913.id) === String(_0x2911)) : null;
+_0x2910 = _0x2912 ? _0x2912.user_id : _0x2910;
+const _0x2914 = _0x1b7f(_0x2910) || {}, _0x2915 = _0x28c4(_0x2910, _0x265d.anio);
+_0x1ccf(`${_0x2912 ? 'Editar' : 'Planificar'} vacaciones · ${_0x2914.nombre || _0x2914.codigo || ''}`, [
+{ t: 'nota', l: `Saldo hoy: ${_0x28c1(_0x2915.saldoHoy)} días · ya planificados a futuro: ${_0x28c1(_0x2915.futuro)} días.` },
 { k: 'desde', l: 'Desde', t: 'date', req: true }, { k: 'hasta', l: 'Hasta (inclusive)', t: 'date', req: true },
 { k: 'estado', l: 'Estado', t: 'sel', o: ['Planificado', 'Aprobado'] }, { k: 'nota', l: 'Nota (opcional)' }
-], async (_0x2906) => {
-if (_0x2906.hasta < _0x2906.desde)
+], async (_0x2916) => {
+if (_0x2916.hasta < _0x2916.desde)
 throw new Error('La fecha "hasta" no puede ser antes de "desde".');
-const _0x2907 = _0x265d.plan.find(_0x2908 => _0x2908.user_id === _0x2900 && String(_0x2908.id) !== String(_0x2901 || '') && _0x2908.desde <= _0x2906.hasta && _0x2908.hasta >= _0x2906.desde);
-if (_0x2907)
-throw new Error(`Se cruza con otro periodo (${_0x1a2e(_0x2907.desde)} → ${_0x1a2e(_0x2907.hasta)}).`);
-const _0x2909 = { user_id: _0x2900, desde: _0x2906.desde, hasta: _0x2906.hasta, estado: _0x2906.estado === 'Aprobado' ? 'aprobado' : 'planificado', nota: _0x2906.nota || null, actualizado: new Date().toISOString() };
-const _0x290a = _0x2902 ? _0x1a07.from('vacaciones_plan').update(_0x2909).eq('id', _0x2902.id).select().maybeSingle() : _0x1a07.from('vacaciones_plan').insert({ ..._0x2909, creado_por: S.uid }).select().maybeSingle();
-const { data: _0x290b, error: _0x290c } = await _0x290a;
-if (_0x290c)
-throw _0x290c;
-_0x265d.plan = _0x265d.plan.filter(_0x290d => !_0x2902 || _0x290d.id !== _0x2902.id).concat(_0x290b || { ..._0x2909, id: Date.now() }).sort((_0x290e, _0x290f) => _0x290e.desde.localeCompare(_0x290f.desde));
-const _0x2910 = _0x289c(_0x2900, _0x2906.hasta) - _0x28a3(_0x2900, '1900-01-01', _0x2906.hasta);
-if (_0x2910 < -0.01)
-alert(`Ojo: con este periodo, al ${_0x1a2e(_0x2906.hasta)} tendría ${_0x28b1(_0x2910)} días (más de lo ganado a esa fecha). Se guardó igual.`);
-return () => { _0x1a7b(); _0x28f3(_0x2900); };
-}, _0x2902 ? { desde: _0x2902.desde, hasta: _0x2902.hasta, estado: _0x2902.estado === 'aprobado' ? 'Aprobado' : 'Planificado', nota: _0x2902.nota || '' } : { estado: 'Planificado' }, { sinRecargar: true });
+const _0x2917 = _0x265d.plan.find(_0x2918 => _0x2918.user_id === _0x2910 && String(_0x2918.id) !== String(_0x2911 || '') && _0x2918.desde <= _0x2916.hasta && _0x2918.hasta >= _0x2916.desde);
+if (_0x2917)
+throw new Error(`Se cruza con otro periodo (${_0x1a2e(_0x2917.desde)} → ${_0x1a2e(_0x2917.hasta)}).`);
+const _0x2919 = { user_id: _0x2910, desde: _0x2916.desde, hasta: _0x2916.hasta, estado: _0x2916.estado === 'Aprobado' ? 'aprobado' : 'planificado', nota: _0x2916.nota || null, actualizado: new Date().toISOString() };
+const _0x291a = _0x2912 ? _0x1a07.from('vacaciones_plan').update(_0x2919).eq('id', _0x2912.id).select().maybeSingle() : _0x1a07.from('vacaciones_plan').insert({ ..._0x2919, creado_por: S.uid }).select().maybeSingle();
+const { data: _0x291b, error: _0x291c } = await _0x291a;
+if (_0x291c)
+throw _0x291c;
+_0x265d.plan = _0x265d.plan.filter(_0x291d => !_0x2912 || _0x291d.id !== _0x2912.id).concat(_0x291b || { ..._0x2919, id: Date.now() }).sort((_0x291e, _0x291f) => _0x291e.desde.localeCompare(_0x291f.desde));
+const _0x2920 = _0x28ac(_0x2910, _0x2916.hasta) - _0x28b3(_0x2910, '1900-01-01', _0x2916.hasta);
+if (_0x2920 < -0.01)
+alert(`Ojo: con este periodo, al ${_0x1a2e(_0x2916.hasta)} tendría ${_0x28c1(_0x2920)} días (más de lo ganado a esa fecha). Se guardó igual.`);
+return () => { _0x1a7b(); _0x2903(_0x2910); };
+}, _0x2912 ? { desde: _0x2912.desde, hasta: _0x2912.hasta, estado: _0x2912.estado === 'aprobado' ? 'Aprobado' : 'Planificado', nota: _0x2912.nota || '' } : { estado: 'Planificado' }, { sinRecargar: true });
 }
-function _0x2911(_0x2912) {
-const _0x2913 = _0x1b7f(_0x2912) || {}, _0x2914 = _0x288d(_0x2912), _0x2915 = _0x266c(_0x2912);
-_0x1ccf('Vacaciones · ' + (_0x2913.nombre || _0x2913.codigo || ''), [
+function _0x2921(_0x2922) {
+const _0x2923 = _0x1b7f(_0x2922) || {}, _0x2924 = _0x289d(_0x2922), _0x2925 = _0x266c(_0x2922);
+_0x1ccf('Vacaciones · ' + (_0x2923.nombre || _0x2923.codigo || ''), [
 { t: 'nota', l: 'Desde la fecha de inicio se suman los días mes a mes. Si empiezas a llevar el control hoy, pon como inicio la fecha de corte y en "saldo" los días que tenía pendientes a esa fecha.' },
 { k: 'inicio', l: 'Fecha de ingreso (inicio del contrato)', t: 'date', req: true }, { k: 'corte', l: 'Contar desde (fecha de corte; vacío = desde el ingreso)', t: 'date' },
 { k: 'saldo_corte', l: 'Días pendientes a la fecha de corte', t: 'number' }, { k: 'dias_anio', l: 'Días de vacaciones por año (30 = 2,5 por mes)', t: 'number' }
-], async (_0x2916) => {
-const _0x2917 = { user_id: _0x2912, inicio: _0x2916.inicio, corte: _0x2916.corte || null, saldo_corte: Number(String(_0x2916.saldo_corte).replace(',', '.')) || 0, dias_anio: Number(_0x2916.dias_anio) || 30, actualizado: new Date().toISOString() };
-if (_0x2917.corte && _0x2917.corte < _0x2917.inicio)
+], async (_0x2926) => {
+const _0x2927 = { user_id: _0x2922, inicio: _0x2926.inicio, corte: _0x2926.corte || null, saldo_corte: Number(String(_0x2926.saldo_corte).replace(',', '.')) || 0, dias_anio: Number(_0x2926.dias_anio) || 30, actualizado: new Date().toISOString() };
+if (_0x2927.corte && _0x2927.corte < _0x2927.inicio)
 throw new Error('La fecha de corte no puede ser antes del ingreso.');
-const { error: _0x2918 } = await _0x1a07.from('vacaciones_persona').upsert(_0x2917, { onConflict: 'user_id' });
-if (_0x2918)
-throw _0x2918;
-_0x265d.cfg.set(_0x2912, _0x2917);
+const { error: _0x2928 } = await _0x1a07.from('vacaciones_persona').upsert(_0x2927, { onConflict: 'user_id' });
+if (_0x2928)
+throw _0x2928;
+_0x265d.cfg.set(_0x2922, _0x2927);
 return () => _0x1a7b();
-}, { inicio: (_0x265d.cfg.get(_0x2912) || {}).inicio || _0x2915.fecha_ingreso || '', corte: (_0x265d.cfg.get(_0x2912) || {}).corte || '', saldo_corte: _0x2914.saldo || 0, dias_anio: _0x2914.dias || 30 }, { sinRecargar: true });
+}, { inicio: (_0x265d.cfg.get(_0x2922) || {}).inicio || _0x2925.fecha_ingreso || '', corte: (_0x265d.cfg.get(_0x2922) || {}).corte || '', saldo_corte: _0x2924.saldo || 0, dias_anio: _0x2924.dias || 30 }, { sinRecargar: true });
 }
 Object.assign(_0x1d4c, {
-'vac-anio': _0x2919 => { _0x265d.anio += Number(_0x2919); _0x1a7b(); },
-'vac-recargar': () => { _0x265d.ok = false; _0x2885(); _0x1a7b(); },
-'vac-ver': _0x291a => _0x28f3(_0x291a),
-'vac-plan': _0x291b => _0x28ff(_0x291b),
-'vac-plan-edit': _0x291c => _0x28ff(null, _0x291c),
-'vac-cfg': _0x291d => _0x2911(_0x291d),
-'vac-plan-del': async (_0x291e) => {
-const _0x291f = _0x265d.plan.find(_0x2920 => String(_0x2920.id) === String(_0x291e));
-if (!_0x291f || !confirm('¿Quitar este periodo de vacaciones?'))
+'vac-anio': _0x2929 => { _0x265d.anio += Number(_0x2929); _0x1a7b(); },
+'vac-recargar': () => { _0x265d.ok = false; _0x2895(); _0x1a7b(); },
+'vac-ver': _0x292a => _0x2903(_0x292a),
+'vac-plan': _0x292b => _0x290f(_0x292b),
+'vac-plan-edit': _0x292c => _0x290f(null, _0x292c),
+'vac-cfg': _0x292d => _0x2921(_0x292d),
+'vac-plan-del': async (_0x292e) => {
+const _0x292f = _0x265d.plan.find(_0x2930 => String(_0x2930.id) === String(_0x292e));
+if (!_0x292f || !confirm('¿Quitar este periodo de vacaciones?'))
 return;
-const { error: _0x2921 } = await _0x1a07.from('vacaciones_plan').delete().eq('id', _0x291f.id);
-if (_0x2921)
-return alert(_0x1a52(_0x2921));
-_0x265d.plan = _0x265d.plan.filter(_0x2922 => _0x2922 !== _0x291f);
+const { error: _0x2931 } = await _0x1a07.from('vacaciones_plan').delete().eq('id', _0x292f.id);
+if (_0x2931)
+return alert(_0x1a52(_0x2931));
+_0x265d.plan = _0x265d.plan.filter(_0x2932 => _0x2932 !== _0x292f);
 _0x1a7b();
-_0x28f3(_0x291f.user_id);
+_0x2903(_0x292f.user_id);
 },
-'asis-pincel': _0x2923 => { S.ah.pincel = _0x2923 || ''; _0x1a7b(); },
-'asis-pintar': (_0x2924, _0x2925) => {
+'asis-pincel': _0x2933 => { S.ah.pincel = _0x2933 || ''; _0x1a7b(); },
+'asis-pintar': (_0x2934, _0x2935) => {
 if (!_0x1a1b())
 return;
-const _0x2926 = _0x2925.dataset.dia, _0x2927 = S.ah.asis.get(_0x2691(_0x2924, _0x2926));
-_0x272b(_0x2924, _0x2926, _0x2927 === S.ah.pincel ? '' : S.ah.pincel);
+const _0x2936 = _0x2935.dataset.dia, _0x2937 = S.ah.asis.get(_0x2691(_0x2934, _0x2936));
+_0x272b(_0x2934, _0x2936, _0x2937 === S.ah.pincel ? '' : S.ah.pincel);
 _0x1a7b();
 },
-'asis-mes': _0x2928 => { const [_0x2929, _0x292a] = S.ah.mes.split('-').map(Number), _0x292b = new Date(Date.UTC(_0x2929, _0x292a - 1 + Number(_0x2928), 1)); S.ah.mes = _0x292b.toISOString().slice(0, 7); _0x1a7b(); },
+'asis-mes': _0x2938 => { const [_0x2939, _0x293a] = S.ah.mes.split('-').map(Number), _0x293b = new Date(Date.UTC(_0x2939, _0x293a - 1 + Number(_0x2938), 1)); S.ah.mes = _0x293b.toISOString().slice(0, 7); _0x1a7b(); },
 'asis-aplicar': () => _0x2772(),
 'asis-xls': () => _0x277b(),
 'asis-con': () => _0x2722(),
 feriados: () => _0x2797(),
 'fer-add': async () => {
-const _0x292c = _0x1a38('#fer-dia').value, _0x292d = _0x1a38('#fer-nom').value.trim(), _0x292e = _0x1a38('#fer-tipo').value;
-if (!_0x292c || !_0x292d)
+const _0x293c = _0x1a38('#fer-dia').value, _0x293d = _0x1a38('#fer-nom').value.trim(), _0x293e = _0x1a38('#fer-tipo').value;
+if (!_0x293c || !_0x293d)
 return alert('Pon la fecha y el nombre del feriado.');
-const { error: _0x292f } = await _0x1a07.from('feriados').upsert({ dia: _0x292c, nombre: _0x292d, tipo: _0x292e });
-if (_0x292f)
-return alert(_0x1a52(_0x292f));
-S.ah.feriados.set(_0x292c, { dia: _0x292c, nombre: _0x292d, tipo: _0x292e });
+const { error: _0x293f } = await _0x1a07.from('feriados').upsert({ dia: _0x293c, nombre: _0x293d, tipo: _0x293e });
+if (_0x293f)
+return alert(_0x1a52(_0x293f));
+S.ah.feriados.set(_0x293c, { dia: _0x293c, nombre: _0x293d, tipo: _0x293e });
 _0x2797();
 _0x1a7b();
 },
-'fer-del': async (_0x2930) => {
+'fer-del': async (_0x2940) => {
 if (!confirm('¿Quitar este feriado?'))
 return;
-const { error: _0x2931 } = await _0x1a07.from('feriados').delete().eq('dia', _0x2930);
-if (_0x2931)
-return alert(_0x1a52(_0x2931));
-S.ah.feriados.delete(_0x2930);
+const { error: _0x2941 } = await _0x1a07.from('feriados').delete().eq('dia', _0x2940);
+if (_0x2941)
+return alert(_0x1a52(_0x2941));
+S.ah.feriados.delete(_0x2940);
 _0x2797();
 _0x1a7b();
 },
 fichas: () => _0x27b8(),
-'ficha-edit': _0x2932 => {
-const _0x2933 = _0x269b().find(_0x2934 => _0x2934.id === _0x2932), _0x2935 = _0x266c(_0x2932);
-_0x1ccf('Ficha · ' + (_0x2933 ? (_0x2933.nombre || _0x2933.codigo) : ''), [
+'ficha-edit': _0x2942 => {
+const _0x2943 = _0x269b().find(_0x2944 => _0x2944.id === _0x2942), _0x2945 = _0x266c(_0x2942);
+_0x1ccf('Ficha · ' + (_0x2943 ? (_0x2943.nombre || _0x2943.codigo) : ''), [
 { k: 'cargo', l: 'Cargo (ej. FORMADOR, FORMADORA)' }, { k: 'area_trabajo', l: 'Área (ej. FIJA MASIVA, BO FIJA)' },
 { k: 'id_sap', l: 'ID SAP' }, { k: 'documento', l: 'Documento (DNI)' }, { k: 'usuario_e', l: 'Usuario E' },
 { k: 'jefe1', l: 'Jefe directo 1' }, { k: 'jefe2', l: 'Jefe directo 2' },
@@ -7673,212 +7677,212 @@ _0x1ccf('Ficha · ' + (_0x2933 ? (_0x2933.nombre || _0x2933.codigo) : ''), [
 { k: 'campana', l: 'Campaña' }, { k: 'tipo', l: 'Tipo (ej. Administrativo)' },
 { k: 'comp_inicial', l: 'Compensados pendientes al empezar (saldo inicial)', t: 'number' },
 { k: 'area_desde', l: 'En su rol actual desde (desde aquí aparece en Horario y Asistencia)', t: 'date' }
-], async (_0x2936) => {
-const _0x2937 = _0x2936.area_desde;
-delete _0x2936.area_desde;
-const _0x2938 = _0x2936.meta_desde, _0x2939 = _0x2936.meta_antes;
-delete _0x2936.meta_desde;
-delete _0x2936.meta_antes;
-if (_0x2933 && _0x2937 && _0x2937 !== _0x2120(_0x2933.rol_desde || _0x2933.creado || new Date())) {
-const _0x293a = await _0x1a07.from('perfiles').update({ rol_desde: _0x2937 + 'T12:00:00-05:00' }).eq('id', _0x2932);
-if (_0x293a.error)
-throw new Error(/rol_desde/.test(_0x293a.error.message || '') ? 'Falta ejecutar el SQL 38 en Supabase.' : _0x1a52(_0x293a.error));
-_0x2933.rol_desde = _0x2937 + 'T12:00:00-05:00';
+], async (_0x2946) => {
+const _0x2947 = _0x2946.area_desde;
+delete _0x2946.area_desde;
+const _0x2948 = _0x2946.meta_desde, _0x2949 = _0x2946.meta_antes;
+delete _0x2946.meta_desde;
+delete _0x2946.meta_antes;
+if (_0x2943 && _0x2947 && _0x2947 !== _0x2120(_0x2943.rol_desde || _0x2943.creado || new Date())) {
+const _0x294a = await _0x1a07.from('perfiles').update({ rol_desde: _0x2947 + 'T12:00:00-05:00' }).eq('id', _0x2942);
+if (_0x294a.error)
+throw new Error(/rol_desde/.test(_0x294a.error.message || '') ? 'Falta ejecutar el SQL 38 en Supabase.' : _0x1a52(_0x294a.error));
+_0x2943.rol_desde = _0x2947 + 'T12:00:00-05:00';
 }
-const _0x293b = { user_id: _0x2932, ..._0x2936, fecha_ingreso: _0x2936.fecha_ingreso || null, horas_semana: Number(_0x2936.horas_semana) || 48, comp_inicial: Number(_0x2936.comp_inicial) || 0, actualizado: new Date().toISOString() };
-let { error: _0x293c } = await _0x1a07.rpc('guardar_ficha', { p: _0x293b });
-if (_0x293c && /guardar_ficha/.test(_0x293c.message || ''))
-({ error: _0x293c } = await _0x1a07.from('personal_ficha').upsert(_0x293b));
-if (_0x293c)
-throw _0x293c;
-S.ah.fichas = S.ah.fichas.filter(_0x293d => _0x293d.user_id !== _0x2932).concat(_0x293b);
-await _0x27a1(_0x2932, Number(_0x2935.horas_semana) || 48, _0x293b.horas_semana, _0x2938, _0x2939);
+const _0x294b = { user_id: _0x2942, ..._0x2946, fecha_ingreso: _0x2946.fecha_ingreso || null, horas_semana: Number(_0x2946.horas_semana) || 48, comp_inicial: Number(_0x2946.comp_inicial) || 0, actualizado: new Date().toISOString() };
+let { error: _0x294c } = await _0x1a07.rpc('guardar_ficha', { p: _0x294b });
+if (_0x294c && /guardar_ficha/.test(_0x294c.message || ''))
+({ error: _0x294c } = await _0x1a07.from('personal_ficha').upsert(_0x294b));
+if (_0x294c)
+throw _0x294c;
+S.ah.fichas = S.ah.fichas.filter(_0x294d => _0x294d.user_id !== _0x2942).concat(_0x294b);
+await _0x27a1(_0x2942, Number(_0x2945.horas_semana) || 48, _0x294b.horas_semana, _0x2948, _0x2949);
 return () => { _0x1a7b(); _0x27b8(); };
-}, { ..._0x2935, usuario_e: _0x2935.usuario_e || ('E' + (_0x2933 ? _0x2933.codigo || '' : '')), estatus: _0x2935.estatus || 'Activo', jornada: _0x2935.jornada || 'Full Time', horas_semana: _0x2935.horas_semana || 48, ..._0x279c(_0x2932), comp_inicial: _0x2935.comp_inicial || 0, area_desde: _0x2933 ? _0x2120(_0x2933.rol_desde || _0x2933.creado || new Date()) : '' }, { sinRecargar: true });
+}, { ..._0x2945, usuario_e: _0x2945.usuario_e || ('E' + (_0x2943 ? _0x2943.codigo || '' : '')), estatus: _0x2945.estatus || 'Activo', jornada: _0x2945.jornada || 'Full Time', horas_semana: _0x2945.horas_semana || 48, ..._0x279c(_0x2942), comp_inicial: _0x2945.comp_inicial || 0, area_desde: _0x2943 ? _0x2120(_0x2943.rol_desde || _0x2943.creado || new Date()) : '' }, { sinRecargar: true });
 },
-'hor-sem': _0x293e => { S.ah.semana = Number(_0x293e) === 0 ? _0x2096(_0x2531()) : _0x2533(S.ah.semana, Number(_0x293e)); _0x1a7b(); },
+'hor-sem': _0x294e => { S.ah.semana = Number(_0x294e) === 0 ? _0x2096(_0x2531()) : _0x2533(S.ah.semana, Number(_0x294e)); _0x1a7b(); },
 'avisos-bloq': () => _0x256a(),
 'optimizar-img': () => _0x2512(),
 historial: () => _0x254e(),
-clics: _0x293f => _0x1bd4(_0x293f),
-'hist-filtro': (_0x2940, _0x2941) => { _0x254d.filtro = _0x2941.dataset.f; _0x254e(true); },
-'hist-ver': async (_0x2942) => {
-const { data: _0x2943, error: _0x2944 } = await _0x1a07.from('contenido_historial').select('datos,cambios,accion,tabla').eq('id', Number(_0x2942)).maybeSingle();
-if (_0x2944 || !_0x2943)
-return alert(_0x2944 ? _0x1a52(_0x2944) : 'No encontrado.');
-const _0x2945 = _0x2943.datos || {};
-_0x1ad7.innerHTML = `<div class="dlg"><h3>${_0x1a3a(_0x2945.titulo || '(sin título)')}</h3>
-      <p class="meta">${_0x1a3a(_0x2943.accion)} · ${_0x2943.tabla === 'noticias' ? 'Noticia' : 'Material'}${_0x2943.cambios ? ' · cambió: ' + _0x1a3a(_0x2943.cambios.join(', ')) : ''}${_0x2943.accion === 'Editó' ? ' · <b>así estaba ANTES de la edición</b>' : ''}</p>
-      ${_0x2945.cuerpo ? `<div class="hist-cuerpo">${_0x1a3a(_0x2945.cuerpo)}</div>` : ''}${_0x2945.link ? `<p>Enlace: ${_0x1a3a(_0x2945.link)}</p>` : ''}
-      ${Array.isArray(_0x2945.adjuntos) && _0x2945.adjuntos.length ? `<p class="meta">Adjuntos: ${_0x2945.adjuntos.map(_0x2946 => _0x1a3a(_0x2946.nombre || '')).join(', ')}</p>` : ''}
+clics: _0x294f => _0x1bd4(_0x294f),
+'hist-filtro': (_0x2950, _0x2951) => { _0x254d.filtro = _0x2951.dataset.f; _0x254e(true); },
+'hist-ver': async (_0x2952) => {
+const { data: _0x2953, error: _0x2954 } = await _0x1a07.from('contenido_historial').select('datos,cambios,accion,tabla').eq('id', Number(_0x2952)).maybeSingle();
+if (_0x2954 || !_0x2953)
+return alert(_0x2954 ? _0x1a52(_0x2954) : 'No encontrado.');
+const _0x2955 = _0x2953.datos || {};
+_0x1ad7.innerHTML = `<div class="dlg"><h3>${_0x1a3a(_0x2955.titulo || '(sin título)')}</h3>
+      <p class="meta">${_0x1a3a(_0x2953.accion)} · ${_0x2953.tabla === 'noticias' ? 'Noticia' : 'Material'}${_0x2953.cambios ? ' · cambió: ' + _0x1a3a(_0x2953.cambios.join(', ')) : ''}${_0x2953.accion === 'Editó' ? ' · <b>así estaba ANTES de la edición</b>' : ''}</p>
+      ${_0x2955.cuerpo ? `<div class="hist-cuerpo">${_0x1a3a(_0x2955.cuerpo)}</div>` : ''}${_0x2955.link ? `<p>Enlace: ${_0x1a3a(_0x2955.link)}</p>` : ''}
+      ${Array.isArray(_0x2955.adjuntos) && _0x2955.adjuntos.length ? `<p class="meta">Adjuntos: ${_0x2955.adjuntos.map(_0x2956 => _0x1a3a(_0x2956.nombre || '')).join(', ')}</p>` : ''}
       <div class="row"><button class="btn ghost" data-act="historial">← Volver</button></div></div>`;
 if (!_0x1ad7.open)
 _0x1ad7.showModal();
 },
-'hist-rest': async (_0x2947) => {
+'hist-rest': async (_0x2957) => {
 if (!confirm('¿Restaurar esta noticia? Vuelve a publicarse igual que estaba (texto y adjuntos). Los vistos buenos que tenía no vuelven: las personas tendrán que darlo de nuevo.'))
 return;
-const { error: _0x2948 } = await _0x1a07.rpc('restaurar_noticia', { p_hist: Number(_0x2947) });
-if (_0x2948)
-return alert(_0x1a52(_0x2948));
+const { error: _0x2958 } = await _0x1a07.rpc('restaurar_noticia', { p_hist: Number(_0x2957) });
+if (_0x2958)
+return alert(_0x1a52(_0x2958));
 alert('Noticia restaurada.');
 await _0x1abe();
 _0x254e(true);
 },
 'hor-choques': () => {
-const _0x2949 = Array.from({ length: 7 }, (_0x294a, _0x294b) => _0x2533(S.ah.semana, _0x294b)), _0x294c = [];
-_0x269b().forEach(_0x294d => _0x2949.forEach(_0x294e => { const _0x294f = _0x26c2(_0x294d.id, _0x294e), _0x2950 = S.ah.asis.get(_0x2691(_0x294d.id, _0x294e)); if (_0x294f && _0x2950 && _0x2950 !== _0x294f)
-_0x294c.push([_0x294d.id, _0x294e]); }));
-if (!_0x294c.length || !confirm(`Se quitarán ${_0x294c.length} marca(s) de Asistencia que no coinciden con el Horario, y esos días tomarán lo que dice el Horario. ¿Continuar?`))
+const _0x2959 = Array.from({ length: 7 }, (_0x295a, _0x295b) => _0x2533(S.ah.semana, _0x295b)), _0x295c = [];
+_0x269b().forEach(_0x295d => _0x2959.forEach(_0x295e => { const _0x295f = _0x26c2(_0x295d.id, _0x295e), _0x2960 = S.ah.asis.get(_0x2691(_0x295d.id, _0x295e)); if (_0x295f && _0x2960 && _0x2960 !== _0x295f)
+_0x295c.push([_0x295d.id, _0x295e]); }));
+if (!_0x295c.length || !confirm(`Se quitarán ${_0x295c.length} marca(s) de Asistencia que no coinciden con el Horario, y esos días tomarán lo que dice el Horario. ¿Continuar?`))
 return;
-_0x294c.forEach(([_0x2951, _0x2952]) => _0x272b(_0x2951, _0x2952, ''));
+_0x295c.forEach(([_0x2961, _0x2962]) => _0x272b(_0x2961, _0x2962, ''));
 _0x1a7b();
 },
-'hor-celda': (_0x2953, _0x2954) => { if (_0x2668())
-_0x282f(_0x2953, Number(_0x2954.dataset.i)); },
-'hor-acuerdo': _0x2955 => {
+'hor-celda': (_0x2963, _0x2964) => { if (_0x2668())
+_0x283f(_0x2963, Number(_0x2964.dataset.i)); },
+'hor-acuerdo': _0x2965 => {
 if (!_0x2668())
 return;
-const _0x2956 = S.ah.hor.get(_0x2694(_0x2955, S.ah.semana)) || {}, _0x2957 = _0x269b().find(_0x2958 => _0x2958.id === _0x2955);
-_0x1ccf('Acuerdo de recuperación' + (_0x2957 ? ' · ' + (_0x2957.nombre || _0x2957.codigo) : ''), [{ k: 'acuerdo', l: 'Qué se acordó esta semana (por ejemplo: "Debe 1 h; la recupera el miércoles 2/12 entrando 9:00")', t: 'area', p: 'Escribe el acuerdo…' }], async (_0x2959) => { await _0x2823(_0x2955, { acuerdo: (_0x2959.acuerdo || '').trim().slice(0, 300) || null }); }, { acuerdo: _0x2956.acuerdo || '' });
+const _0x2966 = S.ah.hor.get(_0x2694(_0x2965, S.ah.semana)) || {}, _0x2967 = _0x269b().find(_0x2968 => _0x2968.id === _0x2965);
+_0x1ccf('Acuerdo de recuperación' + (_0x2967 ? ' · ' + (_0x2967.nombre || _0x2967.codigo) : ''), [{ k: 'acuerdo', l: 'Qué se acordó esta semana (por ejemplo: "Debe 1 h; la recupera el miércoles 2/12 entrando 9:00")', t: 'area', p: 'Escribe el acuerdo…' }], async (_0x2969) => { await _0x2833(_0x2965, { acuerdo: (_0x2969.acuerdo || '').trim().slice(0, 300) || null }); }, { acuerdo: _0x2966.acuerdo || '' });
 },
-'hor-break': _0x295a => {
+'hor-break': _0x296a => {
 if (!_0x2668())
 return;
-const _0x295b = S.ah.hor.get(_0x2694(_0x295a, S.ah.semana)) || {};
-_0x1ccf('Hora de break (refrigerio)', [{ k: 'br', l: 'Hora de inicio del break', t: 'time' }], async (_0x295c) => { await _0x2823(_0x295a, { refrigerio: _0x295c.br || null }); }, { br: _0x295b.refrigerio ? String(_0x295b.refrigerio).slice(0, 5) : '' });
+const _0x296b = S.ah.hor.get(_0x2694(_0x296a, S.ah.semana)) || {};
+_0x1ccf('Hora de break (refrigerio)', [{ k: 'br', l: 'Hora de inicio del break', t: 'time' }], async (_0x296c) => { await _0x2833(_0x296a, { refrigerio: _0x296c.br || null }); }, { br: _0x296b.refrigerio ? String(_0x296b.refrigerio).slice(0, 5) : '' });
 },
-'hor-copiar': () => _0x2863(),
+'hor-copiar': () => _0x2873(),
 'exf-limpiar': () => { _0x2119.mes = ''; _0x2119.est = ''; _0x1a7b(); },
 'hor-borrar-sem': () => { if (_0x2668())
-_0x285a(); },
-'hor-xls': () => _0x286e(_0x1a38('#hormes') ? _0x1a38('#hormes').value : S.ah.semana.slice(0, 7))
+_0x286a(); },
+'hor-xls': () => _0x287e(_0x1a38('#hormes') ? _0x1a38('#hormes').value : S.ah.semana.slice(0, 7))
 });
 let _0x25cc = '05:55', _0x25cd = '22:20';
-const _0x295d = ['formador', 'monitor', 'todopoderoso'];
-const _0x295e = 5;
-const _0x24fc = _0x295f => { const [_0x2960, _0x2961] = _0x295f.split(':').map(Number); return _0x2960 * 60 + _0x2961; };
+const _0x296d = ['formador', 'monitor', 'todopoderoso'];
+const _0x296e = 5;
+const _0x24fc = _0x296f => { const [_0x2970, _0x2971] = _0x296f.split(':').map(Number); return _0x2970 * 60 + _0x2971; };
 function _0x24d8() {
-const _0x2962 = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
-return Number(_0x2962.find(_0x2963 => _0x2963.type === 'hour').value) * 60 + Number(_0x2962.find(_0x2964 => _0x2964.type === 'minute').value);
+const _0x2972 = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+return Number(_0x2972.find(_0x2973 => _0x2973.type === 'hour').value) * 60 + Number(_0x2972.find(_0x2974 => _0x2974.type === 'minute').value);
 }
-const _0x2658 = () => { const _0x2965 = _0x24d8(); return _0x2965 >= _0x24fc(_0x25cc) && _0x2965 < _0x24fc(_0x25cd); };
-const _0x2507 = _0x2966 => { const [_0x2967, _0x2968] = _0x2966.split(':').map(Number); return `${(_0x2967 % 12) || 12}:${String(_0x2968).padStart(2, '0')} ${_0x2967 < 12 ? 'a. m.' : 'p. m.'}`; };
+const _0x2658 = () => { const _0x2975 = _0x24d8(); return _0x2975 >= _0x24fc(_0x25cc) && _0x2975 < _0x24fc(_0x25cd); };
+const _0x2507 = _0x2976 => { const [_0x2977, _0x2978] = _0x2976.split(':').map(Number); return `${(_0x2977 % 12) || 12}:${String(_0x2978).padStart(2, '0')} ${_0x2977 < 12 ? 'a. m.' : 'p. m.'}`; };
 const _0x1e24 = () => `Horario de atención: de ${_0x2507(_0x25cc)} a ${_0x2507(_0x25cd)}`;
-async function _0x20c8(_0x2969) {
+async function _0x20c8(_0x2979) {
 if (!_0x1a07)
 return;
 try {
-const { data: _0x296a, error: _0x296b } = await _0x1a07.from('ajustes').select('*').eq('id', 1).maybeSingle();
-if (!_0x296b && _0x296a)
-_0x263e(_0x296a, _0x2969);
+const { data: _0x297a, error: _0x297b } = await _0x1a07.from('ajustes').select('*').eq('id', 1).maybeSingle();
+if (!_0x297b && _0x297a)
+_0x263e(_0x297a, _0x2979);
 }
-catch (_0x296c) { }
-const _0x296d = _0x1a38('#ghorario');
-if (_0x296d)
-_0x296d.textContent = _0x1e24();
+catch (_0x297c) { }
+const _0x297d = _0x1a38('#ghorario');
+if (_0x297d)
+_0x297d.textContent = _0x1e24();
 }
-function _0x263e(_0x296e, _0x296f) {
-if (_0x296e.hora_inicio) {
-_0x25cc = String(_0x296e.hora_inicio).slice(0, 5);
-_0x25cd = String(_0x296e.hora_fin).slice(0, 5);
+function _0x263e(_0x297e, _0x297f) {
+if (_0x297e.hora_inicio) {
+_0x25cc = String(_0x297e.hora_inicio).slice(0, 5);
+_0x25cd = String(_0x297e.hora_fin).slice(0, 5);
 }
-S.horarioInfo = _0x296e;
-const _0x2970 = JSON.stringify(_0x296e.menu_orden || null);
-if (_0x2970 !== S.menuOrdenJ) {
-const _0x2971 = S.menuOrdenJ;
-S.menuOrdenJ = _0x2970;
-if (_0x2971 !== undefined && S.uid && !S.cargando)
+S.horarioInfo = _0x297e;
+const _0x2980 = JSON.stringify(_0x297e.menu_orden || null);
+if (_0x2980 !== S.menuOrdenJ) {
+const _0x2981 = S.menuOrdenJ;
+S.menuOrdenJ = _0x2980;
+if (_0x2981 !== undefined && S.uid && !S.cargando)
 _0x1ade();
 }
-const _0x2972 = _0x1a38('#ghorario');
-if (_0x2972)
-_0x2972.textContent = _0x1e24();
-const _0x2973 = _0x296e.salida_forzada && _0x296e.salida_forzada.en || null;
-if (_0x296f || !S.uid) {
-S.exCambio = _0x296e.examenes_cambio || null;
-S.salidaVista = _0x2973;
-S.cobCambio = _0x296e.cobertura_cambio || null;
+const _0x2982 = _0x1a38('#ghorario');
+if (_0x2982)
+_0x2982.textContent = _0x1e24();
+const _0x2983 = _0x297e.salida_forzada && _0x297e.salida_forzada.en || null;
+if (_0x297f || !S.uid) {
+S.exCambio = _0x297e.examenes_cambio || null;
+S.salidaVista = _0x2983;
+S.cobCambio = _0x297e.cobertura_cambio || null;
 return;
 }
-if (_0x1a16() && (_0x296e.cobertura_cambio || null) !== S.cobCambio) {
-S.cobCambio = _0x296e.cobertura_cambio || null;
+if (_0x1a16() && (_0x297e.cobertura_cambio || null) !== S.cobCambio) {
+S.cobCambio = _0x297e.cobertura_cambio || null;
 S.est.ok = false;
 _0x1abe();
 }
-if ((_0x296e.examenes_cambio || null) !== S.exCambio) {
-S.exCambio = _0x296e.examenes_cambio || null;
+if ((_0x297e.examenes_cambio || null) !== S.exCambio) {
+S.exCambio = _0x297e.examenes_cambio || null;
 _0x262b.add('examenes');
 _0x263f(null);
 }
-if (_0x2973 && S.salidaVista === undefined) {
-S.salidaVista = _0x2973;
+if (_0x2983 && S.salidaVista === undefined) {
+S.salidaVista = _0x2983;
 }
-else if (_0x2973 && _0x2973 !== S.salidaVista) {
-S.salidaVista = _0x2973;
-const _0x2974 = Date.parse(_0x2973);
-if ((_0x296e.salida_forzada.roles || []).includes(S.rol) && !_0x1a1b() && (!S.entroEn || isNaN(_0x2974) || _0x2974 > S.entroEn - 60000)) {
-const _0x2975 = _0x296e.salida_forzada.por ? ` (orden de ${_0x296e.salida_forzada.por}` : ' (orden', _0x2976 = isNaN(_0x2974) ? '' : ` a las ${new Date(_0x2974).toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' })}`;
-_0x20c7(`La administración cerró tu sesión${_0x2975}${_0x2976}). Puedes volver a ingresar cuando te lo indiquen.`, 'orden_por_rol');
+else if (_0x2983 && _0x2983 !== S.salidaVista) {
+S.salidaVista = _0x2983;
+const _0x2984 = Date.parse(_0x2983);
+if ((_0x297e.salida_forzada.roles || []).includes(S.rol) && !_0x1a1b() && (!S.entroEn || isNaN(_0x2984) || _0x2984 > S.entroEn - 60000)) {
+const _0x2985 = _0x297e.salida_forzada.por ? ` (orden de ${_0x297e.salida_forzada.por}` : ' (orden', _0x2986 = isNaN(_0x2984) ? '' : ` a las ${new Date(_0x2984).toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' })}`;
+_0x20c7(`La administración cerró tu sesión${_0x2985}${_0x2986}). Puedes volver a ingresar cuando te lo indiquen.`, 'orden_por_rol');
 }
 }
 _0x265b();
 }
-async function _0x20c7(_0x2977, _0x2978) {
+async function _0x20c7(_0x2987, _0x2988) {
 if (S.enExamen) {
-S.salidaPendiente = { texto: _0x2977, codigo: _0x2978 };
+S.salidaPendiente = { texto: _0x2987, codigo: _0x2988 };
 return;
 }
 S.salidaPendiente = false;
-_0x1e25 = _0x2977 || 'La administración cerró tu sesión. Puedes volver a ingresar cuando te lo indiquen.';
-const _0x2979 = _0x2978 || (_0x2977 === _0x20c2 ? 'otra_sesion' : _0x2977 === _0x1e88 ? 'desconexion_por_coordinador_o_admin' : 'otro');
+_0x1e25 = _0x2987 || 'La administración cerró tu sesión. Puedes volver a ingresar cuando te lo indiquen.';
+const _0x2989 = _0x2988 || (_0x2987 === _0x20c2 ? 'otra_sesion' : _0x2987 === _0x1e88 ? 'desconexion_por_coordinador_o_admin' : 'otro');
 try {
-await _0x1a07.rpc('registrar_cierre', { p_motivo: _0x2979, p_detalle: _0x1e1b() });
+await _0x1a07.rpc('registrar_cierre', { p_motivo: _0x2989, p_detalle: _0x1e1b() });
 }
-catch (_0x297a) { }
+catch (_0x298a) { }
 _0x265f(false);
 await _0x1d4e();
 await _0x1a07.auth.signOut({ scope: 'local' });
 }
-const _0x2657 = () => !!S.rol && !_0x295d.includes(S.rol);
+const _0x2657 = () => !!S.rol && !_0x296d.includes(S.rol);
 let _0x1e25 = '';
-async function _0x297b() {
+async function _0x298b() {
 _0x1e25 = `El portal está fuera de horario. ${_0x1e24()}`;
 _0x265f(false);
 try {
 await _0x1a07.rpc('registrar_cierre', { p_motivo: 'fuera_de_horario', p_detalle: _0x1e1b() });
 }
-catch (_0x297c) { }
+catch (_0x298c) { }
 await _0x1d4d();
 await _0x1a07.auth.signOut({ scope: 'local' });
 }
-function _0x265f(_0x297d) {
-let _0x297e = _0x1a38('#aviso-cierre');
-if (!_0x297d) {
-if (_0x297e)
-_0x297e.remove();
+function _0x265f(_0x298d) {
+let _0x298e = _0x1a38('#aviso-cierre');
+if (!_0x298d) {
+if (_0x298e)
+_0x298e.remove();
 return;
 }
-if (_0x297e)
+if (_0x298e)
 return;
-_0x297e = document.createElement('div');
-_0x297e.id = 'aviso-cierre';
-_0x297e.setAttribute('role', 'alert');
-_0x297e.innerHTML = `⏰ El portal se cerrará a las <b>${_0x2507(_0x25cd)}</b> Guarda lo que estés haciendo. <button type="button" aria-label="Cerrar aviso">×</button>`;
-_0x297e.querySelector('button').onclick = () => { _0x297e.hidden = true; };
-document.body.appendChild(_0x297e);
+_0x298e = document.createElement('div');
+_0x298e.id = 'aviso-cierre';
+_0x298e.setAttribute('role', 'alert');
+_0x298e.innerHTML = `⏰ El portal se cerrará a las <b>${_0x2507(_0x25cd)}</b> Guarda lo que estés haciendo. <button type="button" aria-label="Cerrar aviso">×</button>`;
+_0x298e.querySelector('button').onclick = () => { _0x298e.hidden = true; };
+document.body.appendChild(_0x298e);
 }
-let _0x297f = null;
+let _0x298f = null;
 const _0x2655 = 'Tu sesión era de un día anterior y se cerró automáticamente. Ingresa de nuevo con tu código y contraseña.';
 function _0x1e3f() { try {
 localStorage.setItem('amx_dia_ingreso', _0x1ec5());
 }
-catch (_0x2980) { } }
-function _0x2981() { let _0x2982 = null; try {
-_0x2982 = localStorage.getItem('amx_dia_ingreso');
+catch (_0x2990) { } }
+function _0x2991() { let _0x2992 = null; try {
+_0x2992 = localStorage.getItem('amx_dia_ingreso');
 }
-catch (_0x2983) { } return _0x2982 || S.ultIngreso || null; }
-const _0x2654 = () => { const _0x2984 = _0x2981(); return !!(S.uid && _0x2984 && _0x2984 < _0x1ec5()); };
+catch (_0x2993) { } return _0x2992 || S.ultIngreso || null; }
+const _0x2654 = () => { const _0x2994 = _0x2991(); return !!(S.uid && _0x2994 && _0x2994 < _0x1ec5()); };
 async function _0x265b() {
 if (S.uid && !S.cargando && !S.enExamen && _0x2654()) {
 await _0x1d4d();
@@ -7886,27 +7890,27 @@ await _0x20c7(_0x2655, 'sesion_de_dia_anterior');
 return;
 }
 if (S.uid && _0x1a16()) {
-const _0x2985 = _0x1e68();
-if (_0x297f !== null && _0x2985 !== _0x297f) {
+const _0x2995 = _0x1e68();
+if (_0x298f !== null && _0x2995 !== _0x298f) {
 S.est.ok = false;
 _0x1abe();
 }
-_0x297f = _0x2985;
+_0x298f = _0x2995;
 }
 if (S.uid && S.salidaPendiente && !S.enExamen) {
-const _0x2986 = S.salidaPendiente;
-_0x20c7(_0x2986.texto, _0x2986.codigo);
+const _0x2996 = S.salidaPendiente;
+_0x20c7(_0x2996.texto, _0x2996.codigo);
 return;
 }
 if (!S.uid || !_0x2657())
 return;
 if (!_0x2658()) {
 if (!S.enExamen)
-await _0x297b();
+await _0x298b();
 return;
 }
-const _0x2987 = _0x24fc(_0x25cd) - _0x24d8();
-_0x265f(_0x2987 <= _0x295e);
+const _0x2997 = _0x24fc(_0x25cd) - _0x24d8();
+_0x265f(_0x2997 <= _0x296e);
 }
 setInterval(_0x265b, 30 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden)
