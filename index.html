@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AMX Back Office Fija | Centro de Formación</title>
-<link rel="icon" type="image/svg+xml" href="marca.svg">
+<title>Centro de Formación | HITSS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
@@ -450,6 +449,21 @@ small.cumple{display:block;font-size:10.5px;font-weight:700;color:#BE185D;letter
 .vac-bar{height:8px;border-radius:999px;background:var(--paper);overflow:hidden;min-width:90px}
 .vac-bar i{display:block;height:100%;background:#0E7490;border-radius:999px}
 .vac-neg{color:#B91C1C;font-weight:800}.vac-pos{color:#166534;font-weight:800}
+.vac-rojo{color:#DC2626;font-weight:800}
+.vmm-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.vmm-head h2{margin:0;font-size:20px}
+.vmm-head label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;margin:0}
+.vmm-head select{font:600 14px var(--body);padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.vmm-ley{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.vmm-ley i{display:inline-block;width:12px;height:12px;border-radius:3px}
+table.vmm th.vmm-p{font-size:12.5px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;text-align:left}
+table.vmm td.num,table.vmm th.num{min-width:52px}
+.vmm-goz{background:#DCFCE7!important;color:#14532D}.vmm-plan{background:#DBEAFE!important;color:#1E3A8A}
+.vmm-mix{background:linear-gradient(90deg,#DCFCE7 50%,#DBEAFE 50%)!important;color:#1E3A8A}
+body.tema-navidad .vmm-head select{background:#1E2A4A;color:#fff}
+tr.vac-fila-roja th.ap b{color:#DC2626}
+tr.vac-fila-roja{box-shadow:inset 4px 0 0 #DC2626}
+body.tema-navidad .vac-rojo,body.tema-navidad tr.vac-fila-roja th.ap b{color:#FCA5A5}
 .vac-per{display:flex;flex-direction:column;gap:6px;margin:8px 0}
 .vac-per .urow{padding:8px 10px}
 body.tema-navidad small.cumple{color:#F9A8D4}
@@ -6994,6 +7008,7 @@ _0x26a8();
 return;
 }
 const _0x273c = _0x1a1b(), _0x273d = _0x2688(S.ah.mes), _0x273e = _0x2531(), _0x273f = _0x269b().filter(_0x2740 => _0x2697(_0x2740) <= _0x273d[_0x273d.length - 1]);
+if (_0x273c)
 _0x270d(S.ah.mes);
 const _0x2741 = _0x2742 => _0x273f.reduce((_0x2743, _0x2744) => _0x2743 + _0x273d.filter(_0x2745 => _0x2707(_0x2744.id, _0x2745) === _0x2742).length, 0);
 const _0x2746 = _0x273d.map(_0x2747 => {
@@ -7475,200 +7490,262 @@ if (_0x28aa < _0x28a7)
 _0x28ab--;
 return Math.max(0, _0x28ab);
 }
-function _0x28ac(_0x28ad, _0x28ae) {
-const _0x28af = _0x289d(_0x28ad);
-if (!_0x28af.corte)
+const _0x28ac = 20;
+const _0x28ad = (_0x28ae, _0x28af) => !_0x28ae.inicio || _0x28af < _0x28ae.inicio ? 0 : _0x28a2(_0x28ae.inicio, _0x28af) * _0x28ae.dias / 12;
+function _0x28b0(_0x28b1, _0x28b2) {
+if (!_0x28b1 || _0x28b2 < _0x28b1)
+return _0x28b1 || _0x28b2;
+let _0x28b3 = Number(_0x28b2.slice(0, 4));
+const _0x28b4 = _0x28b1.slice(5);
+let _0x28b5 = _0x28b3 + '-' + (_0x28b4 === '02-29' ? '02-28' : _0x28b4);
+if (_0x28b5 > _0x28b2)
+_0x28b5 = (_0x28b3 - 1) + '-' + (_0x28b4 === '02-29' ? '02-28' : _0x28b4);
+return _0x28b5 < _0x28b1 ? _0x28b1 : _0x28b5;
+}
+function _0x28b6(_0x28b7, _0x28b8) {
+const _0x28b9 = _0x289d(_0x28b7);
+if (!_0x28b9.inicio)
 return 0;
-if (_0x28ae < _0x28af.corte)
-return _0x28af.saldo;
-return _0x28af.saldo + _0x28a2(_0x28af.corte, _0x28ae) * _0x28af.dias / 12;
+const _0x28ba = _0x28b9.corte > _0x28b9.inicio ? _0x28ad(_0x28b9, _0x28b9.corte) - _0x28b9.saldo : -_0x28b9.saldo;
+return _0x28ba + (_0x28b8 < _0x28b9.corte ? 0 : _0x28bb(_0x28b7, _0x28b9.corte, _0x28b8));
 }
-const _0x28b0 = (_0x28b1, _0x28b2) => _0x28b1 > _0x28b2 ? 0 : Math.round((new Date(_0x28b2 + 'T12:00:00Z') - new Date(_0x28b1 + 'T12:00:00Z')) / 864e5) + 1;
-function _0x28b3(_0x28b4, _0x28b5, _0x28b6) {
-const _0x28b7 = _0x289d(_0x28b4), _0x28b8 = _0x28b7.corte && _0x28b7.corte > _0x28b5 ? _0x28b7.corte : _0x28b5;
-return _0x265d.plan.filter(_0x28b9 => _0x28b9.user_id === _0x28b4).reduce((_0x28ba, _0x28bb) => _0x28ba + _0x28b0(_0x28bb.desde > _0x28b8 ? _0x28bb.desde : _0x28b8, _0x28bb.hasta < _0x28b6 ? _0x28bb.hasta : _0x28b6), 0);
+function _0x28bc(_0x28bd, _0x28be) {
+const _0x28bf = _0x289d(_0x28bd);
+if (!_0x28bf.inicio)
+return { pend: 0, trunc: 0, total: 0, gan: 0 };
+const _0x28c0 = _0x28ad(_0x28bf, _0x28b0(_0x28bf.inicio, _0x28be)), _0x28c1 = _0x28ad(_0x28bf, _0x28be), _0x28c2 = _0x28b6(_0x28bd, _0x28be);
+let _0x28c3 = _0x28c0 - _0x28c2, _0x28c4 = _0x28c1 - _0x28c0;
+if (_0x28c3 < 0) {
+_0x28c4 += _0x28c3;
+_0x28c3 = 0;
 }
-const _0x28bc = (_0x28bd, _0x28be) => _0x267f(_0x28bd, _0x28be, new Date(Date.UTC(_0x28bd, _0x28be, 0)).getUTCDate());
-const _0x28bf = _0x28c0 => Math.round(_0x28c0 * 10) / 10;
-const _0x28c1 = _0x28c2 => { const _0x28c3 = _0x28bf(_0x28c2); return (Number.isInteger(_0x28c3) ? String(_0x28c3) : _0x28c3.toFixed(1)).replace('.', ','); };
-function _0x28c4(_0x28c5, _0x28c6) {
-const _0x28c7 = _0x2531(), _0x28c8 = _0x28c6 + '-01-01', _0x28c9 = _0x28c6 + '-12-31', _0x28ca = _0x289d(_0x28c5);
-const _0x28cb = _0x28ac(_0x28c5, _0x28c7), _0x28cc = _0x28b3(_0x28c5, '1900-01-01', _0x28c7);
-const _0x28cd = _0x28b3(_0x28c5, _0x28c8, _0x28c9), _0x28ce = _0x28b3(_0x28c5, _0x28c8, _0x28c7 < _0x28c9 ? _0x28c7 : _0x28c9);
-const _0x28cf = _0x28b3(_0x28c5, _0x2533(_0x28c7, 1), '2999-12-31');
-const _0x28d0 = _0x265d.plan.filter(_0x28d1 => _0x28d1.user_id === _0x28c5 && _0x28d1.hasta >= _0x28c7).sort((_0x28d2, _0x28d3) => _0x28d2.desde.localeCompare(_0x28d3.desde))[0] || null;
-return { c: _0x28ca, ganHoy: _0x28cb, gozHoy: _0x28cc, saldoHoy: _0x28cb - _0x28cc, futuro: _0x28cf, saldoFin: _0x28ac(_0x28c5, _0x28c9) - _0x28b3(_0x28c5, '1900-01-01', _0x28c9), planAnio: _0x28cd, gozAnio: _0x28ce, prox: _0x28d0 };
+return { pend: _0x28c3, trunc: _0x28c4, total: _0x28c3 + _0x28c4, gan: _0x28c1 };
 }
-function _0x28d4(_0x28d5, _0x28d6) {
-const _0x28d7 = _0x2531();
-return Array.from({ length: 12 }, (_0x28d8, _0x28d9) => {
-const _0x28da = _0x28d9 + 1, _0x28db = _0x267f(_0x28d6, _0x28da, 1), _0x28dc = _0x28bc(_0x28d6, _0x28da), _0x28dd = _0x28da === 1 ? (_0x28d6 - 1) + '-12-31' : _0x28bc(_0x28d6, _0x28da - 1);
-let _0x28de = 0, _0x28df = 0, _0x28e0 = 0, _0x28e1 = 0, _0x28e2 = 0;
-_0x28d5.forEach(_0x28e3 => {
-const _0x28e4 = _0x28ac(_0x28e3, _0x28dc);
-_0x28de += _0x28e4 - _0x28ac(_0x28e3, _0x28dd);
-_0x28df += _0x28e4;
-_0x28e0 += _0x28b3(_0x28e3, _0x28db, _0x28dc < _0x28d7 ? _0x28dc : _0x28d7);
-_0x28e1 += _0x28b3(_0x28e3, _0x28db > _0x28d7 ? _0x28db : _0x2533(_0x28d7, 1), _0x28dc);
-_0x28e2 += _0x28e4 - _0x28b3(_0x28e3, '1900-01-01', _0x28dc);
+const _0x28c5 = (_0x28c6, _0x28c7) => _0x28bc(_0x28c6, _0x28c7).total + _0x28bb(_0x28c6, '1900-01-01', _0x28c7);
+const _0x28c8 = (_0x28c9, _0x28ca) => _0x28c9 > _0x28ca ? 0 : Math.round((new Date(_0x28ca + 'T12:00:00Z') - new Date(_0x28c9 + 'T12:00:00Z')) / 864e5) + 1;
+function _0x28bb(_0x28cb, _0x28cc, _0x28cd) {
+const _0x28ce = _0x289d(_0x28cb), _0x28cf = _0x28ce.corte && _0x28ce.corte > _0x28cc ? _0x28ce.corte : _0x28cc;
+return _0x265d.plan.filter(_0x28d0 => _0x28d0.user_id === _0x28cb).reduce((_0x28d1, _0x28d2) => _0x28d1 + _0x28c8(_0x28d2.desde > _0x28cf ? _0x28d2.desde : _0x28cf, _0x28d2.hasta < _0x28cd ? _0x28d2.hasta : _0x28cd), 0);
+}
+const _0x28d3 = (_0x28d4, _0x28d5) => _0x267f(_0x28d4, _0x28d5, new Date(Date.UTC(_0x28d4, _0x28d5, 0)).getUTCDate());
+const _0x28d6 = _0x28d7 => Math.round(_0x28d7 * 10) / 10;
+const _0x28d8 = _0x28d9 => { const _0x28da = _0x28d6(_0x28d9); return (Number.isInteger(_0x28da) ? String(_0x28da) : _0x28da.toFixed(1)).replace('.', ','); };
+const _0x28db = (_0x28dc, _0x28dd) => `<b class="${_0x28dc < -0.01 ? 'vac-neg' : _0x28dc > _0x28ac + 0.001 ? 'vac-rojo' : _0x28dd ? 'vac-pos' : ''}" ${_0x28dc > _0x28ac + 0.001 ? `title="Más de ${_0x28ac} días"` : ''}>${_0x28d8(_0x28dc)}</b>`;
+function _0x28de(_0x28df, _0x28e0) {
+const _0x28e1 = _0x2531(), _0x28e2 = _0x28e0 + '-01-01', _0x28e3 = _0x28e0 + '-12-31', _0x28e4 = _0x289d(_0x28df);
+const _0x28e5 = _0x28bc(_0x28df, _0x28e1), _0x28e6 = _0x28bc(_0x28df, _0x28e3 < _0x28e1 ? _0x28e1 : _0x28e3);
+const _0x28e7 = _0x28bb(_0x28df, _0x28e2, _0x28e3), _0x28e8 = _0x28bb(_0x28df, _0x28e2, _0x28e1 < _0x28e3 ? _0x28e1 : _0x28e3);
+const _0x28e9 = _0x28bb(_0x28df, _0x2533(_0x28e1, 1), '2999-12-31');
+const _0x28ea = _0x265d.plan.filter(_0x28eb => _0x28eb.user_id === _0x28df && _0x28eb.hasta >= _0x28e1).sort((_0x28ec, _0x28ed) => _0x28ec.desde.localeCompare(_0x28ed.desde))[0] || null;
+const _0x28ee = _0x28e4.inicio ? _0x28b0(_0x28e4.inicio, _0x28e1) : '', _0x28ef = _0x28e4.inicio ? (Number(_0x28ee.slice(0, 4)) + 1) + _0x28ee.slice(4) : '';
+return { c: _0x28e4, pend: _0x28e5.pend, trunc: _0x28e5.trunc, saldoHoy: _0x28e5.total, futuro: _0x28e9, saldoFin: _0x28e6.total, pendFin: _0x28e6.pend, planAnio: _0x28e7, gozAnio: _0x28e8, prox: _0x28ea, vence: _0x28ef };
+}
+function _0x28f0(_0x28f1, _0x28f2) {
+const _0x28f3 = _0x2531();
+return Array.from({ length: 12 }, (_0x28f4, _0x28f5) => {
+const _0x28f6 = _0x28f5 + 1, _0x28f7 = _0x267f(_0x28f2, _0x28f6, 1), _0x28f8 = _0x28d3(_0x28f2, _0x28f6), _0x28f9 = _0x28f6 === 1 ? (_0x28f2 - 1) + '-12-31' : _0x28d3(_0x28f2, _0x28f6 - 1);
+let _0x28fa = 0, _0x28fb = 0, _0x28fc = 0, _0x28fd = 0, _0x28fe = 0, _0x28ff = 0;
+_0x28f1.forEach(_0x2900 => {
+const _0x2901 = _0x289d(_0x2900), _0x2902 = _0x28bc(_0x2900, _0x28f8);
+_0x28fa += _0x28ad(_0x2901, _0x28f8) - _0x28ad(_0x2901, _0x28f9);
+_0x28fb += _0x28bb(_0x2900, _0x28f7, _0x28f8 < _0x28f3 ? _0x28f8 : _0x28f3);
+_0x28fc += _0x28bb(_0x2900, _0x28f7 > _0x28f3 ? _0x28f7 : _0x2533(_0x28f3, 1), _0x28f8);
+_0x28fd += _0x2902.pend;
+_0x28fe += _0x2902.trunc;
+_0x28ff += _0x2902.total;
 });
-return { m: _0x28da, gana: _0x28de, acum: _0x28df, goz: _0x28e0, plan: _0x28e1, saldo: _0x28e2, pasado: _0x28dc <= _0x28d7 };
+return { m: _0x28f6, gana: _0x28fa, goz: _0x28fb, plan: _0x28fc, pend: _0x28fd, trunc: _0x28fe, saldo: _0x28ff, pasado: _0x28f8 <= _0x28f3 };
 });
 }
-function _0x28e5(_0x28e6) {
-return `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="tb vac-tb"><thead><tr><th>Mes</th><th class="num">Gana</th><th class="num">Ganado acumulado</th><th class="num">Gozados</th><th class="num">Planificados</th><th class="num" title="Lo ganado menos lo gozado y lo planificado hasta el fin de ese mes">Saldo al cierre</th></tr></thead><tbody>
-    ${_0x28e6.map(_0x28e7 => `<tr ${_0x28e7.m === Number(_0x2531().slice(5, 7)) && _0x265d.anio === Number(_0x2531().slice(0, 4)) ? 'class="hoy"' : ''}><td>${_0x1a3a(_0x267d[_0x28e7.m - 1].replace(/^./, _0x28e8 => _0x28e8.toUpperCase()))}</td><td class="num">+${_0x28c1(_0x28e7.gana)}</td><td class="num">${_0x28c1(_0x28e7.acum)}</td>
-      <td class="num">${_0x28e7.goz ? _0x28c1(_0x28e7.goz) : '—'}</td><td class="num">${_0x28e7.plan ? _0x28c1(_0x28e7.plan) : '—'}</td><td class="num"><b class="${_0x28e7.saldo < -0.01 ? 'vac-neg' : ''}">${_0x28c1(_0x28e7.saldo)}</b></td></tr>`).join('')}</tbody></table></div></div>`;
+function _0x2903(_0x2904, _0x2905) {
+const _0x2906 = _0x2907 => _0x2905 ? _0x28db(_0x2907) : `<b class="${_0x2907 < -0.01 ? 'vac-neg' : ''}">${_0x28d8(_0x2907)}</b>`;
+return `<div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="tb vac-tb"><thead><tr><th>Mes</th><th class="num">Gana</th><th class="num">Gozados</th><th class="num">Planificados</th><th class="num" title="Días de años de servicio ya cumplidos que no se gozaron">Pendientes</th><th class="num" title="Días ganados en el año de servicio en curso">Truncos</th><th class="num" title="Pendientes + truncos al cierre del mes (con lo planificado)">Total al cierre</th></tr></thead><tbody>
+    ${_0x2904.map(_0x2908 => `<tr ${_0x2908.m === Number(_0x2531().slice(5, 7)) && _0x265d.anio === Number(_0x2531().slice(0, 4)) ? 'class="hoy"' : ''}><td>${_0x1a3a(_0x267d[_0x2908.m - 1].replace(/^./, _0x2909 => _0x2909.toUpperCase()))}</td><td class="num">+${_0x28d8(_0x2908.gana)}</td>
+      <td class="num">${_0x2908.goz ? _0x28d8(_0x2908.goz) : '—'}</td><td class="num">${_0x2908.plan ? _0x28d8(_0x2908.plan) : '—'}</td><td class="num">${_0x2906(_0x2908.pend)}</td><td class="num">${_0x2906(_0x2908.trunc)}</td><td class="num">${_0x2906(_0x2908.saldo)}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
+function _0x290a(_0x290b, _0x290c) {
+const _0x290d = _0x2531(), _0x290e = _0x2544.map(_0x290f => _0x290f.replace('.', '').toUpperCase());
+const _0x2910 = _0x290b.slice().sort((_0x2911, _0x2912) => (_0x2911.nombre || _0x2911.codigo || '').localeCompare(_0x2912.nombre || _0x2912.codigo || '', 'es')).map(_0x2913 => {
+let _0x2914 = 0;
+const _0x2915 = Array.from({ length: 12 }, (_0x2916, _0x2917) => {
+const _0x2918 = _0x267f(_0x290c, _0x2917 + 1, 1), _0x2919 = _0x28d3(_0x290c, _0x2917 + 1);
+const _0x291a = _0x28bb(_0x2913.id, _0x2918, _0x2919 < _0x290d ? _0x2919 : _0x290d), _0x291b = _0x28bb(_0x2913.id, _0x2918 > _0x290d ? _0x2918 : _0x2533(_0x290d, 1), _0x2919), _0x291c = _0x291a + _0x291b;
+_0x2914 += _0x291c;
+if (!_0x291c)
+return '<td class="num"></td>';
+const _0x291d = _0x291a && _0x291b ? 'vmm-mix' : _0x291a ? 'vmm-goz' : 'vmm-plan';
+return `<td class="num ${_0x291d}" title="${_0x1a3a(_0x267d[_0x2917])}: ${_0x291a ? _0x28d8(_0x291a) + ' gozados' : ''}${_0x291a && _0x291b ? ' + ' : ''}${_0x291b ? _0x28d8(_0x291b) + ' planificados' : ''}">${_0x28d8(_0x291c)}</td>`;
+}).join('');
+return `<tr><th class="vmm-p">${_0x1a3a(_0x2913.nombre || _0x2913.codigo)}</th>${_0x2915}<td class="num"><b>${_0x28d8(_0x2914)}</b></td></tr>`;
+}).join('');
+const _0x291e = [];
+for (let _0x291f = Number(_0x290d.slice(0, 4)) - 2; _0x291f <= Number(_0x290d.slice(0, 4)) + 2; _0x291f++)
+_0x291e.push(_0x291f);
+if (!_0x291e.includes(_0x290c))
+_0x291e.push(_0x290c);
+return `<div class="card" style="padding:0;overflow:hidden"><div class="vmm-head" style="padding:14px 16px 4px"><h2>Mes por mes</h2><label class="meta">Año <select data-vac-anio aria-label="Año">${_0x291e.sort().map(_0x2920 => `<option ${_0x2920 === _0x290c ? 'selected' : ''}>${_0x2920}</option>`).join('')}</select></label>
+      <span class="vmm-ley"><i class="vmm-goz"></i> gozados · <i class="vmm-plan"></i> planificados</span></div>
+    <div class="scroll"><table class="tb vmm"><thead><tr><th>Persona</th>${_0x290e.map(_0x2921 => `<th class="num">${_0x2921}</th>`).join('')}<th class="num">Total</th></tr></thead>
+      <tbody>${_0x2910 || '<tr><td colspan="14">No hay personas para mostrar.</td></tr>'}</tbody></table></div></div>`;
+}
+document.addEventListener('change', _0x2922 => { const _0x2923 = _0x2922.target.closest && _0x2922.target.closest('[data-vac-anio]'); if (!_0x2923)
+return; _0x265d.anio = Number(_0x2923.value); if (S.vista === 'vacaciones')
+_0x1a7b(); });
 function _0x1cca() {
-const _0x28e9 = `<div class="head"><div><h1>Vacaciones</h1><p class="sub">${_0x2894() ? 'Días ganados mes a mes, lo gozado y lo planificado. Planifica los periodos y mira cómo avanza el plan del año.' : 'Tus días de vacaciones: lo ganado, lo gozado y lo planificado.'}</p></div></div>`;
+const _0x2924 = `<div class="head"><div><h1>Vacaciones</h1><p class="sub">${_0x2894() ? 'Pendientes (años ya cumplidos) y truncos (lo que se va ganando este año), lo gozado y lo planificado. En rojo, quien tiene más de ' + _0x28ac + ' días.' : 'Tus días de vacaciones: pendientes, truncos, lo gozado y lo planificado.'}</p></div></div>`;
 if (!_0x265d.ok) {
-_0x1a38('#main').innerHTML = _0x28e9 + (_0x265d.error ? `<div class="aviso"><span>⚠️ ${_0x1a3a(_0x265d.error)}</span></div>` : '<div class="empty"><b>Cargando…</b></div>');
+_0x1a38('#main').innerHTML = _0x2924 + (_0x265d.error ? `<div class="aviso"><span>⚠️ ${_0x1a3a(_0x265d.error)}</span></div>` : '<div class="empty"><b>Cargando…</b></div>');
 if (!_0x265d.error)
 _0x2895();
 return;
 }
-const _0x28ea = _0x2894(), _0x28eb = _0x265d.anio, _0x28ec = _0x2531(), _0x28ed = _0x269b().filter(_0x28ee => _0x28ee.rol !== 'prueba');
-const _0x28ef = _0x28ed.map(_0x28f0 => ({ p: _0x28f0, r: _0x28c4(_0x28f0.id, _0x28eb) })), _0x28f1 = _0x28ef.filter(_0x28f2 => _0x28f2.r.c.corte);
-const _0x28f3 = _0x28f4 => _0x28f1.reduce((_0x28f5, _0x28f6) => _0x28f5 + _0x28f6.r[_0x28f4], 0);
-const _0x28f7 = _0x28f3('planAnio'), _0x28f8 = _0x28f3('gozAnio'), _0x28f9 = _0x28f7 ? Math.round(_0x28f8 * 100 / _0x28f7) : 0;
-const _0x28fa = _0x28f1.filter(_0x28fb => _0x28fb.r.saldoHoy >= 15 && !_0x28fb.r.futuro);
-const _0x28fc = _0x28ef.map(({ p: _0x28fd, r: _0x28fe }) => {
-const _0x28ff = !_0x28fe.c.corte, _0x2900 = _0x28fe.planAnio ? Math.round(_0x28fe.gozAnio * 100 / _0x28fe.planAnio) : 0;
-return `<tr><th class="ap"><b>${_0x1a3a(_0x28fd.nombre || _0x28fd.codigo)}</b><small>${_0x1a3a(_0x1a0a[_0x28fd.rol] || '')}${_0x28fe.c.inicio ? ' · ingreso ' + _0x1a3a(_0x1a2e(_0x28fe.c.inicio)) : ''}</small></th>
-      ${_0x28ff ? `<td colspan="6" class="meta">Falta la fecha de inicio del cómputo${_0x28ea ? ' → «Configurar»' : ''}.</td>` : `
-      <td class="num">${_0x28c1(_0x28fe.ganHoy)}</td><td class="num">${_0x28c1(_0x28fe.gozHoy)}</td><td class="num"><b class="${_0x28fe.saldoHoy < -0.01 ? 'vac-neg' : 'vac-pos'}">${_0x28c1(_0x28fe.saldoHoy)}</b></td>
-      <td class="num">${_0x28fe.futuro ? _0x28c1(_0x28fe.futuro) : '—'}</td><td class="num"><b class="${_0x28fe.saldoFin < -0.01 ? 'vac-neg' : ''}">${_0x28c1(_0x28fe.saldoFin)}</b></td>
-      <td>${_0x28fe.prox ? `${_0x1a3a(+_0x28fe.prox.desde.slice(8) + ' ' + _0x2544[+_0x28fe.prox.desde.slice(5, 7) - 1])} – ${_0x1a3a(+_0x28fe.prox.hasta.slice(8) + ' ' + _0x2544[+_0x28fe.prox.hasta.slice(5, 7) - 1])}${_0x28fe.prox.desde <= _0x28ec ? ' <small class="meta">(en curso)</small>' : ''}` : '<span class="meta">—</span>'}</td>`}
-      <td>${_0x28fe.planAnio ? `<div class="vac-bar" title="${_0x2900}% del plan ${_0x28eb} ya gozado"><i style="width:${Math.min(100, _0x2900)}%"></i></div><small class="meta">${_0x28c1(_0x28fe.gozAnio)} de ${_0x28c1(_0x28fe.planAnio)} (${_0x2900}%)</small>` : '<span class="meta">Sin plan</span>'}</td>
-      <td style="white-space:nowrap"><button class="btn ghost sm" data-act="vac-ver" data-id="${_0x28fd.id}">Ver mes a mes</button>
-        ${_0x28ea ? `<button class="btn add sm" data-act="vac-plan" data-id="${_0x28fd.id}">+ Planificar</button> <button class="btn ghost sm" data-act="vac-cfg" data-id="${_0x28fd.id}">Configurar</button>` : ''}</td></tr>`;
+const _0x2925 = _0x2894(), _0x2926 = _0x265d.anio, _0x2927 = _0x2531(), _0x2928 = _0x269b().filter(_0x2929 => _0x2929.rol !== 'prueba');
+const _0x292a = _0x2928.map(_0x292b => ({ p: _0x292b, r: _0x28de(_0x292b.id, _0x2926) })).sort((_0x292c, _0x292d) => (_0x292d.r.c.inicio ? 1 : 0) - (_0x292c.r.c.inicio ? 1 : 0) || _0x292d.r.saldoHoy - _0x292c.r.saldoHoy);
+const _0x292e = _0x292a.filter(_0x292f => _0x292f.r.c.inicio);
+const _0x2930 = _0x2931 => _0x292e.reduce((_0x2932, _0x2933) => _0x2932 + _0x2933.r[_0x2931], 0);
+const _0x2934 = _0x2930('planAnio'), _0x2935 = _0x2930('gozAnio'), _0x2936 = _0x2934 ? Math.round(_0x2935 * 100 / _0x2934) : 0;
+const _0x2937 = _0x292e.filter(_0x2938 => _0x2938.r.saldoHoy > _0x28ac + 0.001);
+const _0x2939 = _0x292e.filter(_0x293a => _0x293a.r.saldoHoy >= 15 && !_0x293a.r.futuro);
+const _0x293b = _0x292a.map(({ p: _0x293c, r: _0x293d }) => {
+const _0x293e = !_0x293d.c.inicio, _0x293f = _0x293d.planAnio ? Math.round(_0x293d.gozAnio * 100 / _0x293d.planAnio) : 0, _0x2940 = !_0x293e && _0x293d.saldoHoy > _0x28ac + 0.001;
+return `<tr class="${_0x2940 ? 'vac-fila-roja' : ''}"><th class="ap"><b>${_0x1a3a(_0x293c.nombre || _0x293c.codigo)}</b><small>${_0x1a3a(_0x1a0a[_0x293c.rol] || '')}${_0x293d.c.inicio ? ' · ingreso ' + _0x1a3a(_0x1a2e(_0x293d.c.inicio)) : ''}</small></th>
+      ${_0x293e ? `<td colspan="6" class="meta">Falta la fecha de ingreso${_0x2925 ? ' → «Configurar»' : ''}.</td>` : `
+      <td class="num">${_0x28db(_0x293d.pend)}${_0x293d.pend > 0.01 ? `<small class="meta" style="display:block">vencidos</small>` : ''}</td>
+      <td class="num">${_0x28db(_0x293d.trunc)}<small class="meta" style="display:block" title="El ${_0x1a3a(_0x1a2e(_0x293d.vence))} se cumple el año: los truncos pasan a pendientes">al ${_0x1a3a(+_0x293d.vence.slice(8) + ' ' + _0x2544[+_0x293d.vence.slice(5, 7) - 1])}</small></td>
+      <td class="num">${_0x28db(_0x293d.saldoHoy, true)}</td>
+      <td class="num">${_0x293d.futuro ? _0x28d8(_0x293d.futuro) : '—'}</td><td class="num">${_0x28db(_0x293d.saldoFin)}</td>
+      <td>${_0x293d.prox ? `${_0x1a3a(+_0x293d.prox.desde.slice(8) + ' ' + _0x2544[+_0x293d.prox.desde.slice(5, 7) - 1])} – ${_0x1a3a(+_0x293d.prox.hasta.slice(8) + ' ' + _0x2544[+_0x293d.prox.hasta.slice(5, 7) - 1])}${_0x293d.prox.desde <= _0x2927 ? ' <small class="meta">(en curso)</small>' : ''}` : '<span class="meta">—</span>'}</td>`}
+      <td>${_0x293d.planAnio ? `<div class="vac-bar" title="${_0x293f}% del plan ${_0x2926} ya gozado"><i style="width:${Math.min(100, _0x293f)}%"></i></div><small class="meta">${_0x28d8(_0x293d.gozAnio)} de ${_0x28d8(_0x293d.planAnio)} (${_0x293f}%)</small>` : '<span class="meta">Sin plan</span>'}</td>
+      <td style="white-space:nowrap"><button class="btn ghost sm" data-act="vac-ver" data-id="${_0x293c.id}">Ver mes a mes</button>
+        ${_0x2925 ? `<button class="btn add sm" data-act="vac-plan" data-id="${_0x293c.id}">+ Planificar</button> <button class="btn ghost sm" data-act="vac-cfg" data-id="${_0x293c.id}">Configurar</button>` : ''}</td></tr>`;
 }).join('');
-_0x1a38('#main').innerHTML = _0x28e9 + `<div class="ah-bar">
-      <button class="btn ghost sm" data-act="vac-anio" data-id="-1" aria-label="Año anterior">◀</button><b class="sem-tx">Año ${_0x28eb}</b><button class="btn ghost sm" data-act="vac-anio" data-id="1" aria-label="Año siguiente">▶</button>
+_0x1a38('#main').innerHTML = _0x2924 + `<div class="ah-bar">
+      <button class="btn ghost sm" data-act="vac-anio" data-id="-1" aria-label="Año anterior">◀</button><b class="sem-tx">Año ${_0x2926}</b><button class="btn ghost sm" data-act="vac-anio" data-id="1" aria-label="Año siguiente">▶</button>
       <button class="btn ghost sm" data-act="vac-recargar">↻ Actualizar</button></div>
-    ${_0x28ea ? `<div class="kpis">
-      <div class="kpi"><span>Saldo del equipo hoy</span><b>${_0x28c1(_0x28f3('saldoHoy'))}</b><small>días disponibles (${_0x28f1.length} personas)</small></div>
-      <div class="kpi"><span>Plan ${_0x28eb}</span><b>${_0x28c1(_0x28f7)}</b><small>días planificados en el año</small></div>
-      <div class="kpi"><span>Avance del plan</span><b>${_0x28f9}%</b><small>${_0x28c1(_0x28f8)} días ya gozados</small></div>
-      <div class="kpi"><span>Saldo a fin de año</span><b>${_0x28c1(_0x28f3('saldoFin'))}</b><small>si se cumple lo planificado</small></div></div>
-      ${_0x28fa.length ? `<div class="aviso comp-aviso"><span>💡 <b>Acumulando vacaciones sin plan:</b> ${_0x28fa.map(_0x2901 => `${_0x1a3a(_0x2901.p.nombre || _0x2901.p.codigo)} (${_0x28c1(_0x2901.r.saldoHoy)} días)`).join(' · ')}</span></div>` : ''}` : ''}
-    <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="tb hor vac-tb"><thead><tr><th class="ap">Colaborador</th><th class="num" title="Saldo al corte + lo ganado mes a mes hasta hoy">Ganados a hoy</th><th class="num">Gozados</th><th class="num">Saldo hoy</th><th class="num">Planificados (futuro)</th><th class="num" title="Saldo al 31 de diciembre si se cumple lo planificado">Saldo fin de año</th><th>Próximas</th><th>Avance del plan ${_0x28eb}</th><th></th></tr></thead>
-      <tbody>${_0x28fc || `<tr><td colspan="9">No hay personas para mostrar.</td></tr>`}</tbody></table></div></div>
-    ${_0x28f1.length ? `<h2 style="margin:22px 0 10px">${_0x28ea ? 'Mes a mes del equipo' : 'Tu mes a mes'} · ${_0x28eb}</h2>${_0x28e5(_0x28d4(_0x28f1.map(_0x2902 => _0x2902.p.id), _0x28eb))}` : ''}
-    <p class="meta" style="margin-top:10px">Se ganan <b>2,5 días por cada mes cumplido</b> desde la fecha de inicio (30 días al año; se puede cambiar por persona en «Configurar»). <b>Saldo al corte</b> = los días que la persona tenía pendientes en esa fecha. Los periodos que ya pasaron cuentan como <b>gozados</b>; los que vienen, como <b>planificados</b>. Se cuentan días calendario.</p>`;
+    ${_0x2925 ? `<div class="kpis">
+      <div class="kpi"><span>Pendientes del equipo</span><b>${_0x28d8(_0x2930('pend'))}</b><small>días de años ya cumplidos</small></div>
+      <div class="kpi"><span>Truncos del equipo</span><b>${_0x28d8(_0x2930('trunc'))}</b><small>ganados en el año en curso</small></div>
+      <div class="kpi"><span>Más de ${_0x28ac} días</span><b class="${_0x2937.length ? 'vac-rojo' : ''}">${_0x2937.length}</b><small>persona${_0x2937.length === 1 ? '' : 's'} en rojo</small></div>
+      <div class="kpi"><span>Avance del plan ${_0x2926}</span><b>${_0x2936}%</b><small>${_0x28d8(_0x2935)} de ${_0x28d8(_0x2934)} días ya gozados</small></div></div>
+      ${_0x2939.length ? `<div class="aviso comp-aviso"><span>💡 <b>Acumulando vacaciones sin plan:</b> ${_0x2939.map(_0x2941 => `${_0x1a3a(_0x2941.p.nombre || _0x2941.p.codigo)} (${_0x28d8(_0x2941.r.saldoHoy)} días)`).join(' · ')}</span></div>` : ''}` : ''}
+    <div class="card" style="padding:0;overflow:hidden"><div class="scroll"><table class="tb hor vac-tb"><thead><tr><th class="ap">Colaborador</th><th class="num" title="Días de años de servicio ya cumplidos que todavía no se gozan">Pendientes</th><th class="num" title="Días ganados mes a mes en el año de servicio en curso">Truncos</th><th class="num">Total hoy</th><th class="num">Planificados (futuro)</th><th class="num" title="Total al 31 de diciembre si se cumple lo planificado">Total fin de año</th><th>Próximas</th><th>Avance del plan ${_0x2926}</th><th></th></tr></thead>
+      <tbody>${_0x293b || `<tr><td colspan="9">No hay personas para mostrar.</td></tr>`}</tbody></table></div></div>
+    <div style="margin-top:22px">${_0x290a(_0x2928, _0x2926)}</div>
+    ${_0x292e.length ? `<h2 style="margin:22px 0 10px">${_0x2925 ? 'Saldo mes a mes del equipo' : 'Tu saldo mes a mes'} · ${_0x2926}</h2>${_0x2903(_0x28f0(_0x292e.map(_0x2942 => _0x2942.p.id), _0x2926), !_0x2925 || _0x292e.length === 1)}` : ''}
+    <p class="meta" style="margin-top:10px">Se ganan <b>2,5 días por cada mes cumplido</b> desde la fecha de ingreso (30 días al año). <b>Truncos</b> = lo ganado en el año de servicio en curso; al cumplirse el año desde el ingreso pasan a <b>pendientes</b>. Lo gozado se descuenta primero de los pendientes. <b style="color:#B91C1C">En rojo</b>: más de ${_0x28ac} días. Se cuentan días calendario.</p>`;
 }
-function _0x2903(_0x2904) {
-const _0x2905 = _0x1b7f(_0x2904) || _0x269b().find(_0x2906 => _0x2906.id === _0x2904) || {}, _0x2907 = _0x28c4(_0x2904, _0x265d.anio), _0x2908 = _0x2894(), _0x2909 = _0x2531();
-const _0x290a = _0x265d.plan.filter(_0x290b => _0x290b.user_id === _0x2904).sort((_0x290c, _0x290d) => _0x290d.desde.localeCompare(_0x290c.desde));
-_0x1ad7.innerHTML = `<div class="dlg ancho"><h3>🏖️ ${_0x1a3a(_0x2905.nombre || _0x2905.codigo || '')} · ${_0x265d.anio}</h3>
-    ${_0x2907.c.corte ? `<p class="meta">Inicio del cómputo: <b>${_0x1a3a(_0x1a2e(_0x2907.c.corte))}</b>${_0x2907.c.saldo ? ` con <b>${_0x28c1(_0x2907.c.saldo)}</b> días pendientes` : ''} · ${_0x28c1(_0x2907.c.dias)} días al año (${_0x28c1(_0x2907.c.dias / 12)} por mes) · <b>saldo hoy ${_0x28c1(_0x2907.saldoHoy)}</b> · fin de año ${_0x28c1(_0x2907.saldoFin)}</p>${_0x28e5(_0x28d4([_0x2904], _0x265d.anio))}` : '<p class="note">Falta configurar la fecha de inicio del cómputo.</p>'}
+function _0x2943(_0x2944) {
+const _0x2945 = _0x1b7f(_0x2944) || _0x269b().find(_0x2946 => _0x2946.id === _0x2944) || {}, _0x2947 = _0x28de(_0x2944, _0x265d.anio), _0x2948 = _0x2894(), _0x2949 = _0x2531();
+const _0x294a = _0x265d.plan.filter(_0x294b => _0x294b.user_id === _0x2944).sort((_0x294c, _0x294d) => _0x294d.desde.localeCompare(_0x294c.desde));
+_0x1ad7.innerHTML = `<div class="dlg ancho"><h3>🏖️ ${_0x1a3a(_0x2945.nombre || _0x2945.codigo || '')} · ${_0x265d.anio}</h3>
+    ${_0x2947.c.inicio ? `<p class="meta">Ingreso: <b>${_0x1a3a(_0x1a2e(_0x2947.c.inicio))}</b>${_0x2947.c.corte > _0x2947.c.inicio ? ` · al ${_0x1a3a(_0x1a2e(_0x2947.c.corte))} tenía <b>${_0x28d8(_0x2947.c.saldo)}</b> días disponibles` : ''} · ${_0x28d8(_0x2947.c.dias)} días al año (${_0x28d8(_0x2947.c.dias / 12)} por mes)</p>
+      <p>Hoy: <b>pendientes ${_0x28db(_0x2947.pend)}</b> · <b>truncos ${_0x28db(_0x2947.trunc)}</b> (el ${_0x1a3a(_0x1a2e(_0x2947.vence))} pasan a pendientes) · <b>total ${_0x28db(_0x2947.saldoHoy)}</b> · fin de año ${_0x28db(_0x2947.saldoFin)}</p>${_0x2903(_0x28f0([_0x2944], _0x265d.anio), true)}` : '<p class="note">Falta configurar la fecha de ingreso.</p>'}
     <h4 style="margin-top:14px">Periodos</h4>
-    <div class="vac-per">${_0x290a.map(_0x290e => `<div class="urow"><div><b>${_0x1a3a(_0x1a2e(_0x290e.desde))} → ${_0x1a3a(_0x1a2e(_0x290e.hasta))}</b><span>${_0x28b0(_0x290e.desde, _0x290e.hasta)} días · ${_0x290e.hasta < _0x2909 ? 'Gozado' : _0x290e.desde <= _0x2909 ? 'En curso' : _0x290e.estado === 'aprobado' ? 'Aprobado' : 'Planificado'}${_0x290e.nota ? ' · ' + _0x1a3a(_0x290e.nota) : ''}</span></div>
-      ${_0x2908 ? `<span style="white-space:nowrap"><button class="btn ghost sm" data-act="vac-plan-edit" data-id="${_0x290e.id}">Editar</button> <button class="btn danger sm" data-act="vac-plan-del" data-id="${_0x290e.id}">Quitar</button></span>` : ''}</div>`).join('') || '<p class="meta">Sin periodos registrados.</p>'}</div>
-    <div class="row">${_0x2908 ? `<button class="btn add" data-act="vac-plan" data-id="${_0x2904}">+ Planificar</button>` : ''}<button class="btn ghost" data-close>Cerrar</button></div></div>`;
+    <div class="vac-per">${_0x294a.map(_0x294e => `<div class="urow"><div><b>${_0x1a3a(_0x1a2e(_0x294e.desde))} → ${_0x1a3a(_0x1a2e(_0x294e.hasta))}</b><span>${_0x28c8(_0x294e.desde, _0x294e.hasta)} días · ${_0x294e.hasta < _0x2949 ? 'Gozado' : _0x294e.desde <= _0x2949 ? 'En curso' : _0x294e.estado === 'aprobado' ? 'Aprobado' : 'Planificado'}${_0x294e.nota ? ' · ' + _0x1a3a(_0x294e.nota) : ''}</span></div>
+      ${_0x2948 ? `<span style="white-space:nowrap"><button class="btn ghost sm" data-act="vac-plan-edit" data-id="${_0x294e.id}">Editar</button> <button class="btn danger sm" data-act="vac-plan-del" data-id="${_0x294e.id}">Quitar</button></span>` : ''}</div>`).join('') || '<p class="meta">Sin periodos registrados.</p>'}</div>
+    <div class="row">${_0x2948 ? `<button class="btn add" data-act="vac-plan" data-id="${_0x2944}">+ Planificar</button>` : ''}<button class="btn ghost" data-close>Cerrar</button></div></div>`;
 if (!_0x1ad7.open)
 _0x1ad7.showModal();
 }
-function _0x290f(_0x2910, _0x2911) {
-const _0x2912 = _0x2911 ? _0x265d.plan.find(_0x2913 => String(_0x2913.id) === String(_0x2911)) : null;
-_0x2910 = _0x2912 ? _0x2912.user_id : _0x2910;
-const _0x2914 = _0x1b7f(_0x2910) || {}, _0x2915 = _0x28c4(_0x2910, _0x265d.anio);
-_0x1ccf(`${_0x2912 ? 'Editar' : 'Planificar'} vacaciones · ${_0x2914.nombre || _0x2914.codigo || ''}`, [
-{ t: 'nota', l: `Saldo hoy: ${_0x28c1(_0x2915.saldoHoy)} días · ya planificados a futuro: ${_0x28c1(_0x2915.futuro)} días.` },
+function _0x294f(_0x2950, _0x2951) {
+const _0x2952 = _0x2951 ? _0x265d.plan.find(_0x2953 => String(_0x2953.id) === String(_0x2951)) : null;
+_0x2950 = _0x2952 ? _0x2952.user_id : _0x2950;
+const _0x2954 = _0x1b7f(_0x2950) || {}, _0x2955 = _0x28de(_0x2950, _0x265d.anio);
+_0x1ccf(`${_0x2952 ? 'Editar' : 'Planificar'} vacaciones · ${_0x2954.nombre || _0x2954.codigo || ''}`, [
+{ t: 'nota', l: `Hoy: ${_0x28d8(_0x2955.pend)} pendientes + ${_0x28d8(_0x2955.trunc)} truncos = ${_0x28d8(_0x2955.saldoHoy)} días · ya planificados a futuro: ${_0x28d8(_0x2955.futuro)} días.` },
 { k: 'desde', l: 'Desde', t: 'date', req: true }, { k: 'hasta', l: 'Hasta (inclusive)', t: 'date', req: true },
 { k: 'estado', l: 'Estado', t: 'sel', o: ['Planificado', 'Aprobado'] }, { k: 'nota', l: 'Nota (opcional)' }
-], async (_0x2916) => {
-if (_0x2916.hasta < _0x2916.desde)
+], async (_0x2956) => {
+if (_0x2956.hasta < _0x2956.desde)
 throw new Error('La fecha "hasta" no puede ser antes de "desde".');
-const _0x2917 = _0x265d.plan.find(_0x2918 => _0x2918.user_id === _0x2910 && String(_0x2918.id) !== String(_0x2911 || '') && _0x2918.desde <= _0x2916.hasta && _0x2918.hasta >= _0x2916.desde);
-if (_0x2917)
-throw new Error(`Se cruza con otro periodo (${_0x1a2e(_0x2917.desde)} → ${_0x1a2e(_0x2917.hasta)}).`);
-const _0x2919 = { user_id: _0x2910, desde: _0x2916.desde, hasta: _0x2916.hasta, estado: _0x2916.estado === 'Aprobado' ? 'aprobado' : 'planificado', nota: _0x2916.nota || null, actualizado: new Date().toISOString() };
-const _0x291a = _0x2912 ? _0x1a07.from('vacaciones_plan').update(_0x2919).eq('id', _0x2912.id).select().maybeSingle() : _0x1a07.from('vacaciones_plan').insert({ ..._0x2919, creado_por: S.uid }).select().maybeSingle();
-const { data: _0x291b, error: _0x291c } = await _0x291a;
-if (_0x291c)
-throw _0x291c;
-_0x265d.plan = _0x265d.plan.filter(_0x291d => !_0x2912 || _0x291d.id !== _0x2912.id).concat(_0x291b || { ..._0x2919, id: Date.now() }).sort((_0x291e, _0x291f) => _0x291e.desde.localeCompare(_0x291f.desde));
-const _0x2920 = _0x28ac(_0x2910, _0x2916.hasta) - _0x28b3(_0x2910, '1900-01-01', _0x2916.hasta);
-if (_0x2920 < -0.01)
-alert(`Ojo: con este periodo, al ${_0x1a2e(_0x2916.hasta)} tendría ${_0x28c1(_0x2920)} días (más de lo ganado a esa fecha). Se guardó igual.`);
-return () => { _0x1a7b(); _0x2903(_0x2910); };
-}, _0x2912 ? { desde: _0x2912.desde, hasta: _0x2912.hasta, estado: _0x2912.estado === 'aprobado' ? 'Aprobado' : 'Planificado', nota: _0x2912.nota || '' } : { estado: 'Planificado' }, { sinRecargar: true });
+const _0x2957 = _0x265d.plan.find(_0x2958 => _0x2958.user_id === _0x2950 && String(_0x2958.id) !== String(_0x2951 || '') && _0x2958.desde <= _0x2956.hasta && _0x2958.hasta >= _0x2956.desde);
+if (_0x2957)
+throw new Error(`Se cruza con otro periodo (${_0x1a2e(_0x2957.desde)} → ${_0x1a2e(_0x2957.hasta)}).`);
+const _0x2959 = { user_id: _0x2950, desde: _0x2956.desde, hasta: _0x2956.hasta, estado: _0x2956.estado === 'Aprobado' ? 'aprobado' : 'planificado', nota: _0x2956.nota || null, actualizado: new Date().toISOString() };
+const _0x295a = _0x2952 ? _0x1a07.from('vacaciones_plan').update(_0x2959).eq('id', _0x2952.id).select().maybeSingle() : _0x1a07.from('vacaciones_plan').insert({ ..._0x2959, creado_por: S.uid }).select().maybeSingle();
+const { data: _0x295b, error: _0x295c } = await _0x295a;
+if (_0x295c)
+throw _0x295c;
+_0x265d.plan = _0x265d.plan.filter(_0x295d => !_0x2952 || _0x295d.id !== _0x2952.id).concat(_0x295b || { ..._0x2959, id: Date.now() }).sort((_0x295e, _0x295f) => _0x295e.desde.localeCompare(_0x295f.desde));
+const _0x2960 = _0x28bc(_0x2950, _0x2956.hasta).total;
+if (_0x2960 < -0.01)
+alert(`Ojo: con este periodo, al ${_0x1a2e(_0x2956.hasta)} tendría ${_0x28d8(_0x2960)} días (más de lo ganado a esa fecha). Se guardó igual.`);
+return () => { _0x1a7b(); _0x2943(_0x2950); };
+}, _0x2952 ? { desde: _0x2952.desde, hasta: _0x2952.hasta, estado: _0x2952.estado === 'aprobado' ? 'Aprobado' : 'Planificado', nota: _0x2952.nota || '' } : { estado: 'Planificado' }, { sinRecargar: true });
 }
-function _0x2921(_0x2922) {
-const _0x2923 = _0x1b7f(_0x2922) || {}, _0x2924 = _0x289d(_0x2922), _0x2925 = _0x266c(_0x2922);
-_0x1ccf('Vacaciones · ' + (_0x2923.nombre || _0x2923.codigo || ''), [
-{ t: 'nota', l: 'Desde la fecha de inicio se suman los días mes a mes. Si empiezas a llevar el control hoy, pon como inicio la fecha de corte y en "saldo" los días que tenía pendientes a esa fecha.' },
-{ k: 'inicio', l: 'Fecha de ingreso (inicio del contrato)', t: 'date', req: true }, { k: 'corte', l: 'Contar desde (fecha de corte; vacío = desde el ingreso)', t: 'date' },
-{ k: 'saldo_corte', l: 'Días pendientes a la fecha de corte', t: 'number' }, { k: 'dias_anio', l: 'Días de vacaciones por año (30 = 2,5 por mes)', t: 'number' }
-], async (_0x2926) => {
-const _0x2927 = { user_id: _0x2922, inicio: _0x2926.inicio, corte: _0x2926.corte || null, saldo_corte: Number(String(_0x2926.saldo_corte).replace(',', '.')) || 0, dias_anio: Number(_0x2926.dias_anio) || 30, actualizado: new Date().toISOString() };
-if (_0x2927.corte && _0x2927.corte < _0x2927.inicio)
+function _0x2961(_0x2962) {
+const _0x2963 = _0x1b7f(_0x2962) || {}, _0x2964 = _0x289d(_0x2962), _0x2965 = _0x266c(_0x2962);
+_0x1ccf('Vacaciones · ' + (_0x2963.nombre || _0x2963.codigo || ''), [
+{ t: 'nota', l: 'Los días se ganan mes a mes desde la fecha de ingreso; cada año cumplido, los truncos pasan a pendientes. Si empiezas a llevar el control desde una fecha (corte), pon cuántos días tenía disponibles ese día (pendientes + truncos): lo que gozó antes se calcula solo.' },
+{ k: 'inicio', l: 'Fecha de ingreso (inicio del contrato)', t: 'date', req: true }, { k: 'corte', l: 'Fecha de corte (vacío = desde el ingreso, sin vacaciones gozadas antes)', t: 'date' },
+{ k: 'saldo_corte', l: 'Días disponibles a la fecha de corte (pendientes + truncos)', t: 'number' }, { k: 'dias_anio', l: 'Días de vacaciones por año (30 = 2,5 por mes)', t: 'number' }
+], async (_0x2966) => {
+const _0x2967 = { user_id: _0x2962, inicio: _0x2966.inicio, corte: _0x2966.corte || null, saldo_corte: Number(String(_0x2966.saldo_corte).replace(',', '.')) || 0, dias_anio: Number(_0x2966.dias_anio) || 30, actualizado: new Date().toISOString() };
+if (_0x2967.corte && _0x2967.corte < _0x2967.inicio)
 throw new Error('La fecha de corte no puede ser antes del ingreso.');
-const { error: _0x2928 } = await _0x1a07.from('vacaciones_persona').upsert(_0x2927, { onConflict: 'user_id' });
-if (_0x2928)
-throw _0x2928;
-_0x265d.cfg.set(_0x2922, _0x2927);
+const { error: _0x2968 } = await _0x1a07.from('vacaciones_persona').upsert(_0x2967, { onConflict: 'user_id' });
+if (_0x2968)
+throw _0x2968;
+_0x265d.cfg.set(_0x2962, _0x2967);
 return () => _0x1a7b();
-}, { inicio: (_0x265d.cfg.get(_0x2922) || {}).inicio || _0x2925.fecha_ingreso || '', corte: (_0x265d.cfg.get(_0x2922) || {}).corte || '', saldo_corte: _0x2924.saldo || 0, dias_anio: _0x2924.dias || 30 }, { sinRecargar: true });
+}, { inicio: (_0x265d.cfg.get(_0x2962) || {}).inicio || _0x2965.fecha_ingreso || '', corte: (_0x265d.cfg.get(_0x2962) || {}).corte || '', saldo_corte: _0x2964.saldo || 0, dias_anio: _0x2964.dias || 30 }, { sinRecargar: true });
 }
 Object.assign(_0x1d4c, {
-'vac-anio': _0x2929 => { _0x265d.anio += Number(_0x2929); _0x1a7b(); },
+'vac-anio': _0x2969 => { _0x265d.anio += Number(_0x2969); _0x1a7b(); },
 'vac-recargar': () => { _0x265d.ok = false; _0x2895(); _0x1a7b(); },
-'vac-ver': _0x292a => _0x2903(_0x292a),
-'vac-plan': _0x292b => _0x290f(_0x292b),
-'vac-plan-edit': _0x292c => _0x290f(null, _0x292c),
-'vac-cfg': _0x292d => _0x2921(_0x292d),
-'vac-plan-del': async (_0x292e) => {
-const _0x292f = _0x265d.plan.find(_0x2930 => String(_0x2930.id) === String(_0x292e));
-if (!_0x292f || !confirm('¿Quitar este periodo de vacaciones?'))
+'vac-ver': _0x296a => _0x2943(_0x296a),
+'vac-plan': _0x296b => _0x294f(_0x296b),
+'vac-plan-edit': _0x296c => _0x294f(null, _0x296c),
+'vac-cfg': _0x296d => _0x2961(_0x296d),
+'vac-plan-del': async (_0x296e) => {
+const _0x296f = _0x265d.plan.find(_0x2970 => String(_0x2970.id) === String(_0x296e));
+if (!_0x296f || !confirm('¿Quitar este periodo de vacaciones?'))
 return;
-const { error: _0x2931 } = await _0x1a07.from('vacaciones_plan').delete().eq('id', _0x292f.id);
-if (_0x2931)
-return alert(_0x1a52(_0x2931));
-_0x265d.plan = _0x265d.plan.filter(_0x2932 => _0x2932 !== _0x292f);
+const { error: _0x2971 } = await _0x1a07.from('vacaciones_plan').delete().eq('id', _0x296f.id);
+if (_0x2971)
+return alert(_0x1a52(_0x2971));
+_0x265d.plan = _0x265d.plan.filter(_0x2972 => _0x2972 !== _0x296f);
 _0x1a7b();
-_0x2903(_0x292f.user_id);
+_0x2943(_0x296f.user_id);
 },
-'asis-pincel': _0x2933 => { S.ah.pincel = _0x2933 || ''; _0x1a7b(); },
-'asis-pintar': (_0x2934, _0x2935) => {
+'asis-pincel': _0x2973 => { S.ah.pincel = _0x2973 || ''; _0x1a7b(); },
+'asis-pintar': (_0x2974, _0x2975) => {
 if (!_0x1a1b())
 return;
-const _0x2936 = _0x2935.dataset.dia, _0x2937 = S.ah.asis.get(_0x2691(_0x2934, _0x2936));
-_0x272b(_0x2934, _0x2936, _0x2937 === S.ah.pincel ? '' : S.ah.pincel);
+const _0x2976 = _0x2975.dataset.dia, _0x2977 = S.ah.asis.get(_0x2691(_0x2974, _0x2976));
+_0x272b(_0x2974, _0x2976, _0x2977 === S.ah.pincel ? '' : S.ah.pincel);
 _0x1a7b();
 },
-'asis-mes': _0x2938 => { const [_0x2939, _0x293a] = S.ah.mes.split('-').map(Number), _0x293b = new Date(Date.UTC(_0x2939, _0x293a - 1 + Number(_0x2938), 1)); S.ah.mes = _0x293b.toISOString().slice(0, 7); _0x1a7b(); },
+'asis-mes': _0x2978 => { const [_0x2979, _0x297a] = S.ah.mes.split('-').map(Number), _0x297b = new Date(Date.UTC(_0x2979, _0x297a - 1 + Number(_0x2978), 1)); S.ah.mes = _0x297b.toISOString().slice(0, 7); _0x1a7b(); },
 'asis-aplicar': () => _0x2772(),
 'asis-xls': () => _0x277b(),
 'asis-con': () => _0x2722(),
 feriados: () => _0x2797(),
 'fer-add': async () => {
-const _0x293c = _0x1a38('#fer-dia').value, _0x293d = _0x1a38('#fer-nom').value.trim(), _0x293e = _0x1a38('#fer-tipo').value;
-if (!_0x293c || !_0x293d)
+const _0x297c = _0x1a38('#fer-dia').value, _0x297d = _0x1a38('#fer-nom').value.trim(), _0x297e = _0x1a38('#fer-tipo').value;
+if (!_0x297c || !_0x297d)
 return alert('Pon la fecha y el nombre del feriado.');
-const { error: _0x293f } = await _0x1a07.from('feriados').upsert({ dia: _0x293c, nombre: _0x293d, tipo: _0x293e });
-if (_0x293f)
-return alert(_0x1a52(_0x293f));
-S.ah.feriados.set(_0x293c, { dia: _0x293c, nombre: _0x293d, tipo: _0x293e });
+const { error: _0x297f } = await _0x1a07.from('feriados').upsert({ dia: _0x297c, nombre: _0x297d, tipo: _0x297e });
+if (_0x297f)
+return alert(_0x1a52(_0x297f));
+S.ah.feriados.set(_0x297c, { dia: _0x297c, nombre: _0x297d, tipo: _0x297e });
 _0x2797();
 _0x1a7b();
 },
-'fer-del': async (_0x2940) => {
+'fer-del': async (_0x2980) => {
 if (!confirm('¿Quitar este feriado?'))
 return;
-const { error: _0x2941 } = await _0x1a07.from('feriados').delete().eq('dia', _0x2940);
-if (_0x2941)
-return alert(_0x1a52(_0x2941));
-S.ah.feriados.delete(_0x2940);
+const { error: _0x2981 } = await _0x1a07.from('feriados').delete().eq('dia', _0x2980);
+if (_0x2981)
+return alert(_0x1a52(_0x2981));
+S.ah.feriados.delete(_0x2980);
 _0x2797();
 _0x1a7b();
 },
 fichas: () => _0x27b8(),
-'ficha-edit': _0x2942 => {
-const _0x2943 = _0x269b().find(_0x2944 => _0x2944.id === _0x2942), _0x2945 = _0x266c(_0x2942);
-_0x1ccf('Ficha · ' + (_0x2943 ? (_0x2943.nombre || _0x2943.codigo) : ''), [
+'ficha-edit': _0x2982 => {
+const _0x2983 = _0x269b().find(_0x2984 => _0x2984.id === _0x2982), _0x2985 = _0x266c(_0x2982);
+_0x1ccf('Ficha · ' + (_0x2983 ? (_0x2983.nombre || _0x2983.codigo) : ''), [
 { k: 'cargo', l: 'Cargo (ej. FORMADOR, FORMADORA)' }, { k: 'area_trabajo', l: 'Área (ej. FIJA MASIVA, BO FIJA)' },
 { k: 'id_sap', l: 'ID SAP' }, { k: 'documento', l: 'Documento (DNI)' }, { k: 'usuario_e', l: 'Usuario E' },
 { k: 'jefe1', l: 'Jefe directo 1' }, { k: 'jefe2', l: 'Jefe directo 2' },
@@ -7678,80 +7755,80 @@ _0x1ccf('Ficha · ' + (_0x2943 ? (_0x2943.nombre || _0x2943.codigo) : ''), [
 { k: 'campana', l: 'Campaña' }, { k: 'tipo', l: 'Tipo (ej. Administrativo)' },
 { k: 'comp_inicial', l: 'Compensados pendientes al empezar (saldo inicial)', t: 'number' },
 { k: 'area_desde', l: 'En su rol actual desde (desde aquí aparece en Horario y Asistencia)', t: 'date' }
-], async (_0x2946) => {
-const _0x2947 = _0x2946.area_desde;
-delete _0x2946.area_desde;
-const _0x2948 = _0x2946.meta_desde, _0x2949 = _0x2946.meta_antes;
-delete _0x2946.meta_desde;
-delete _0x2946.meta_antes;
-if (_0x2943 && _0x2947 && _0x2947 !== _0x2120(_0x2943.rol_desde || _0x2943.creado || new Date())) {
-const _0x294a = await _0x1a07.from('perfiles').update({ rol_desde: _0x2947 + 'T12:00:00-05:00' }).eq('id', _0x2942);
-if (_0x294a.error)
-throw new Error(/rol_desde/.test(_0x294a.error.message || '') ? 'Falta ejecutar el SQL 38 en Supabase.' : _0x1a52(_0x294a.error));
-_0x2943.rol_desde = _0x2947 + 'T12:00:00-05:00';
+], async (_0x2986) => {
+const _0x2987 = _0x2986.area_desde;
+delete _0x2986.area_desde;
+const _0x2988 = _0x2986.meta_desde, _0x2989 = _0x2986.meta_antes;
+delete _0x2986.meta_desde;
+delete _0x2986.meta_antes;
+if (_0x2983 && _0x2987 && _0x2987 !== _0x2120(_0x2983.rol_desde || _0x2983.creado || new Date())) {
+const _0x298a = await _0x1a07.from('perfiles').update({ rol_desde: _0x2987 + 'T12:00:00-05:00' }).eq('id', _0x2982);
+if (_0x298a.error)
+throw new Error(/rol_desde/.test(_0x298a.error.message || '') ? 'Falta ejecutar el SQL 38 en Supabase.' : _0x1a52(_0x298a.error));
+_0x2983.rol_desde = _0x2987 + 'T12:00:00-05:00';
 }
-const _0x294b = { user_id: _0x2942, ..._0x2946, fecha_ingreso: _0x2946.fecha_ingreso || null, horas_semana: Number(_0x2946.horas_semana) || 48, comp_inicial: Number(_0x2946.comp_inicial) || 0, actualizado: new Date().toISOString() };
-let { error: _0x294c } = await _0x1a07.rpc('guardar_ficha', { p: _0x294b });
-if (_0x294c && /guardar_ficha/.test(_0x294c.message || ''))
-({ error: _0x294c } = await _0x1a07.from('personal_ficha').upsert(_0x294b));
-if (_0x294c)
-throw _0x294c;
-S.ah.fichas = S.ah.fichas.filter(_0x294d => _0x294d.user_id !== _0x2942).concat(_0x294b);
-await _0x27a1(_0x2942, Number(_0x2945.horas_semana) || 48, _0x294b.horas_semana, _0x2948, _0x2949);
+const _0x298b = { user_id: _0x2982, ..._0x2986, fecha_ingreso: _0x2986.fecha_ingreso || null, horas_semana: Number(_0x2986.horas_semana) || 48, comp_inicial: Number(_0x2986.comp_inicial) || 0, actualizado: new Date().toISOString() };
+let { error: _0x298c } = await _0x1a07.rpc('guardar_ficha', { p: _0x298b });
+if (_0x298c && /guardar_ficha/.test(_0x298c.message || ''))
+({ error: _0x298c } = await _0x1a07.from('personal_ficha').upsert(_0x298b));
+if (_0x298c)
+throw _0x298c;
+S.ah.fichas = S.ah.fichas.filter(_0x298d => _0x298d.user_id !== _0x2982).concat(_0x298b);
+await _0x27a1(_0x2982, Number(_0x2985.horas_semana) || 48, _0x298b.horas_semana, _0x2988, _0x2989);
 return () => { _0x1a7b(); _0x27b8(); };
-}, { ..._0x2945, usuario_e: _0x2945.usuario_e || ('E' + (_0x2943 ? _0x2943.codigo || '' : '')), estatus: _0x2945.estatus || 'Activo', jornada: _0x2945.jornada || 'Full Time', horas_semana: _0x2945.horas_semana || 48, ..._0x279c(_0x2942), comp_inicial: _0x2945.comp_inicial || 0, area_desde: _0x2943 ? _0x2120(_0x2943.rol_desde || _0x2943.creado || new Date()) : '' }, { sinRecargar: true });
+}, { ..._0x2985, usuario_e: _0x2985.usuario_e || ('E' + (_0x2983 ? _0x2983.codigo || '' : '')), estatus: _0x2985.estatus || 'Activo', jornada: _0x2985.jornada || 'Full Time', horas_semana: _0x2985.horas_semana || 48, ..._0x279c(_0x2982), comp_inicial: _0x2985.comp_inicial || 0, area_desde: _0x2983 ? _0x2120(_0x2983.rol_desde || _0x2983.creado || new Date()) : '' }, { sinRecargar: true });
 },
-'hor-sem': _0x294e => { S.ah.semana = Number(_0x294e) === 0 ? _0x2096(_0x2531()) : _0x2533(S.ah.semana, Number(_0x294e)); _0x1a7b(); },
+'hor-sem': _0x298e => { S.ah.semana = Number(_0x298e) === 0 ? _0x2096(_0x2531()) : _0x2533(S.ah.semana, Number(_0x298e)); _0x1a7b(); },
 'avisos-bloq': () => _0x256a(),
 'optimizar-img': () => _0x2512(),
 historial: () => _0x254e(),
-clics: _0x294f => _0x1bd4(_0x294f),
-'hist-filtro': (_0x2950, _0x2951) => { _0x254d.filtro = _0x2951.dataset.f; _0x254e(true); },
-'hist-ver': async (_0x2952) => {
-const { data: _0x2953, error: _0x2954 } = await _0x1a07.from('contenido_historial').select('datos,cambios,accion,tabla').eq('id', Number(_0x2952)).maybeSingle();
-if (_0x2954 || !_0x2953)
-return alert(_0x2954 ? _0x1a52(_0x2954) : 'No encontrado.');
-const _0x2955 = _0x2953.datos || {};
-_0x1ad7.innerHTML = `<div class="dlg"><h3>${_0x1a3a(_0x2955.titulo || '(sin título)')}</h3>
-      <p class="meta">${_0x1a3a(_0x2953.accion)} · ${_0x2953.tabla === 'noticias' ? 'Noticia' : 'Material'}${_0x2953.cambios ? ' · cambió: ' + _0x1a3a(_0x2953.cambios.join(', ')) : ''}${_0x2953.accion === 'Editó' ? ' · <b>así estaba ANTES de la edición</b>' : ''}</p>
-      ${_0x2955.cuerpo ? `<div class="hist-cuerpo">${_0x1a3a(_0x2955.cuerpo)}</div>` : ''}${_0x2955.link ? `<p>Enlace: ${_0x1a3a(_0x2955.link)}</p>` : ''}
-      ${Array.isArray(_0x2955.adjuntos) && _0x2955.adjuntos.length ? `<p class="meta">Adjuntos: ${_0x2955.adjuntos.map(_0x2956 => _0x1a3a(_0x2956.nombre || '')).join(', ')}</p>` : ''}
+clics: _0x298f => _0x1bd4(_0x298f),
+'hist-filtro': (_0x2990, _0x2991) => { _0x254d.filtro = _0x2991.dataset.f; _0x254e(true); },
+'hist-ver': async (_0x2992) => {
+const { data: _0x2993, error: _0x2994 } = await _0x1a07.from('contenido_historial').select('datos,cambios,accion,tabla').eq('id', Number(_0x2992)).maybeSingle();
+if (_0x2994 || !_0x2993)
+return alert(_0x2994 ? _0x1a52(_0x2994) : 'No encontrado.');
+const _0x2995 = _0x2993.datos || {};
+_0x1ad7.innerHTML = `<div class="dlg"><h3>${_0x1a3a(_0x2995.titulo || '(sin título)')}</h3>
+      <p class="meta">${_0x1a3a(_0x2993.accion)} · ${_0x2993.tabla === 'noticias' ? 'Noticia' : 'Material'}${_0x2993.cambios ? ' · cambió: ' + _0x1a3a(_0x2993.cambios.join(', ')) : ''}${_0x2993.accion === 'Editó' ? ' · <b>así estaba ANTES de la edición</b>' : ''}</p>
+      ${_0x2995.cuerpo ? `<div class="hist-cuerpo">${_0x1a3a(_0x2995.cuerpo)}</div>` : ''}${_0x2995.link ? `<p>Enlace: ${_0x1a3a(_0x2995.link)}</p>` : ''}
+      ${Array.isArray(_0x2995.adjuntos) && _0x2995.adjuntos.length ? `<p class="meta">Adjuntos: ${_0x2995.adjuntos.map(_0x2996 => _0x1a3a(_0x2996.nombre || '')).join(', ')}</p>` : ''}
       <div class="row"><button class="btn ghost" data-act="historial">← Volver</button></div></div>`;
 if (!_0x1ad7.open)
 _0x1ad7.showModal();
 },
-'hist-rest': async (_0x2957) => {
+'hist-rest': async (_0x2997) => {
 if (!confirm('¿Restaurar esta noticia? Vuelve a publicarse igual que estaba (texto y adjuntos). Los vistos buenos que tenía no vuelven: las personas tendrán que darlo de nuevo.'))
 return;
-const { error: _0x2958 } = await _0x1a07.rpc('restaurar_noticia', { p_hist: Number(_0x2957) });
-if (_0x2958)
-return alert(_0x1a52(_0x2958));
+const { error: _0x2998 } = await _0x1a07.rpc('restaurar_noticia', { p_hist: Number(_0x2997) });
+if (_0x2998)
+return alert(_0x1a52(_0x2998));
 alert('Noticia restaurada.');
 await _0x1abe();
 _0x254e(true);
 },
 'hor-choques': () => {
-const _0x2959 = Array.from({ length: 7 }, (_0x295a, _0x295b) => _0x2533(S.ah.semana, _0x295b)), _0x295c = [];
-_0x269b().forEach(_0x295d => _0x2959.forEach(_0x295e => { const _0x295f = _0x26c2(_0x295d.id, _0x295e), _0x2960 = S.ah.asis.get(_0x2691(_0x295d.id, _0x295e)); if (_0x295f && _0x2960 && _0x2960 !== _0x295f)
-_0x295c.push([_0x295d.id, _0x295e]); }));
-if (!_0x295c.length || !confirm(`Se quitarán ${_0x295c.length} marca(s) de Asistencia que no coinciden con el Horario, y esos días tomarán lo que dice el Horario. ¿Continuar?`))
+const _0x2999 = Array.from({ length: 7 }, (_0x299a, _0x299b) => _0x2533(S.ah.semana, _0x299b)), _0x299c = [];
+_0x269b().forEach(_0x299d => _0x2999.forEach(_0x299e => { const _0x299f = _0x26c2(_0x299d.id, _0x299e), _0x29a0 = S.ah.asis.get(_0x2691(_0x299d.id, _0x299e)); if (_0x299f && _0x29a0 && _0x29a0 !== _0x299f)
+_0x299c.push([_0x299d.id, _0x299e]); }));
+if (!_0x299c.length || !confirm(`Se quitarán ${_0x299c.length} marca(s) de Asistencia que no coinciden con el Horario, y esos días tomarán lo que dice el Horario. ¿Continuar?`))
 return;
-_0x295c.forEach(([_0x2961, _0x2962]) => _0x272b(_0x2961, _0x2962, ''));
+_0x299c.forEach(([_0x29a1, _0x29a2]) => _0x272b(_0x29a1, _0x29a2, ''));
 _0x1a7b();
 },
-'hor-celda': (_0x2963, _0x2964) => { if (_0x2668())
-_0x283f(_0x2963, Number(_0x2964.dataset.i)); },
-'hor-acuerdo': _0x2965 => {
+'hor-celda': (_0x29a3, _0x29a4) => { if (_0x2668())
+_0x283f(_0x29a3, Number(_0x29a4.dataset.i)); },
+'hor-acuerdo': _0x29a5 => {
 if (!_0x2668())
 return;
-const _0x2966 = S.ah.hor.get(_0x2694(_0x2965, S.ah.semana)) || {}, _0x2967 = _0x269b().find(_0x2968 => _0x2968.id === _0x2965);
-_0x1ccf('Acuerdo de recuperación' + (_0x2967 ? ' · ' + (_0x2967.nombre || _0x2967.codigo) : ''), [{ k: 'acuerdo', l: 'Qué se acordó esta semana (por ejemplo: "Debe 1 h; la recupera el miércoles 2/12 entrando 9:00")', t: 'area', p: 'Escribe el acuerdo…' }], async (_0x2969) => { await _0x2833(_0x2965, { acuerdo: (_0x2969.acuerdo || '').trim().slice(0, 300) || null }); }, { acuerdo: _0x2966.acuerdo || '' });
+const _0x29a6 = S.ah.hor.get(_0x2694(_0x29a5, S.ah.semana)) || {}, _0x29a7 = _0x269b().find(_0x29a8 => _0x29a8.id === _0x29a5);
+_0x1ccf('Acuerdo de recuperación' + (_0x29a7 ? ' · ' + (_0x29a7.nombre || _0x29a7.codigo) : ''), [{ k: 'acuerdo', l: 'Qué se acordó esta semana (por ejemplo: "Debe 1 h; la recupera el miércoles 2/12 entrando 9:00")', t: 'area', p: 'Escribe el acuerdo…' }], async (_0x29a9) => { await _0x2833(_0x29a5, { acuerdo: (_0x29a9.acuerdo || '').trim().slice(0, 300) || null }); }, { acuerdo: _0x29a6.acuerdo || '' });
 },
-'hor-break': _0x296a => {
+'hor-break': _0x29aa => {
 if (!_0x2668())
 return;
-const _0x296b = S.ah.hor.get(_0x2694(_0x296a, S.ah.semana)) || {};
-_0x1ccf('Hora de break (refrigerio)', [{ k: 'br', l: 'Hora de inicio del break', t: 'time' }], async (_0x296c) => { await _0x2833(_0x296a, { refrigerio: _0x296c.br || null }); }, { br: _0x296b.refrigerio ? String(_0x296b.refrigerio).slice(0, 5) : '' });
+const _0x29ab = S.ah.hor.get(_0x2694(_0x29aa, S.ah.semana)) || {};
+_0x1ccf('Hora de break (refrigerio)', [{ k: 'br', l: 'Hora de inicio del break', t: 'time' }], async (_0x29ac) => { await _0x2833(_0x29aa, { refrigerio: _0x29ac.br || null }); }, { br: _0x29ab.refrigerio ? String(_0x29ab.refrigerio).slice(0, 5) : '' });
 },
 'hor-copiar': () => _0x2873(),
 'exf-limpiar': () => { _0x2119.mes = ''; _0x2119.est = ''; _0x1a7b(); },
@@ -7760,130 +7837,130 @@ _0x286a(); },
 'hor-xls': () => _0x287e(_0x1a38('#hormes') ? _0x1a38('#hormes').value : S.ah.semana.slice(0, 7))
 });
 let _0x25cc = '05:55', _0x25cd = '22:20';
-const _0x296d = ['formador', 'monitor', 'todopoderoso'];
-const _0x296e = 5;
-const _0x24fc = _0x296f => { const [_0x2970, _0x2971] = _0x296f.split(':').map(Number); return _0x2970 * 60 + _0x2971; };
+const _0x29ad = ['formador', 'monitor', 'todopoderoso'];
+const _0x29ae = 5;
+const _0x24fc = _0x29af => { const [_0x29b0, _0x29b1] = _0x29af.split(':').map(Number); return _0x29b0 * 60 + _0x29b1; };
 function _0x24d8() {
-const _0x2972 = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
-return Number(_0x2972.find(_0x2973 => _0x2973.type === 'hour').value) * 60 + Number(_0x2972.find(_0x2974 => _0x2974.type === 'minute').value);
+const _0x29b2 = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+return Number(_0x29b2.find(_0x29b3 => _0x29b3.type === 'hour').value) * 60 + Number(_0x29b2.find(_0x29b4 => _0x29b4.type === 'minute').value);
 }
-const _0x2658 = () => { const _0x2975 = _0x24d8(); return _0x2975 >= _0x24fc(_0x25cc) && _0x2975 < _0x24fc(_0x25cd); };
-const _0x2507 = _0x2976 => { const [_0x2977, _0x2978] = _0x2976.split(':').map(Number); return `${(_0x2977 % 12) || 12}:${String(_0x2978).padStart(2, '0')} ${_0x2977 < 12 ? 'a. m.' : 'p. m.'}`; };
+const _0x2658 = () => { const _0x29b5 = _0x24d8(); return _0x29b5 >= _0x24fc(_0x25cc) && _0x29b5 < _0x24fc(_0x25cd); };
+const _0x2507 = _0x29b6 => { const [_0x29b7, _0x29b8] = _0x29b6.split(':').map(Number); return `${(_0x29b7 % 12) || 12}:${String(_0x29b8).padStart(2, '0')} ${_0x29b7 < 12 ? 'a. m.' : 'p. m.'}`; };
 const _0x1e24 = () => `Horario de atención: de ${_0x2507(_0x25cc)} a ${_0x2507(_0x25cd)}`;
-async function _0x20c8(_0x2979) {
+async function _0x20c8(_0x29b9) {
 if (!_0x1a07)
 return;
 try {
-const { data: _0x297a, error: _0x297b } = await _0x1a07.from('ajustes').select('*').eq('id', 1).maybeSingle();
-if (!_0x297b && _0x297a)
-_0x263e(_0x297a, _0x2979);
+const { data: _0x29ba, error: _0x29bb } = await _0x1a07.from('ajustes').select('*').eq('id', 1).maybeSingle();
+if (!_0x29bb && _0x29ba)
+_0x263e(_0x29ba, _0x29b9);
 }
-catch (_0x297c) { }
-const _0x297d = _0x1a38('#ghorario');
-if (_0x297d)
-_0x297d.textContent = _0x1e24();
+catch (_0x29bc) { }
+const _0x29bd = _0x1a38('#ghorario');
+if (_0x29bd)
+_0x29bd.textContent = _0x1e24();
 }
-function _0x263e(_0x297e, _0x297f) {
-if (_0x297e.hora_inicio) {
-_0x25cc = String(_0x297e.hora_inicio).slice(0, 5);
-_0x25cd = String(_0x297e.hora_fin).slice(0, 5);
+function _0x263e(_0x29be, _0x29bf) {
+if (_0x29be.hora_inicio) {
+_0x25cc = String(_0x29be.hora_inicio).slice(0, 5);
+_0x25cd = String(_0x29be.hora_fin).slice(0, 5);
 }
-S.horarioInfo = _0x297e;
-const _0x2980 = JSON.stringify(_0x297e.menu_orden || null);
-if (_0x2980 !== S.menuOrdenJ) {
-const _0x2981 = S.menuOrdenJ;
-S.menuOrdenJ = _0x2980;
-if (_0x2981 !== undefined && S.uid && !S.cargando)
+S.horarioInfo = _0x29be;
+const _0x29c0 = JSON.stringify(_0x29be.menu_orden || null);
+if (_0x29c0 !== S.menuOrdenJ) {
+const _0x29c1 = S.menuOrdenJ;
+S.menuOrdenJ = _0x29c0;
+if (_0x29c1 !== undefined && S.uid && !S.cargando)
 _0x1ade();
 }
-const _0x2982 = _0x1a38('#ghorario');
-if (_0x2982)
-_0x2982.textContent = _0x1e24();
-const _0x2983 = _0x297e.salida_forzada && _0x297e.salida_forzada.en || null;
-if (_0x297f || !S.uid) {
-S.exCambio = _0x297e.examenes_cambio || null;
-S.salidaVista = _0x2983;
-S.cobCambio = _0x297e.cobertura_cambio || null;
+const _0x29c2 = _0x1a38('#ghorario');
+if (_0x29c2)
+_0x29c2.textContent = _0x1e24();
+const _0x29c3 = _0x29be.salida_forzada && _0x29be.salida_forzada.en || null;
+if (_0x29bf || !S.uid) {
+S.exCambio = _0x29be.examenes_cambio || null;
+S.salidaVista = _0x29c3;
+S.cobCambio = _0x29be.cobertura_cambio || null;
 return;
 }
-if (_0x1a16() && (_0x297e.cobertura_cambio || null) !== S.cobCambio) {
-S.cobCambio = _0x297e.cobertura_cambio || null;
+if (_0x1a16() && (_0x29be.cobertura_cambio || null) !== S.cobCambio) {
+S.cobCambio = _0x29be.cobertura_cambio || null;
 S.est.ok = false;
 _0x1abe();
 }
-if ((_0x297e.examenes_cambio || null) !== S.exCambio) {
-S.exCambio = _0x297e.examenes_cambio || null;
+if ((_0x29be.examenes_cambio || null) !== S.exCambio) {
+S.exCambio = _0x29be.examenes_cambio || null;
 _0x262b.add('examenes');
 _0x263f(null);
 }
-if (_0x2983 && S.salidaVista === undefined) {
-S.salidaVista = _0x2983;
+if (_0x29c3 && S.salidaVista === undefined) {
+S.salidaVista = _0x29c3;
 }
-else if (_0x2983 && _0x2983 !== S.salidaVista) {
-S.salidaVista = _0x2983;
-const _0x2984 = Date.parse(_0x2983);
-if ((_0x297e.salida_forzada.roles || []).includes(S.rol) && !_0x1a1b() && (!S.entroEn || isNaN(_0x2984) || _0x2984 > S.entroEn - 60000)) {
-const _0x2985 = _0x297e.salida_forzada.por ? ` (orden de ${_0x297e.salida_forzada.por}` : ' (orden', _0x2986 = isNaN(_0x2984) ? '' : ` a las ${new Date(_0x2984).toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' })}`;
-_0x20c7(`La administración cerró tu sesión${_0x2985}${_0x2986}). Puedes volver a ingresar cuando te lo indiquen.`, 'orden_por_rol');
+else if (_0x29c3 && _0x29c3 !== S.salidaVista) {
+S.salidaVista = _0x29c3;
+const _0x29c4 = Date.parse(_0x29c3);
+if ((_0x29be.salida_forzada.roles || []).includes(S.rol) && !_0x1a1b() && (!S.entroEn || isNaN(_0x29c4) || _0x29c4 > S.entroEn - 60000)) {
+const _0x29c5 = _0x29be.salida_forzada.por ? ` (orden de ${_0x29be.salida_forzada.por}` : ' (orden', _0x29c6 = isNaN(_0x29c4) ? '' : ` a las ${new Date(_0x29c4).toLocaleTimeString('es-PE', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Lima' })}`;
+_0x20c7(`La administración cerró tu sesión${_0x29c5}${_0x29c6}). Puedes volver a ingresar cuando te lo indiquen.`, 'orden_por_rol');
 }
 }
 _0x265b();
 }
-async function _0x20c7(_0x2987, _0x2988) {
+async function _0x20c7(_0x29c7, _0x29c8) {
 if (S.enExamen) {
-S.salidaPendiente = { texto: _0x2987, codigo: _0x2988 };
+S.salidaPendiente = { texto: _0x29c7, codigo: _0x29c8 };
 return;
 }
 S.salidaPendiente = false;
-_0x1e25 = _0x2987 || 'La administración cerró tu sesión. Puedes volver a ingresar cuando te lo indiquen.';
-const _0x2989 = _0x2988 || (_0x2987 === _0x20c2 ? 'otra_sesion' : _0x2987 === _0x1e88 ? 'desconexion_por_coordinador_o_admin' : 'otro');
+_0x1e25 = _0x29c7 || 'La administración cerró tu sesión. Puedes volver a ingresar cuando te lo indiquen.';
+const _0x29c9 = _0x29c8 || (_0x29c7 === _0x20c2 ? 'otra_sesion' : _0x29c7 === _0x1e88 ? 'desconexion_por_coordinador_o_admin' : 'otro');
 try {
-await _0x1a07.rpc('registrar_cierre', { p_motivo: _0x2989, p_detalle: _0x1e1b() });
+await _0x1a07.rpc('registrar_cierre', { p_motivo: _0x29c9, p_detalle: _0x1e1b() });
 }
-catch (_0x298a) { }
+catch (_0x29ca) { }
 _0x265f(false);
 await _0x1d4e();
 await _0x1a07.auth.signOut({ scope: 'local' });
 }
-const _0x2657 = () => !!S.rol && !_0x296d.includes(S.rol);
+const _0x2657 = () => !!S.rol && !_0x29ad.includes(S.rol);
 let _0x1e25 = '';
-async function _0x298b() {
+async function _0x29cb() {
 _0x1e25 = `El portal está fuera de horario. ${_0x1e24()}`;
 _0x265f(false);
 try {
 await _0x1a07.rpc('registrar_cierre', { p_motivo: 'fuera_de_horario', p_detalle: _0x1e1b() });
 }
-catch (_0x298c) { }
+catch (_0x29cc) { }
 await _0x1d4d();
 await _0x1a07.auth.signOut({ scope: 'local' });
 }
-function _0x265f(_0x298d) {
-let _0x298e = _0x1a38('#aviso-cierre');
-if (!_0x298d) {
-if (_0x298e)
-_0x298e.remove();
+function _0x265f(_0x29cd) {
+let _0x29ce = _0x1a38('#aviso-cierre');
+if (!_0x29cd) {
+if (_0x29ce)
+_0x29ce.remove();
 return;
 }
-if (_0x298e)
+if (_0x29ce)
 return;
-_0x298e = document.createElement('div');
-_0x298e.id = 'aviso-cierre';
-_0x298e.setAttribute('role', 'alert');
-_0x298e.innerHTML = `⏰ El portal se cerrará a las <b>${_0x2507(_0x25cd)}</b> Guarda lo que estés haciendo. <button type="button" aria-label="Cerrar aviso">×</button>`;
-_0x298e.querySelector('button').onclick = () => { _0x298e.hidden = true; };
-document.body.appendChild(_0x298e);
+_0x29ce = document.createElement('div');
+_0x29ce.id = 'aviso-cierre';
+_0x29ce.setAttribute('role', 'alert');
+_0x29ce.innerHTML = `⏰ El portal se cerrará a las <b>${_0x2507(_0x25cd)}</b> Guarda lo que estés haciendo. <button type="button" aria-label="Cerrar aviso">×</button>`;
+_0x29ce.querySelector('button').onclick = () => { _0x29ce.hidden = true; };
+document.body.appendChild(_0x29ce);
 }
-let _0x298f = null;
+let _0x29cf = null;
 const _0x2655 = 'Tu sesión era de un día anterior y se cerró automáticamente. Ingresa de nuevo con tu código y contraseña.';
 function _0x1e3f() { try {
 localStorage.setItem('amx_dia_ingreso', _0x1ec5());
 }
-catch (_0x2990) { } }
-function _0x2991() { let _0x2992 = null; try {
-_0x2992 = localStorage.getItem('amx_dia_ingreso');
+catch (_0x29d0) { } }
+function _0x29d1() { let _0x29d2 = null; try {
+_0x29d2 = localStorage.getItem('amx_dia_ingreso');
 }
-catch (_0x2993) { } return _0x2992 || S.ultIngreso || null; }
-const _0x2654 = () => { const _0x2994 = _0x2991(); return !!(S.uid && _0x2994 && _0x2994 < _0x1ec5()); };
+catch (_0x29d3) { } return _0x29d2 || S.ultIngreso || null; }
+const _0x2654 = () => { const _0x29d4 = _0x29d1(); return !!(S.uid && _0x29d4 && _0x29d4 < _0x1ec5()); };
 async function _0x265b() {
 if (S.uid && !S.cargando && !S.enExamen && _0x2654()) {
 await _0x1d4d();
@@ -7891,27 +7968,27 @@ await _0x20c7(_0x2655, 'sesion_de_dia_anterior');
 return;
 }
 if (S.uid && _0x1a16()) {
-const _0x2995 = _0x1e68();
-if (_0x298f !== null && _0x2995 !== _0x298f) {
+const _0x29d5 = _0x1e68();
+if (_0x29cf !== null && _0x29d5 !== _0x29cf) {
 S.est.ok = false;
 _0x1abe();
 }
-_0x298f = _0x2995;
+_0x29cf = _0x29d5;
 }
 if (S.uid && S.salidaPendiente && !S.enExamen) {
-const _0x2996 = S.salidaPendiente;
-_0x20c7(_0x2996.texto, _0x2996.codigo);
+const _0x29d6 = S.salidaPendiente;
+_0x20c7(_0x29d6.texto, _0x29d6.codigo);
 return;
 }
 if (!S.uid || !_0x2657())
 return;
 if (!_0x2658()) {
 if (!S.enExamen)
-await _0x298b();
+await _0x29cb();
 return;
 }
-const _0x2997 = _0x24fc(_0x25cd) - _0x24d8();
-_0x265f(_0x2997 <= _0x296e);
+const _0x29d7 = _0x24fc(_0x25cd) - _0x24d8();
+_0x265f(_0x29d7 <= _0x29ae);
 }
 setInterval(_0x265b, 30 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden)
